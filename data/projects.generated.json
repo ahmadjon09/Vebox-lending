@@ -1,0 +1,776 @@
+{
+  "generatedAt": "2026-12-03T17:58:22.542Z",
+  "projects": [
+    {
+      "url": "https://chess.vebox.uz",
+      "slug": "chess",
+      "status": "ready",
+      "fetchedAt": "2026-12-03T16:53:21.837Z",
+      "extracted": {
+        "title": "FARZIN - Elita Shaxmat Platformasi | Online, Offline AI & Local P2P",
+        "metaDescription": "O'zbekiston va dunyo shaxmatchilari uchun elita PWA shaxmat platformasi: real vaqtdagi onlayn duel, internetsiz AI grossmeyster, Wi-Fi/Hotspot orqali QR P2P o'yin va Glicko-2 reytingi.",
+        "h1": [
+          "Play Chess."
+        ],
+        "h2": [
+          "FARZIN Bots",
+          "Rankings"
+        ],
+        "visibleTextSample": "0 Live Matches 8 7 6 5 4 3 2 1 a b c d e f g h Play Chess. Online matches, offline AI, and local play in one place. TIME CONTROL 1+0 3+2 5+0 10+0 15+10 Play Online (5+0) Rated matchmaking & live clocks GO Play a Friend Share an instant invite code Play Bot 5-tier offline AI opponent Local connection Wi‑Fi / QR FARZIN Bots Real bot accounts. Neither side gains or loses rating; no coins are awarded. FARZIN Bot · EasyBOT · Online @farzin_bot_easy · Easy Play FARZIN Bot · ≈1000BOT · Online @farzin_bot_1000 · ≈1000 Elo · approximate Play FARZIN Bot · ≈2000BOT · Online @farzin_bot_2000 · ≈2000 Elo · approximate Play FARZIN Bot · ≈3000BOT · Online @farzin_bot_3000 · ≈3000 Elo · approximate Play FARZIN Bot · StrongBOT · Online @farzin_bot_strong · Strong Play Rankings Ranks → #1 BANメ 1657 @BAN 5W #2 Chess bot 1463 @acc 0W #3 MA Madina 1200 @madina 0W #4 Ji Ji 400 @jiji 0W FARZIN Terms of Service Privacy Policy About us",
+        "nav": [
+          "Play",
+          "Live",
+          "Learn",
+          "Ranks",
+          "Players",
+          "Friends",
+          "Shop",
+          "Profile",
+          "Play",
+          "Ranks",
+          "Friends",
+          "Profile"
+        ],
+        "lang": "en",
+        "technologies": [
+          "Tailwind CSS",
+          "Cloudflare"
+        ],
+        "byteLength": 924
+      },
+      "screenshots": {
+        "desktop-1": {
+          "avif": [
+            "/projects/chess/desktop-1-480.avif",
+            "/projects/chess/desktop-1-960.avif",
+            "/projects/chess/desktop-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/chess/desktop-1-480.webp",
+            "/projects/chess/desktop-1-960.webp",
+            "/projects/chess/desktop-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/chess/desktop-1-480.avif 480w, /projects/chess/desktop-1-960.avif 960w, /projects/chess/desktop-1-1600.avif 1600w",
+          "srcsetWebp": "/projects/chess/desktop-1-480.webp 480w, /projects/chess/desktop-1-960.webp 960w, /projects/chess/desktop-1-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAB/8QAHRAAAgIBBQAAAAAAAAAAAAAAAAECBEEDERIhMf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8ABCzGNZ6bj28huW+DGS9IP//Z",
+          "dominant": "#282828"
+        },
+        "desktop-2": {
+          "avif": [
+            "/projects/chess/desktop-2-480.avif",
+            "/projects/chess/desktop-2-960.avif",
+            "/projects/chess/desktop-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/chess/desktop-2-480.webp",
+            "/projects/chess/desktop-2-960.webp",
+            "/projects/chess/desktop-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/chess/desktop-2-480.avif 480w, /projects/chess/desktop-2-960.avif 960w, /projects/chess/desktop-2-1600.avif 1600w",
+          "srcsetWebp": "/projects/chess/desktop-2-480.webp 480w, /projects/chess/desktop-2-960.webp 960w, /projects/chess/desktop-2-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAQMF/8QAGxAAAQQDAAAAAAAAAAAAAAAAAAECIUEDBBL/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AMpNh7cfCLBKLCxIP//Z",
+          "dominant": "#282828"
+        },
+        "mobile-1": {
+          "avif": [
+            "/projects/chess/mobile-1-480.avif",
+            "/projects/chess/mobile-1-960.avif",
+            "/projects/chess/mobile-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/chess/mobile-1-480.webp",
+            "/projects/chess/mobile-1-960.webp",
+            "/projects/chess/mobile-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/chess/mobile-1-480.avif 480w, /projects/chess/mobile-1-960.avif 780w, /projects/chess/mobile-1-1600.avif 780w",
+          "srcsetWebp": "/projects/chess/mobile-1-480.webp 480w, /projects/chess/mobile-1-960.webp 780w, /projects/chess/mobile-1-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAMF/8QAHBAAAgAHAAAAAAAAAAAAAAAAAAEDBBIUITNB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCllL08BlOLjYwQH//Z",
+          "dominant": "#282828"
+        },
+        "mobile-2": {
+          "avif": [
+            "/projects/chess/mobile-2-480.avif",
+            "/projects/chess/mobile-2-960.avif",
+            "/projects/chess/mobile-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/chess/mobile-2-480.webp",
+            "/projects/chess/mobile-2-960.webp",
+            "/projects/chess/mobile-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/chess/mobile-2-480.avif 480w, /projects/chess/mobile-2-960.avif 780w, /projects/chess/mobile-2-1600.avif 780w",
+          "srcsetWebp": "/projects/chess/mobile-2-480.webp 480w, /projects/chess/mobile-2-960.webp 780w, /projects/chess/mobile-2-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAEF/8QAFhABAQEAAAAAAAAAAAAAAAAAAAIB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDHuMwW6wQf/9k=",
+          "dominant": "#383838"
+        }
+      },
+      "content": {
+        "uz": {
+          "title": "FARZIN shaxmat",
+          "category": "O'yin",
+          "description": "Shaxmat platformasi: onlayn reytingli duel, internetsiz AI raqib va mahalliy o'yin — bitta joyda. Jonli soatlar, 5 darajali bot va reyting jadvali.",
+          "highlights": [
+            "Onlayn reytingli o'yin va jonli soatlar",
+            "5 darajali offline AI raqib (Easy dan Strong gacha)",
+            "Wi-Fi / QR orqali mahalliy o'yin"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "PWA"
+          ]
+        },
+        "ru": {
+          "title": "FARZIN шахматы",
+          "category": "Игры",
+          "description": "Шахматная платформа: онлайн-дуэли с рейтингом, офлайн-AI и игра на одном устройстве — всё в одном месте. Живые часы, боты пяти уровней и таблица лидеров.",
+          "highlights": [
+            "Онлайн-игры с рейтингом и живыми часами",
+            "Офлайн-AI пяти уровней — от Easy до Strong",
+            "Локальная игра через Wi-Fi / QR"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "PWA"
+          ]
+        },
+        "en": {
+          "title": "FARZIN chess",
+          "category": "Games",
+          "description": "Chess platform: rated online duels, offline AI and local play in one place. Live clocks, five-tier bots and a leaderboard.",
+          "highlights": [
+            "Rated online play with live clocks",
+            "Five-tier offline AI — from Easy to Strong",
+            "Local play over Wi-Fi / QR"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "PWA"
+          ]
+        }
+      },
+      "notes": []
+    },
+    {
+      "url": "https://aksam.uz",
+      "slug": "aksam",
+      "status": "ready",
+      "fetchedAt": "2026-12-03T17:58:03.438Z",
+      "extracted": {
+        "title": "AKSAM - manufacturer of ribbons, labels, elastic tapes and tags | Namangan, Uzbekistan | AKSAM",
+        "metaDescription": "AKSAM has manufactured satin, grosgrain (ribbons), jacquard ribbons, labels, elastic tapes and brand tags in Namangan since 1991. European equipment, ISO quality control, Pantone colours, delivery across Uzbekistan.",
+        "h1": [
+          "Quality woven intoevery metre"
+        ],
+        "h2": [
+          "What we manufacture",
+          "The most ordered items",
+          "Namangan - the address of quality",
+          "Partnership in four steps",
+          "Control in every batch",
+          "Inside the workshop",
+          "Working with us is easy",
+          "Answers to your questions",
+          "Take your business to the next level"
+        ],
+        "visibleTextSample": "Home Products Company Location Contact UZ RU EN +998 91 183 80 08 Place an order MANUFACTURING SINCE 1991 Quality woven into every metre At our production complex in Namangan we manufacture ribbons, elastic tapes and brand labels on European equipment under ISO quality control. Place an order Browse products 34+ years of experience 5200+ orders completed 180+ regular clients 99.8% quality guarantee SCROLL DOWN RIBBONS ELASTIC TAPES LABELS AND TAGS ISO QUALITY CONTROL 5–20 WORKING DAYS DELIVERY ACROSS UZBEKISTAN RIBBONS ELASTIC TAPES LABELS AND TAGS ISO QUALITY CONTROL 5–20 WORKING DAYS DELIVERY ACROSS UZBEKISTAN PRODUCT LINES What we manufacture Three core lines on a single production base. Each one supports both fully custom orders and bulk runs. Labels and tags Woven and hang tags with fully custom designs for your brand. 3 PRODUCTS Ribbons Satin, grosgrain, jacquard and organza ribbons for garments, packaging and decor. 5 PRODUCTS Elastic tapes Woven and knitted elastic tapes for apparel, medical and industrial use. 1 PRODUCTS FEATURED PRODUCTS The most ordered items The products garment manufacturers and brands keep coming back for. View all Learn more LABELS AND TAGS Jakkard Label High-quality jacquard labels for clothing, textile products and brand identification. Logos and designs are custom-made according to customer requirements. Learn more LABELS AND TAGS Cardboard Label High-quality cardboard labels for clothing and textile products. Custom-made with logos, brand names and required product information. Learn more ELASTIC TAPES Woven elastic tape Strong, longitudinally ribbed elastic tape for apparel and industry. Learn more RIBBONS Satin ribbons Classic ribbons with a soft sheen for garments and decor. Learn more LABELS AND TAGS Hang tags Kraft paper, cotton twine and printed design - the finishing touch for your product. Learn more RIBBONS Grosgrain ribbons Dense, matte ribbons - durable solutions for bags, garments and accessories. 1991 MANUFACTURING SINCE 1991 ABOUT THE BRAND Namangan - the address of quality AKSAM began in 1991 as a small weaving workshop. Today it is a production complex with modern European equipment, supplying garment manufacturers and brands across Uzbekistan. Our principle is simple: every batch passes ISO-standard inspection and every order ships on time. That is why 99.8% of our clients come back. More about the company HOW WE WORK Partnership in four steps From enquiry to finished product - a transparent, straightfor",
+        "nav": [
+          "Home",
+          "Products",
+          "Company",
+          "Location",
+          "Contact"
+        ],
+        "lang": "en",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Telegram",
+          "Google Analytics",
+          "Vercel"
+        ],
+        "byteLength": 5574
+      },
+      "screenshots": {
+        "desktop-1": {
+          "avif": [
+            "/projects/aksam/desktop-1-480.avif",
+            "/projects/aksam/desktop-1-960.avif",
+            "/projects/aksam/desktop-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/aksam/desktop-1-480.webp",
+            "/projects/aksam/desktop-1-960.webp",
+            "/projects/aksam/desktop-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/aksam/desktop-1-480.avif 480w, /projects/aksam/desktop-1-960.avif 960w, /projects/aksam/desktop-1-1600.avif 1600w",
+          "srcsetWebp": "/projects/aksam/desktop-1-480.webp 480w, /projects/aksam/desktop-1-960.webp 960w, /projects/aksam/desktop-1-1600.webp 1600w",
+          "width": 1920,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgMF/8QAGhAAAgIDAAAAAAAAAAAAAAAAAAECAxExMv/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AyYWYXRKdsm9gCwhr/9k=",
+          "dominant": "#181818"
+        },
+        "desktop-2": {
+          "avif": [
+            "/projects/aksam/desktop-2-480.avif",
+            "/projects/aksam/desktop-2-960.avif",
+            "/projects/aksam/desktop-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/aksam/desktop-2-480.webp",
+            "/projects/aksam/desktop-2-960.webp",
+            "/projects/aksam/desktop-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/aksam/desktop-2-480.avif 480w, /projects/aksam/desktop-2-960.avif 960w, /projects/aksam/desktop-2-1600.avif 1600w",
+          "srcsetWebp": "/projects/aksam/desktop-2-480.webp 480w, /projects/aksam/desktop-2-960.webp 960w, /projects/aksam/desktop-2-1600.webp 1600w",
+          "width": 1920,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBP/EABsQAAICAwEAAAAAAAAAAAAAAAECAAMFETEE/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDX68naikVqdyVOWuKAOp2YXdMROrCv/9k=",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-1": {
+          "avif": [
+            "/projects/aksam/mobile-1-480.avif",
+            "/projects/aksam/mobile-1-960.avif",
+            "/projects/aksam/mobile-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/aksam/mobile-1-480.webp",
+            "/projects/aksam/mobile-1-960.webp",
+            "/projects/aksam/mobile-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/aksam/mobile-1-480.avif 480w, /projects/aksam/mobile-1-960.avif 780w, /projects/aksam/mobile-1-1600.avif 780w",
+          "srcsetWebp": "/projects/aksam/mobile-1-480.webp 480w, /projects/aksam/mobile-1-960.webp 780w, /projects/aksam/mobile-1-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAT/xAAaEAACAwEBAAAAAAAAAAAAAAAAAQIDEQQS/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQADAQAAAAAAAAAAAAAAAAAAARFR/9oADAMBAAIRAxEAPwCF9cq44gRWT9LNAQpvD//Z",
+          "dominant": "#181818"
+        },
+        "mobile-2": {
+          "avif": [
+            "/projects/aksam/mobile-2-480.avif",
+            "/projects/aksam/mobile-2-960.avif",
+            "/projects/aksam/mobile-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/aksam/mobile-2-480.webp",
+            "/projects/aksam/mobile-2-960.webp",
+            "/projects/aksam/mobile-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/aksam/mobile-2-480.avif 480w, /projects/aksam/mobile-2-960.avif 780w, /projects/aksam/mobile-2-1600.avif 780w",
+          "srcsetWebp": "/projects/aksam/mobile-2-480.webp 480w, /projects/aksam/mobile-2-960.webp 780w, /projects/aksam/mobile-2-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG/8QAGRAAAgMBAAAAAAAAAAAAAAAAAAEDERIE/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AvLpiutAzjnbla1QFV//Z",
+          "dominant": "#f8f8f8"
+        }
+      },
+      "content": {
+        "uz": {
+          "title": "AKSAM ishlab chiqarish",
+          "category": "Ishlab chiqarish",
+          "description": "1991-yildan beri lentalar, elastik tasmalar va brend yorliqlari ishlab chiqaruvchi kompleks uchun ko'p sahifali sayt: mahsulot katalogi, buyurtma formasi va 3 tilda kontent.",
+          "highlights": [
+            "3 ta mahsulot yo'nalishi: lentalar, tasmalar, yorliqlar",
+            "Katalogda har bir mahsulot alohida sahifada",
+            "O'zbek, rus va ingliz tillari"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        },
+        "ru": {
+          "title": "AKSAM производство",
+          "category": "Производство",
+          "description": "Многостраничный сайт производственного комплекса: ленты, эластичные тасмы и брендовые ярлыки с 1991 года. Каталог, форма заказа, контент на трёх языках.",
+          "highlights": [
+            "3 направления: ленты, тасмы, ярлыки",
+            "У каждого товара в каталоге своя страница",
+            "Узбекский, русский и английский языки"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        },
+        "en": {
+          "title": "AKSAM manufacturing",
+          "category": "Manufacturing",
+          "description": "Multi-page site for a production complex making ribbons, elastic tapes and brand labels since 1991. Catalog, order form, content in three languages.",
+          "highlights": [
+            "3 product lines: ribbons, tapes, labels",
+            "Every catalog item has its own page",
+            "Uzbek, Russian and English languages"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        }
+      },
+      "notes": []
+    },
+    {
+      "url": "https://commedical.uz",
+      "slug": "commedical",
+      "status": "ready",
+      "fetchedAt": "2026-12-03T16:54:23.912Z",
+      "extracted": {
+        "title": "COM MEDICAL SERVIS - tibbiy apparatlar servisi va zapchastlar | Namangan",
+        "metaDescription": "UZI, EKG, defibrillator, sterilizator, IVL va laboratoriya uskunalarini ta'mirlash, diagnostika, kalibrovka. Original zapchastlar: xarakteristikalar, ishlab…",
+        "h1": [
+          "Uskunangiz to‘xtadimi? Biz uni ishga qaytaramiz."
+        ],
+        "h2": [
+          "Qaysi apparatlarga xizmat ko‘rsatamiz",
+          "Xizmatlar",
+          "Ko‘p so‘raladigan xizmat va zapchastlar",
+          "Ish qanday boradi",
+          "Mijozlar fikri",
+          "Ko‘p so‘raladigan savollar",
+          "Uskunangizni tekshirib beramizmi?"
+        ],
+        "visibleTextSample": "Asosiy kontentga o'tish COM MEDICAL SERVIS Zapchastlar katalogi Xizmatlar Aloqa +998 94 949 88 83 UZ RU ЎЗ So'rov qoldirish Uskunangiz to‘xtadimi? Biz uni ishga qaytaramiz. Tibbiy apparatlarni ta'mirlash, diagnostika, kalibrovka va original ehtiyot qismlar bilan ta'minlash. Avval smeta - keyin ta'mir, yashirin to'lovsiz. Xizmatlar Zapchastlar katalogi Bepul diagnostika Avval nosozlikni topamiz, keyin narx aytamiz. Ta’mirdan voz kechsangiz - diagnostika uchun to‘lov yo‘q. Yozma kafolat Har bir ish uchun 3 oydan 12 oygacha kafolat. Kafolat davrida qayta murojaat - bepul. Ombordagi zapchastlar Ko‘p ishlatiladigan qismlar doim omborda. Buyurtma kutish o‘rniga ertaga ishga tushasiz. Hujjat bilan Bajarilgan ish va o‘lchov natijalari protokol bilan rasmiylashtiriladi - tekshiruvlarda asqotadi. Xizmatlar Biz xizmatni «sotmaymiz» - avval nima qilishimizni aytamiz. Har bir yo‘nalish uchun ish tarkibi, muddati va kafolati quyida. Batafsil Zapchastlar katalogi Har bir pozitsiya bo‘yicha: artikul, brend, ishlab chiqarilgan davlat, texnik xarakteristikalar va narx. Nomeringizni qoldirsangiz, mosligini tekshirib beramiz. Batafsil Qaysi apparatlarga xizmat ko‘rsatamiz Har bir yo‘nalish bo‘yicha o‘z muhandisimiz va ehtiyot qismlar zaxiramiz bor. Uskunani tanlang - unga tegishli zapchastlarni ko‘rasiz. UZI apparatlari EKG va bemor monitorlari Defibrillatorlar Sterilizatorlar IVL va nafas apparatlari Laboratoriya uskunalari Infuzion nasoslar Xizmatlar Biz xizmatni «sotmaymiz» - avval nima qilishimizni aytamiz. Har bir yo‘nalish uchun ish tarkibi, muddati va kafolati quyida. Barcha xizmatlar IVL apparatiga shoshilinch chaqiruv Reanimatsiyada apparat to'xtasa - kelishilgan eng qisqa muddatda yetib boramiz. UZI datchigini tiklash Yangi datchik sotib olishdan oldin - tiklash imkoniyatini tekshiramiz. Ta'mirlash Har qanday murakkablikdagi nosozlikni ildizidan hal qilamiz - vaqtinchalik \"yamoq\" emas. Diagnostika Aniq tashxis: nima buzilgan, nima uchun buzilgan va uni tuzatish arziydimi. Kalibrovka O'lchov aniqligini tiklaymiz va natijani protokol bilan rasmiylashtiramiz. Profilaktika Muntazam ko'rik - nosozlik yuz berishidan oldin uni to'xtatadi. O'rnatish va xodimlarni o'qitish Yangi uskunani o'rnatamiz, sozlaymiz va xodimlaringizga ishlashni o'rgatamiz. Ehtiyot qismlar yetkazib berish Katalogda yo'q qismni ham topamiz - original yoki tekshirilgan analog. Ko‘p so‘raladigan xizmat va zapchastlar Har bir pozitsiya bo‘yicha: artikul, brend, ishlab chiqarilgan davlat, texnik xarakter",
+        "nav": [
+          "Zapchastlar katalogi",
+          "Xizmatlar",
+          "Aloqa"
+        ],
+        "lang": "uz",
+        "technologies": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Telegram",
+          "Vercel"
+        ],
+        "byteLength": 8881
+      },
+      "screenshots": {
+        "desktop-1": {
+          "avif": [
+            "/projects/commedical/desktop-1-480.avif",
+            "/projects/commedical/desktop-1-960.avif",
+            "/projects/commedical/desktop-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/commedical/desktop-1-480.webp",
+            "/projects/commedical/desktop-1-960.webp",
+            "/projects/commedical/desktop-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/commedical/desktop-1-480.avif 480w, /projects/commedical/desktop-1-960.avif 960w, /projects/commedical/desktop-1-1600.avif 1600w",
+          "srcsetWebp": "/projects/commedical/desktop-1-480.webp 480w, /projects/commedical/desktop-1-960.webp 960w, /projects/commedical/desktop-1-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQMG/8QAHxAAAgECBwAAAAAAAAAAAAAAAAERAhIDBBMiMkFR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ANLu037AZdmaW7pakV6I4vBiH//Z",
+          "dominant": "#f8f8f8"
+        },
+        "desktop-2": {
+          "avif": [
+            "/projects/commedical/desktop-2-480.avif",
+            "/projects/commedical/desktop-2-960.avif",
+            "/projects/commedical/desktop-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/commedical/desktop-2-480.webp",
+            "/projects/commedical/desktop-2-960.webp",
+            "/projects/commedical/desktop-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/commedical/desktop-2-480.avif 480w, /projects/commedical/desktop-2-960.avif 960w, /projects/commedical/desktop-2-1600.avif 1600w",
+          "srcsetWebp": "/projects/commedical/desktop-2-480.webp 480w, /projects/commedical/desktop-2-960.webp 960w, /projects/commedical/desktop-2-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAG/8QAHBAAAgICAwAAAAAAAAAAAAAAAAIBAxEUMjNC/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDQbERklulvIJ+QqjrYYK//2Q==",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-1": {
+          "avif": [
+            "/projects/commedical/mobile-1-480.avif",
+            "/projects/commedical/mobile-1-960.avif",
+            "/projects/commedical/mobile-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/commedical/mobile-1-480.webp",
+            "/projects/commedical/mobile-1-960.webp",
+            "/projects/commedical/mobile-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/commedical/mobile-1-480.avif 480w, /projects/commedical/mobile-1-960.avif 780w, /projects/commedical/mobile-1-1600.avif 780w",
+          "srcsetWebp": "/projects/commedical/mobile-1-480.webp 480w, /projects/commedical/mobile-1-960.webp 780w, /projects/commedical/mobile-1-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAUG/8QAGhAAAgMBAQAAAAAAAAAAAAAAAAECAxEEEv/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8A0FNkZLdQJ8ueyiCXvAMD/9k=",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-2": {
+          "avif": [
+            "/projects/commedical/mobile-2-480.avif",
+            "/projects/commedical/mobile-2-960.avif",
+            "/projects/commedical/mobile-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/commedical/mobile-2-480.webp",
+            "/projects/commedical/mobile-2-960.webp",
+            "/projects/commedical/mobile-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/commedical/mobile-2-480.avif 480w, /projects/commedical/mobile-2-960.avif 780w, /projects/commedical/mobile-2-1600.avif 780w",
+          "srcsetWebp": "/projects/commedical/mobile-2-480.webp 480w, /projects/commedical/mobile-2-960.webp 780w, /projects/commedical/mobile-2-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIG/8QAGRAAAwEBAQAAAAAAAAAAAAAAAAECAxEy/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/ANMpQIvWc/b4AP/Z",
+          "dominant": "#f8f8f8"
+        }
+      },
+      "content": {
+        "uz": {
+          "title": "COM MEDICAL servis",
+          "category": "Tibbiyot",
+          "description": "Tibbiy apparatlar ta'miri va zapchastlar katalogi: xizmatlar, narxlar bilan ehtiyot qismlar bazasi va so'rov formasi. UZI, EKG, IVL va boshqa uskunalar yo'nalishlari.",
+          "highlights": [
+            "8 ta xizmat yo'nalishi alohida sahifalarda",
+            "Zapchastlar katalogi: artikul, brend va narx bilan",
+            "Bepul diagnostika va yozma kafolat tizimi"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        },
+        "ru": {
+          "title": "COM MEDICAL сервис",
+          "category": "Медицина",
+          "description": "Ремонт медицинского оборудования и каталог запчастей: услуги, база деталей с ценами и форма заявки. Направления — УЗИ, ЭКГ, ИВЛ и другие аппараты.",
+          "highlights": [
+            "8 направлений услуг на отдельных страницах",
+            "Каталог запчастей с артикулом, брендом и ценой",
+            "Бесплатная диагностика и письменная гарантия"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        },
+        "en": {
+          "title": "COM MEDICAL service",
+          "category": "Medical",
+          "description": "Medical equipment repair and spare-parts catalog: services, a priced parts database and a request form. Covers ultrasound, ECG, ventilators and more.",
+          "highlights": [
+            "8 service areas on separate pages",
+            "Parts catalog with SKU, brand and price",
+            "Free diagnostics and written warranty"
+          ],
+          "stack": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Vercel"
+          ]
+        }
+      },
+      "notes": []
+    },
+    {
+      "url": "https://auralis.vebox.uz",
+      "slug": "auralis",
+      "status": "ready",
+      "fetchedAt": "2026-12-03T16:54:53.379Z",
+      "extracted": {
+        "title": "Auralis — music, everywhere",
+        "metaDescription": "Listen on Auralis",
+        "h1": [
+          "Good afternoon"
+        ],
+        "h2": [
+          "Welcome to Auralis",
+          "Trending now",
+          "Browse genres"
+        ],
+        "visibleTextSample": "Skip to content Auralis Home Search Charts Genres Listen Library PLAYLISTS Playlists you make appear here. Language Sign in Status Appearance Good afternoon Welcome to Auralis Search for a song, or hold your phone up to music and let us name it. Everything you play and like builds your own picks. Find music Identify a song Trending now See all Gulsanam Mamazoitova Lavanda 03:54 Unknown artist Elyorbek Meliboyev Intizorim 03:21 Unknown artist Asilbek Amanulloh Bu kecha 03:45 Unknown artist Farhod Tajimetov Onamni sochida oqlar 03:37 Unknown artist Hilola Samirazar Sensizlikda 02:55 Unknown artist Toxir Askarov Devonalar etma 03:15 Unknown artist Feruza Karimova Dastingdan 04:05 Unknown artist Aka-uka Farhodovlar Dunyo 05:03 Unknown artist Olloyorxon Dunyo 03:43 Unknown artist Jam Afruz Qiz bola 02:41 Unknown artist Yunkaa O'ynading 02:33 Unknown artist Asad Toshpulatov Yomg'ir ostida 03:14 Unknown artist Farruh Fazel Daydib 03:09 Unknown artist Dj Zuxa, Dj Tab, Asilbek Amanulloh Oppoq aka (Remix) 02:53 Unknown artist Browse genres See all Uzbek music Pop Lo-Fi House Techno Hip-Hop Ready to use offline",
+        "nav": [
+          "Auralis",
+          "HomeHome",
+          "SearchSearch",
+          "ChartsCharts",
+          "GenresGenres",
+          "ListenListen",
+          "LibraryLibrary",
+          "Sign inSign in",
+          "StatusStatus",
+          "Home",
+          "Search",
+          "Listen",
+          "Library",
+          "Profile"
+        ],
+        "lang": "en",
+        "technologies": [
+          "Tailwind CSS",
+          "Cloudflare"
+        ],
+        "byteLength": 1117
+      },
+      "screenshots": {
+        "desktop-1": {
+          "avif": [
+            "/projects/auralis/desktop-1-480.avif",
+            "/projects/auralis/desktop-1-960.avif",
+            "/projects/auralis/desktop-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/auralis/desktop-1-480.webp",
+            "/projects/auralis/desktop-1-960.webp",
+            "/projects/auralis/desktop-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/auralis/desktop-1-480.avif 480w, /projects/auralis/desktop-1-960.avif 960w, /projects/auralis/desktop-1-1600.avif 1600w",
+          "srcsetWebp": "/projects/auralis/desktop-1-480.webp 480w, /projects/auralis/desktop-1-960.webp 960w, /projects/auralis/desktop-1-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIEBf/EABwQAAICAgMAAAAAAAAAAAAAAAECAAQDMRETIv/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDbvNkTjriVjYLgufMry6hTQgX/2Q==",
+          "dominant": "#f8f8f8"
+        },
+        "desktop-2": {
+          "avif": [
+            "/projects/auralis/desktop-2-480.avif",
+            "/projects/auralis/desktop-2-960.avif",
+            "/projects/auralis/desktop-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/auralis/desktop-2-480.webp",
+            "/projects/auralis/desktop-2-960.webp",
+            "/projects/auralis/desktop-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/auralis/desktop-2-480.avif 480w, /projects/auralis/desktop-2-960.avif 960w, /projects/auralis/desktop-2-1600.avif 1600w",
+          "srcsetWebp": "/projects/auralis/desktop-2-480.webp 480w, /projects/auralis/desktop-2-960.webp 960w, /projects/auralis/desktop-2-1600.webp 1600w",
+          "width": 3840,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIEBf/EABwQAAICAgMAAAAAAAAAAAAAAAECAAQDMRETIv/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDbvNkTjriVjYLgufMry6hTQgX/2Q==",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-1": {
+          "avif": [
+            "/projects/auralis/mobile-1-480.avif",
+            "/projects/auralis/mobile-1-960.avif",
+            "/projects/auralis/mobile-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/auralis/mobile-1-480.webp",
+            "/projects/auralis/mobile-1-960.webp",
+            "/projects/auralis/mobile-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/auralis/mobile-1-480.avif 480w, /projects/auralis/mobile-1-960.avif 780w, /projects/auralis/mobile-1-1600.avif 780w",
+          "srcsetWebp": "/projects/auralis/mobile-1-480.webp 480w, /projects/auralis/mobile-1-960.webp 780w, /projects/auralis/mobile-1-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAbEAACAQUAAAAAAAAAAAAAAAAAAgEDBEFSkf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AupUTLx0E1bRNnAQx/9k=",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-2": {
+          "avif": [
+            "/projects/auralis/mobile-2-480.avif",
+            "/projects/auralis/mobile-2-960.avif",
+            "/projects/auralis/mobile-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/auralis/mobile-2-480.webp",
+            "/projects/auralis/mobile-2-960.webp",
+            "/projects/auralis/mobile-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/auralis/mobile-2-480.avif 480w, /projects/auralis/mobile-2-960.avif 780w, /projects/auralis/mobile-2-1600.avif 780w",
+          "srcsetWebp": "/projects/auralis/mobile-2-480.webp 480w, /projects/auralis/mobile-2-960.webp 780w, /projects/auralis/mobile-2-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAbEAACAQUAAAAAAAAAAAAAAAAAAgEDBEFSkf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AupUTLx0E1bRNnAQx/9k=",
+          "dominant": "#f8f8f8"
+        }
+      },
+      "content": {
+        "uz": {
+          "title": "Auralis musiqa",
+          "category": "Musiqa",
+          "description": "Musiqa servisi: qidiruv, qo'shiqni aniqlash, hitlar jadvali va janrlar bo'yicha katalog. Shaxsiy pleylistlar va offlayn rejim.",
+          "highlights": [
+            "Qo'shiqni telefonga tinglab aniqlash funksiyasi",
+            "Trendlar, janrlar va shaxsiy kutubxona",
+            "Offlayn rejim (service worker bilan)"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "Service Worker"
+          ]
+        },
+        "ru": {
+          "title": "Auralis музыка",
+          "category": "Музыка",
+          "description": "Музыкальный сервис: поиск, определение песни, чарты и каталог по жанрам. Личные плейлисты и офлайн-режим.",
+          "highlights": [
+            "Определение песни по звуку с телефона",
+            "Тренды, жанры и личная библиотека",
+            "Офлайн-режим (на service worker)"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "Service Worker"
+          ]
+        },
+        "en": {
+          "title": "Auralis music",
+          "category": "Music",
+          "description": "Music service: search, song identification, charts and a genre catalog. Personal playlists and offline mode.",
+          "highlights": [
+            "Identify a song by listening through your phone",
+            "Trends, genres and a personal library",
+            "Offline mode (via service worker)"
+          ],
+          "stack": [
+            "Tailwind CSS",
+            "Cloudflare",
+            "Service Worker"
+          ]
+        }
+      },
+      "notes": []
+    },
+    {
+      "url": "https://t.me/ytstreamsbot",
+      "slug": "ytstreamsbot",
+      "status": "ready",
+      "fetchedAt": "2026-12-03T17:58:22.482Z",
+      "extracted": {
+        "title": "Telegram: Launch @ytstreamsbot",
+        "metaDescription": "",
+        "h1": [],
+        "h2": [],
+        "visibleTextSample": "DOWNLOAD Music Finder @ytstreamsbot Поиск, распознавание музыки, тексты песен и скачивание видео. by: @wxkow START BOT",
+        "nav": [],
+        "lang": "",
+        "technologies": [
+          "Bootstrap",
+          "Telegram"
+        ],
+        "byteLength": 118
+      },
+      "screenshots": {
+        "desktop-1": {
+          "avif": [
+            "/projects/ytstreamsbot/desktop-1-480.avif",
+            "/projects/ytstreamsbot/desktop-1-960.avif",
+            "/projects/ytstreamsbot/desktop-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/ytstreamsbot/desktop-1-480.webp",
+            "/projects/ytstreamsbot/desktop-1-960.webp",
+            "/projects/ytstreamsbot/desktop-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/ytstreamsbot/desktop-1-480.avif 480w, /projects/ytstreamsbot/desktop-1-960.avif 960w, /projects/ytstreamsbot/desktop-1-1600.avif 1600w",
+          "srcsetWebp": "/projects/ytstreamsbot/desktop-1-480.webp 480w, /projects/ytstreamsbot/desktop-1-960.webp 960w, /projects/ytstreamsbot/desktop-1-1600.webp 1600w",
+          "width": 1920,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAID/8QAHBAAAgICAwAAAAAAAAAAAAAAAAECAwQxERMh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQEBAQEAAAAAAAAAAAAAAAABAAIR/9oADAMBAAIRAxEAPwB9XZXLl+mksiTZb0HnsiaWCcv/2Q==",
+          "dominant": "#88b888"
+        },
+        "desktop-2": {
+          "avif": [
+            "/projects/ytstreamsbot/desktop-2-480.avif",
+            "/projects/ytstreamsbot/desktop-2-960.avif",
+            "/projects/ytstreamsbot/desktop-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/ytstreamsbot/desktop-2-480.webp",
+            "/projects/ytstreamsbot/desktop-2-960.webp",
+            "/projects/ytstreamsbot/desktop-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/ytstreamsbot/desktop-2-480.avif 480w, /projects/ytstreamsbot/desktop-2-960.avif 960w, /projects/ytstreamsbot/desktop-2-1600.avif 1600w",
+          "srcsetWebp": "/projects/ytstreamsbot/desktop-2-480.webp 480w, /projects/ytstreamsbot/desktop-2-960.webp 960w, /projects/ytstreamsbot/desktop-2-1600.webp 1600w",
+          "width": 1920,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwIE/8QAGhAAAgMBAQAAAAAAAAAAAAAAAAIBAzERQf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAEREv/aAAwDAQACEQMRAD8A31TYjd0R72mSvAn0jpsEh//Z",
+          "dominant": "#88b888"
+        },
+        "mobile-1": {
+          "avif": [
+            "/projects/ytstreamsbot/mobile-1-480.avif",
+            "/projects/ytstreamsbot/mobile-1-960.avif",
+            "/projects/ytstreamsbot/mobile-1-1600.avif"
+          ],
+          "webp": [
+            "/projects/ytstreamsbot/mobile-1-480.webp",
+            "/projects/ytstreamsbot/mobile-1-960.webp",
+            "/projects/ytstreamsbot/mobile-1-1600.webp"
+          ],
+          "srcsetAvif": "/projects/ytstreamsbot/mobile-1-480.avif 480w, /projects/ytstreamsbot/mobile-1-960.avif 780w, /projects/ytstreamsbot/mobile-1-1600.avif 780w",
+          "srcsetWebp": "/projects/ytstreamsbot/mobile-1-480.webp 480w, /projects/ytstreamsbot/mobile-1-960.webp 780w, /projects/ytstreamsbot/mobile-1-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQG/8QAGRAAAwEBAQAAAAAAAAAAAAAAAAECAxEx/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAAMBAAAAAAAAAAAAAAAAAAABEzH/2gAMAwEAAhEDEQA/ANC1NPjQIstbqfQCiQdP/9k=",
+          "dominant": "#f8f8f8"
+        },
+        "mobile-2": {
+          "avif": [
+            "/projects/ytstreamsbot/mobile-2-480.avif",
+            "/projects/ytstreamsbot/mobile-2-960.avif",
+            "/projects/ytstreamsbot/mobile-2-1600.avif"
+          ],
+          "webp": [
+            "/projects/ytstreamsbot/mobile-2-480.webp",
+            "/projects/ytstreamsbot/mobile-2-960.webp",
+            "/projects/ytstreamsbot/mobile-2-1600.webp"
+          ],
+          "srcsetAvif": "/projects/ytstreamsbot/mobile-2-480.avif 480w, /projects/ytstreamsbot/mobile-2-960.avif 780w, /projects/ytstreamsbot/mobile-2-1600.avif 780w",
+          "srcsetWebp": "/projects/ytstreamsbot/mobile-2-480.webp 480w, /projects/ytstreamsbot/mobile-2-960.webp 780w, /projects/ytstreamsbot/mobile-2-1600.webp 780w",
+          "width": 780,
+          "lqip": "data:image/jpeg;base64,/9j/2wBDABkRExYTEBkWFBYcGxkeJT4pJSIiJUw3Oi0+WlBfXllQV1ZkcJB6ZGqIbFZXfap+iJSZoaKhYXiwva+cu5CeoZr/2wBDARscHCUhJUkpKUmaZ1dnmpqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampr/wAARCAAQAAcDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQG/8QAGRAAAwEBAQAAAAAAAAAAAAAAAAECAxEh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQEBAQEAAAAAAAAAAAAAAAABAAMx/9oADAMBAAIRAxEAPwDQuZp8aBFjrdT6wQ6BHb//2Q==",
+          "dominant": "#f8f8f8"
+        }
+      },
+      "content": {
+        "uz": {
+          "title": "YT Streams bot",
+          "category": "Telegram bot",
+          "description": "Telegram'da musiqa topish, qo'shiqni ovozdan aniqlash va TikTok, Instagram, YouTube, X va boshqa tarmoqlardan video yuklab olish boti.",
+          "highlights": [
+            "Qo'shiq yoki ijrochi nomi bo'yicha qidiruv — muqova bilan",
+            "Ovozli xabar yoki video orqali qo'shiqni aniqlash",
+            "TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK'dan yuklab olish"
+          ],
+          "stack": [
+            "Telegram Bot API",
+            "Node.js"
+          ]
+        },
+        "ru": {
+          "title": "YT Streams bot",
+          "category": "Telegram-бот",
+          "description": "Telegram-бот: поиск музыки, определение песни по голосу и скачивание видео из TikTok, Instagram, YouTube, X и других сетей.",
+          "highlights": [
+            "Поиск по названию трека или исполнителя — с обложкой",
+            "Определение песни по голосовому сообщению или видео",
+            "Скачивание из TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK"
+          ],
+          "stack": [
+            "Telegram Bot API",
+            "Node.js"
+          ]
+        },
+        "en": {
+          "title": "YT Streams bot",
+          "category": "Telegram bot",
+          "description": "Telegram bot: find music, recognise a song by voice and download videos from TikTok, Instagram, YouTube, X and other networks.",
+          "highlights": [
+            "Search by track or artist name — with cover art",
+            "Recognise a song from a voice message or video",
+            "Download from TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK"
+          ],
+          "stack": [
+            "Telegram Bot API",
+            "Node.js"
+          ]
+        }
+      },
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "home": {
+      "title": "Vebox — veb-sayt, bot va ilova buyurtma qilish",
+      "description": "Vebox Namanganda veb-sayt, Telegram bot, SaaS panel va o'yin yaratadi. Real ishlar, aniq muddat, ishga tushirishgacha qo'llab-quvvatlash. Narxni bir kunda aniqlaymiz."
+    },
+    "services": {
+      "title": "Xizmatlar — veb, bot, SaaS, AI | Vebox",
+      "description": "Vebox xizmatlari: veb-ilovalar, SaaS va admin panellar, Telegram botlar, AI chat interfeyslari, o'yinlar, korporativ saytlar. Har biri bo'yicha muddat va natija."
+    },
+    "serviceDetail": {
+      "title": "{name} — buyurtma qilish | Vebox",
+      "description": "{short} Vebox: aniqlangan vazifa, shaffof muddat, ishga tushirishgacha qo'llab-quvvatlash. Namangan, butun O'zbekiston."
+    },
+    "projects": {
+      "title": "Ishlar — real loyihalar portfolio | Vebox",
+      "description": "Vebox ishlari: shaxmat platformasi, ishlab chiqaruvchi sayti, tibbiy servis katalogi, musiqa servisi. Haqiqiy skrinshotlar, stack va natijalar."
+    },
+    "projectDetail": {
+      "title": "{name} — ish tafsilotlari | Vebox",
+      "description": "{description}"
+    },
+    "process": {
+      "title": "Qanday ishlaymiz — 4 qadam | Vebox",
+      "description": "Brif, prototip, ishlab chiqish, ishga tushirish. Har bir bosqichning aniq muddati va natijasi — Vebox ish jarayoni."
+    },
+    "faq": {
+      "title": "Savol-javoblar — narx, muddat, qo'llab-quvvatlash | Vebox",
+      "description": "Vebox haqida ko'p so'raladigan savollar: narx qanday hisoblanadi, muddat, to'lov (Click/Payme), hosting, qo'llab-quvvatlash."
+    },
+    "contact": {
+      "title": "Aloqa — telefon, Telegram, forma | Vebox",
+      "description": "Vebox bilan bog'laning: telefon, Telegram, email yoki forma. Telefoningizni qoldiring — bir ish kuni ichida javob beramiz."
+    },
+    "privacy": {
+      "title": "Maxfiylik siyosati | Vebox",
+      "description": "Vebox formasi qanday ma'lumot oladi, IP bloki nima yig'adi va nima saqlaydi. Ochiq va qisqa."
+    }
+  },
+  "nav": {
+    "services": "Xizmatlar",
+    "projects": "Ishlar",
+    "process": "Jarayon",
+    "faq": "FAQ",
+    "contact": "Aloqa",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "skip": "Asosiy kontentga o'tish",
+    "langLabel": "Til",
+    "privacy": "Maxfiylik"
+  },
+  "common": {
+    "brand": "Vebox",
+    "ctaContact": "Bog'lanish",
+    "ctaProjects": "Ishlarni ko'rish",
+    "ctaAllServices": "Barcha xizmatlar",
+    "ctaAllProjects": "Barcha ishlar",
+    "openSite": "Saytni ochish",
+    "backTo": "Orqaga",
+    "prev": "Oldingi",
+    "next": "Keyingi",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "techLabel": "Texnologiyalar",
+    "categoryLabel": "Kategoriya",
+    "visit": "Tashrif",
+    "readMore": "Batafsil",
+    "breadcrumbHome": "Bosh sahifa",
+    "from": "dan",
+    "close": "Yopish"
+  },
+  "hero": {
+    "badge": "Namangan · veb-studiya",
+    "title": "Veb-sayt, bot va ilova — noldan ishga tushirishgacha",
+    "lead": "Vebox g'oyangizni o'lchovli mahsulotga aylantiradi: prototip, kod, ishga tushirish va undan keyingi yordam.",
+    "ctaPrimary": "Ishlarni ko'rish",
+    "ctaSecondary": "Loyihani muhokama qilish"
+  },
+  "geo": {
+    "greetingMorning": "Xayrli tong",
+    "greetingDay": "Xayrli kun",
+    "greetingEvening": "Xayrli kech",
+    "greetingNight": "Tungi salom",
+    "fromPlace": "{place}dan salom",
+    "fromPlaceUnknown": "Salom",
+    "nearest": "Eng yaqin Cloudflare nuqtasi: {colo}",
+    "ping": "taxminiy kechikish ~{ms} ms",
+    "loadTime": "Bu sahifa sizga {sec} soniyada yetib keldi",
+    "screen": "Ekran: {w}×{h}",
+    "privacyNote": "Bu ma'lumot sizning brauzeringiz so'rovidan olindi, hech qayerda saqlanmaydi.",
+    "dismiss": "Bloklarni yopish",
+    "radar": "Radar"
+  },
+  "home": {
+    "servicesTitle": "Nima qilamiz",
+    "servicesLead": "To'rt qirrali: interfeys, mantiq, integratsiya va ishga tushirish.",
+    "projectsTitle": "Tanlangan ishlar",
+    "projectsLead": "Har bir ish — tirik mahsulot. Skrinshotlar saytdan olingan.",
+    "processTitle": "Qanday ishlaymiz",
+    "processLead": "To'rt qadam. Har birida — aniq natija va muddat.",
+    "processAll": "Jarayonni batafsil ko'rish",
+    "techTitle": "Texnologiyalar",
+    "techLead": "Yengil boshlaymiz, o'sishga joy qoldiramiz.",
+    "faqTitle": "Savol-javoblar",
+    "faqLead": "Narx, muddat va to'lov haqida — qisqa.",
+    "faqAll": "Barcha savollar",
+    "contactTitle": "Loyihangiz bormi?",
+    "contactLead": "Telefoningizni qoldiring yoki yozing — bir ish kuni ichida javob beramiz.",
+    "contactCta": "Formani ochish"
+  },
+  "servicesPage": {
+    "title": "Xizmatlar",
+    "lead": "Mahsulot turiga qaraymiz: sayt, panel, bot, o'yin. Quyida har bir yo'nalish — nima qilamiz, qanday natija olasiz.",
+    "included": "Nima kiradi",
+    "stackTitle": "Ishlatadigan texnologiyalar",
+    "nextCta": "Bu yo'nalish bo'yicha ishlar",
+    "contactCta": "Loyihani muhokama qilish"
+  },
+  "services": {
+    "websites": {
+      "title": "Veb-saytlar",
+      "short": "Korporativ sayt va landing sahifalar — matn, SEO va tez yuklanish bilan.",
+      "lead": "Bir sahifali landing'dan ko'p sahifali korporativ saytgacha. Har bir sahifa qidiruv uchun yoziladi, har bir rasm siqiladi.",
+      "points": [
+        {
+          "title": "Tuzilma va matn",
+          "text": "Sahifalar tuzilmasi mijoz savolidan boshlanadi — 'narx qancha', 'muddat qancha', 'ishonish mumkinmi'."
+        },
+        {
+          "title": "SEO asosi",
+          "text": "Har bir sahifada noyob title, description, hreflang va JSON-LD. Sitemap va robots tayyor."
+        },
+        {
+          "title": "Tezlik",
+          "text": "AVIF/WebP, kichik JS, LCP 2 soniyadan kam. Lighthouse natijasi topshiriladi."
+        },
+        {
+          "title": "Kontent boshqaruvi",
+          "text": "Kerak bo'lsa admin paneldan matn va mahsulotlarni o'zingiz yangilaysiz."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Cloudflare"
+      ]
+    },
+    "web-apps": {
+      "title": "Veb-ilovalar",
+      "short": "Login, rollar, dashboard va real vaqtda ma'lumot — brauzerda ishlaydigan tizimlar.",
+      "lead": "Bu oddiy sayt emas: foydalanuvchilar kiradi, ma'lumot kiritadi, jarayon kuzatiladi. Arxitektura o'sishga mo'ljallanadi.",
+      "points": [
+        {
+          "title": "Kirish va rollar",
+          "text": "Email/telefon orqali kirish, admin/menejer/foydalanuvchi rollari, sessiyalar xavfsiz saqlanadi."
+        },
+        {
+          "title": "Dashboard",
+          "text": "Filtrlar, jadvallar, eksport. Kerakli raqamlar bir ekranda — qazish shart emas."
+        },
+        {
+          "title": "Real vaqt",
+          "text": "Socket.IO bilan yangilanishlar jonli keladi: bildirishnomalar, statuslar, chat."
+        },
+        {
+          "title": "Integratsiyalar",
+          "text": "To'lov (Click, Payme), SMS, Telegram, 1C yoki boshqa tizimlar bilan almashinuv."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Socket.IO"
+      ]
+    },
+    "saas": {
+      "title": "SaaS va admin panellar",
+      "short": "Obuna, tariflar, ko'p tenantli tizimlar va ichki boshqaruv panellari.",
+      "lead": "SaaS — bu koddan ko'ra ko'p: tarif, limit, hisob-faktura, qo'llab-quvvatlash. Hammasi bir martalik ishlab chiqishda o'ylab chiqiladi.",
+      "points": [
+        {
+          "title": "Tarif va obuna",
+          "text": "Oylik/yillik tariflar, limitlar, trial davri. To'lov oqimi Click va Payme bilan ulanadi."
+        },
+        {
+          "title": "Ko'p tenant",
+          "text": "Bitta tizimda yuzlab kompaniya — har birining ma'lumoti ajratilgan."
+        },
+        {
+          "title": "Admin panel",
+          "text": "Foydalanuvchilar, to'lovlar, sozlamalar. Har bir amal logga yoziladi."
+        },
+        {
+          "title": "Metrika",
+          "text": "Churn, MRR, faollik — panel ichida ko'rinadi, Excel talab qilinmaydi."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Go",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare"
+      ]
+    },
+    "telegram-bots": {
+      "title": "Telegram botlar",
+      "short": "Buyurtma, qabulxona, bildirishnoma va to'lov — bot ichida to'liq oqimlar.",
+      "lead": "Telegram — O'zbekistondagi eng tez kanal. Bot orqali mijoz buyurtma beradi, status ko'radi, to'laydi. Siz esa barchasini bir paneldan ko'rasiz.",
+      "points": [
+        {
+          "title": "Buyurtma oqimi",
+          "text": "Inline tugmalar, holatlar, savat. Mijoz yozmaydi — tanlaydi."
+        },
+        {
+          "title": "To'lov",
+          "text": "Click va Payme to'g'ridan-to'g'ri bot ichida. To'lov tasdig'i avtomat keladi."
+        },
+        {
+          "title": "Bildirishnomalar",
+          "text": "Yangi buyurtma, to'lov, savol — admin chatiga darhol. O'z vaqtida javob."
+        },
+        {
+          "title": "WebApp interfeys",
+          "text": "Kerak bo'lsa bot ichida to'liq veb-ilova ochiladi — mini-app."
+        }
+      ],
+      "stack": [
+        "Telegram Bot API",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare Workers"
+      ]
+    },
+    "ai-chat": {
+      "title": "AI chat interfeyslar",
+      "short": "Savol-javob botlari, bilim bazasi ustida ishlaydigan yordamchi va matn generatsiyasi.",
+      "lead": "AI — bu sehr emas, aniq vazifa. Qo'llanma, narxlar yoki hujjatlar asosida javob beruvchi yordamchi, operator uchun tayyor javoblar, matn yordamchisi.",
+      "points": [
+        {
+          "title": "Bilim bazasi",
+          "text": "Sizning hujjatlaringiz asosida javob beradi. Manbasini ko'rsatadi — uydirmaydi."
+        },
+        {
+          "title": "Til",
+          "text": "O'zbek, rus, ingliz tillarida. Tarjima talab qilinmaydi."
+        },
+        {
+          "title": "Operator yordami",
+          "text": "Mijoz savoliga tayyor javob taklif qiladi — operator faqat tasdiqlaydi."
+        },
+        {
+          "title": "Xarajat nazorati",
+          "text": "So'rovlar hisoblanadi, limitlar qo'yiladi. Token byudjeti oshmaydi."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "OpenAI API",
+        "PostgreSQL",
+        "pgvector",
+        "Cloudflare Workers"
+      ]
+    },
+    "games": {
+      "title": "O'yinlar",
+      "short": "Brauzer va Telegram uchun o'yinlar: mexanika, reyting, real vaqtli o'yin.",
+      "lead": "Oddiy arcade'dan to'liq multiplayer platformagacha. O'yin qiziqlik bilan birga texnik jihatdan mustahkam bo'lishi kerak.",
+      "points": [
+        {
+          "title": "Multiplayer",
+          "text": "Real vaqtli o'yin, navbat, reconnect. Socket.IO asosida."
+        },
+        {
+          "title": "Bot raqiblar",
+          "text": "Darajalarga bo'lingan AI raqiblar — o'rganishdan o'yingacha."
+        },
+        {
+          "title": "Reyting va profil",
+          "text": "Statistika, o'yin tarixi, pog'onalar."
+        },
+        {
+          "title": "Mobil moslashuv",
+          "text": "Telefonda bir qo'l bilan o'ynaladi. Touch boshqaruv alohida sozlanadi."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Socket.IO",
+        "Canvas",
+        "WebGL",
+        "Node.js"
+      ]
+    }
+  },
+  "projectsPage": {
+    "title": "Ishlar",
+    "lead": "Har bir mahsulot tirik — havola orqali o'zingiz ko'rishingiz mumkin. Skrinshotlar saytlardan olingan, hech narsa qo'shilmagan.",
+    "filterLabel": "Kategoriya bo'yicha filtr",
+    "filterAll": "Hammasi",
+    "openProject": "Ishni ochish",
+    "empty": "Bu kategoriyada hozircha ish yo'q.",
+    "listLabel": "Ishlar ro'yxati"
+  },
+  "projectDetail": {
+    "highlights": "Asosiy xususiyatlar",
+    "stack": "Texnologiyalar",
+    "about": "Loyiha haqida",
+    "screenshots": "Skrinshotlar",
+    "desktop": "Ish stoli",
+    "mobile": "Mobil",
+    "visitSite": "Saytni ochish",
+    "prevProject": "Oldingi ish",
+    "nextProject": "Keyingi ish",
+    "backToProjects": "Barcha ishlar"
+  },
+  "processPage": {
+    "title": "Qanday ishlaymiz",
+    "lead": "To'rt bosqich. Har birida nima olasiz va qancha vaqt ketishi ochiq yozilgan. Vazifa kattaligiga qarab muddat ± bir necha kun farq qilishi mumkin.",
+    "stepLabel": "Qadam",
+    "outcome": "Natija",
+    "timeline": "Muddat",
+    "steps": [
+      {
+        "title": "Brif",
+        "text": "Telefonda yoki Telegramda 20-30 daqiqa gaplashamiz. Nima kerak, kim uchun, qanday muammo yechilishi kerak — shular yozib olinadi.",
+        "outcome": "Vazifa hujjati va taxminiy narx oralig'i",
+        "timeline": "1-2 kun"
+      },
+      {
+        "title": "Dizayn va prototip",
+        "text": "Sahifalar tuzilmasi chiziladi, asosiy ekranlar interaktiv prototip ko'rinishida keladi. Shu bosqichda o'zgartirish arzon.",
+        "outcome": "Tasdiqlangan prototip va aniq smeta",
+        "timeline": "3-7 kun"
+      },
+      {
+        "title": "Ishlab chiqish",
+        "text": "Kod yoziladi, har hafta ko'rinadigan natija beriladi. Test muhitida turadi — istalgan payt qarab turasiz.",
+        "outcome": "Test muhitidagi ishlaydigan mahsulot",
+        "timeline": "2-8 hafta"
+      },
+      {
+        "title": "Ishga tushirish",
+        "text": "Domen, hosting, sozlamalar. Ishga tushgandan keyin 1 oy bepul yordam: xatolar tuzatiladi, savollarga javob beriladi.",
+        "outcome": "Tirik mahsulot va qo'llanma",
+        "timeline": "1-3 kun + 1 oy qo'llab-quvvatlash"
+      }
+    ],
+    "cta": "Loyihani boshlaymizmi?"
+  },
+  "techPage": {
+    "title": "Texnologiyalar",
+    "lead": "Moda uchun emas — vazifa uchun tanlanadi. Har bir texnologiya shu yerda biror sabab bilan turibdi.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "data": "Ma'lumot va infrastruktura",
+      "platform": "Platforma va integratsiyalar"
+    }
+  },
+  "tech": {
+    "frontend": [
+      {
+        "name": "Next.js",
+        "note": "App Router, server komponentlar, statik sahifalar"
+      },
+      {
+        "name": "React",
+        "note": "Interfeys mantig'i"
+      },
+      {
+        "name": "TypeScript",
+        "note": "strict rejim, xatolar kompilyatsiyada"
+      },
+      {
+        "name": "Tailwind CSS",
+        "note": "tez va izchil stilizatsiya"
+      }
+    ],
+    "backend": [
+      {
+        "name": "Node.js",
+        "note": "API va real vaqt servislar"
+      },
+      {
+        "name": "Go",
+        "note": "og'ir yuklanadigan servislar"
+      },
+      {
+        "name": "Socket.IO",
+        "note": "real vaqt aloqa"
+      },
+      {
+        "name": "Cloudflare Workers",
+        "note": "chegara (edge) hisoblash"
+      }
+    ],
+    "data": [
+      {
+        "name": "PostgreSQL",
+        "note": "asosiy baza"
+      },
+      {
+        "name": "MongoDB",
+        "note": "moslashuvchan hujjatlar"
+      },
+      {
+        "name": "Redis",
+        "note": "kesh va navbatlar"
+      },
+      {
+        "name": "Cloudflare",
+        "note": "CDN, himoya, DNS"
+      }
+    ],
+    "platform": [
+      {
+        "name": "Telegram Bot API",
+        "note": "botlar va mini-ilovalar"
+      },
+      {
+        "name": "Click / Payme",
+        "note": "to'lov integratsiyasi"
+      },
+      {
+        "name": "Playwright",
+        "note": "avtomatik testlar"
+      },
+      {
+        "name": "OpenAI API",
+        "note": "AI funksiyalar"
+      }
+    ]
+  },
+  "faqPage": {
+    "title": "Savol-javoblar",
+    "lead": "Eng ko'p so'raladigan savollar — to'g'ridan-to'g'ri javoblar bilan."
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "Narx qanday shakllanadi?",
+        "a": "Vazifa hajmi bo'yicha: sahifalar soni, funksiyalar, integratsiyalar. Brifdan keyin smeta beramiz — u yerda har bir bosqich narxi yozilgan. Yashirin to'lov yo'q."
+      },
+      {
+        "q": "Qancha vaqt ketadi?",
+        "a": "Landing — 1-2 hafta, korporativ sayt — 2-4 hafta, ilova yoki SaaS — 1-3 oy. Aniq muddat brifdan keyin, shartnomada yoziladi."
+      },
+      {
+        "q": "Sayt uch tilda bo'ladimi?",
+        "a": "Ha. O'zbek (lotin), rus va ingliz tillarida alohida sahifalar, SEO sozlamalari bilan. Qo'shimcha til qo'shish ham mumkin."
+      },
+      {
+        "q": "Hosting va domen kimniki bo'ladi?",
+        "a": "Domen sizniki — siz nom egasi bo'lib qolasiz. Hostingni tanlashga yordam beramiz yoki tayyorini boshqaramiz. Cloudflare orqali o'rnatamiz."
+      },
+      {
+        "q": "To'lov integratsiyasi qilinadimi?",
+        "a": "Ha — Click, Payme va boshqa mahalliy to'lov tizimlari. Test muhitida sinab, ishga tushganda tekshirib beramiz."
+      },
+      {
+        "q": "Qanday to'lanadi?",
+        "a": "Odatda uch bosqichda: boshlashda 50%, o'rta natijada 30%, topshirishda 20%. Kichik loyihalarda ikki bosqich ham bo'lishi mumkin."
+      },
+      {
+        "q": "Ishga tushgandan keyin nima bo'ladi?",
+        "a": "Bir oy bepul qo'llab-quvvatlash kiradi: xatolar tuzatiladi, savollarga javob beriladi. Keyin — oylik xizmat paketi yoki ehtiyojga qarab."
+      },
+      {
+        "q": "Tayyor sayt ustida ishlar misiz?",
+        "a": "Ha. Avval tekshirib, xulosani aytamiz: nima o'zgartirish kerak, qaysi qismini qayta yozish ma'qul. Keyin kelishamiz."
+      }
+    ]
+  },
+  "contactPage": {
+    "title": "Aloqa",
+    "lead": "Bitta kanal tanlang — javob bir ish kuni ichida keladi. Forma — eng tez yo'l.",
+    "cards": {
+      "phone": "Telefon",
+      "email": "Email",
+      "telegram": "Telegram",
+      "telegram2": "Telegram (ish)"
+    },
+    "formTitle": "Telefoningizni qoldiring",
+    "formLead": "Raqamingizni yozing — qo'ng'iroq qilamiz yoki Telegramdan yozamiz. Xabar — ixtiyoriy.",
+    "responseTime": "Javob vaqti: 1 ish kuni",
+    "workHours": "Dushanba–Juma, 09:00–19:00 (Asia/Tashkent)"
+  },
+  "form": {
+    "phoneLabel": "Telefon raqami",
+    "phoneHint": "O'zbekiston raqami: +998",
+    "phonePlaceholder": "90 123 45 67",
+    "messageLabel": "Xabar",
+    "messagePlaceholder": "Qisqa: nima kerak? (ixtiyoriy)",
+    "submit": "Yuborish",
+    "sending": "Yuborilmoqda...",
+    "success": "Raqamingiz qabul qilindi, tez orada bog'lanamiz",
+    "errorGeneric": "Yuborib bo'lmadi. Bir daqiqadan so'ng qayta urinib ko'ring.",
+    "errorRate": "Juda ko'p so'rov. Iltimos, biroz kuting.",
+    "errorPhone": "Raqam noto'g'ri. Format: +998 90 123 45 67",
+    "errorOperator": "Bunday operator kodi mavjud emas. Tekshirib ko'ring.",
+    "errorIncomplete": "Raqam to'liq emas — 9 ta raqam kerak.",
+    "valid": "Raqam to'g'ri",
+    "loading": "Yuborilmoqda",
+    "required": "Majburiy maydon"
+  },
+  "footer": {
+    "about": "Vebox — veb-sayt, Telegram bot, SaaS panel va o'yin ishlab chiqaruvchi studiya. Namangan, O'zbekiston.",
+    "navLabel": "Sayt bo'limlari",
+    "contactLabel": "Aloqa",
+    "rights": "© {year} Vebox. Barcha huquqlar himoyalangan.",
+    "madeIn": "Namanganda yasalgan"
+  },
+  "privacyPage": {
+    "title": "Maxfiylik siyosati",
+    "updated": "Yangilangan: 2026-yil dekabr",
+    "intro": "Bu hujjat vebox.uz sayti qanday ma'lumot ishlatishini ochiq aytadi. Qoida oddiy: faqat kerakli ma'lumot, hech qayerda ortiqcha saqlashsiz.",
+    "sections": [
+      {
+        "title": "Forma orqali yuborilgan ma'lumot",
+        "text": "Aloqa formasiga faqat telefon raqamingiz majburiy. Xabar — ixtiyoriy. Shu ma'lumot xizmat ko'rsatish uchun ishlatiladi: sizga qo'ng'iroq qilamiz yoki yozamiz. Uchinchi tomonga sotilmaydi."
+      },
+      {
+        "title": "IP-manzil va spam himoyasi",
+        "text": "So'rovlar sonini cheklash uchun IP-manzilning qisqa xesh-kodi (bir kunlik maxfiy qo'shimcha bilan) vaqtinchalik saqlanadi — o'zining o'zi emas. Yuborilgan xabar ichida to'liq IP-manzil bo'lmaydi. Honeypot maydon va Cloudflare Turnstile botlarni to'xtatadi."
+      },
+      {
+        "title": "Brauzer so'rovidan olingan ma'lumot",
+        "text": "Bosh sahifadagi salomlashuv bloki Cloudflare orqali kelgan shahar/mamlakat va sahifa yuklanish vaqtini ko'rsatadi. Bu ma'lumot brauzeringiz so'rovidan olinadi, sahifa yopilishi bilan yo'qoladi, hech qanday cookie yoki identifikator yaratilmaydi. Yagona cookie — tanlangan til (NEXT_LOCALE)."
+      },
+      {
+        "title": "Analitika",
+        "text": "Cookie ishlatmaydigan Cloudflare Web Analytics qo'llanilishi mumkin. U shaxsiy identifikatorlar yaratmaydi."
+      },
+      {
+        "title": "Sizning huqingiz",
+        "text": "Ma'lumotlaringizni o'chirishni so'rashingiz mumkin — email yoki Telegram orqali yozing, 3 ish kuni ichida o'chiramiz."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "404 — sahifa topilmadi",
+    "text": "Bu manzilda sahifa yo'q. Havola eskirgan bo'lishi mumkin.",
+    "home": "Bosh sahifaga o'tish",
+    "projects": "Ishlarni ko'rish"
+  }
+}

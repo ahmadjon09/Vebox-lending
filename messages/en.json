@@ -1,0 +1,552 @@
+{
+  "meta": {
+    "home": {
+      "title": "Vebox — order a website, bot or app",
+      "description": "Vebox builds websites, Telegram bots, SaaS panels and games in Namangan. Real projects, honest timelines, support after launch. Quote within a day."
+    },
+    "services": {
+      "title": "Services — web, bots, SaaS, AI | Vebox",
+      "description": "Vebox services: web applications, SaaS and admin panels, Telegram bots, AI chat interfaces, games, corporate websites. Timeline and outcome for each."
+    },
+    "serviceDetail": {
+      "title": "{name} — order | Vebox",
+      "description": "{short} Vebox: fixed scope, clear timeline, support through launch. Namangan and all of Uzbekistan."
+    },
+    "projects": {
+      "title": "Projects — real work portfolio | Vebox",
+      "description": "Vebox projects: chess platform, manufacturer website, medical service catalog, music service. Real screenshots, stack and outcomes."
+    },
+    "projectDetail": {
+      "title": "{name} — project details | Vebox",
+      "description": "{description}"
+    },
+    "process": {
+      "title": "How we work — 4 steps | Vebox",
+      "description": "Brief, prototype, development, launch. Every stage has a clear timeline and outcome — the Vebox process."
+    },
+    "faq": {
+      "title": "FAQ — pricing, timelines, support | Vebox",
+      "description": "Common questions about Vebox: how pricing works, timelines, payments (Click/Payme), hosting, support after launch."
+    },
+    "contact": {
+      "title": "Contact — phone, Telegram, form | Vebox",
+      "description": "Reach Vebox: phone, Telegram, email or form. Leave your number — we reply within one business day."
+    },
+    "privacy": {
+      "title": "Privacy policy | Vebox",
+      "description": "What the Vebox form collects, what the IP block shows and where anything is stored. Open and short."
+    }
+  },
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "process": "Process",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "langLabel": "Language",
+    "privacy": "Privacy"
+  },
+  "common": {
+    "brand": "Vebox",
+    "ctaContact": "Get in touch",
+    "ctaProjects": "See the work",
+    "ctaAllServices": "All services",
+    "ctaAllProjects": "All projects",
+    "openSite": "Open the site",
+    "backTo": "Back",
+    "prev": "Previous",
+    "next": "Next",
+    "copy": "Copy",
+    "copied": "Copied",
+    "techLabel": "Technologies",
+    "categoryLabel": "Category",
+    "visit": "Visit",
+    "readMore": "Read more",
+    "breadcrumbHome": "Home",
+    "from": "from",
+    "close": "Close"
+  },
+  "hero": {
+    "badge": "Namangan · web studio",
+    "title": "Websites, bots and apps — from zero to launch",
+    "lead": "Vebox turns an idea into a product with a measurable outcome: prototype, code, launch and support after it.",
+    "ctaPrimary": "See the work",
+    "ctaSecondary": "Discuss a project"
+  },
+  "geo": {
+    "greetingMorning": "Good morning",
+    "greetingDay": "Good afternoon",
+    "greetingEvening": "Good evening",
+    "greetingNight": "Good night",
+    "fromPlace": "Hello from {place}",
+    "fromPlaceUnknown": "Hello",
+    "nearest": "Nearest Cloudflare point: {colo}",
+    "ping": "latency ~{ms} ms",
+    "loadTime": "This page reached you in {sec} seconds",
+    "screen": "Screen: {w}×{h}",
+    "privacyNote": "This data comes from your browser request and is never stored anywhere.",
+    "dismiss": "Dismiss block",
+    "radar": "Radar"
+  },
+  "home": {
+    "servicesTitle": "What we do",
+    "servicesLead": "Four sides of the job: interface, logic, integrations and launch.",
+    "projectsTitle": "Selected work",
+    "projectsLead": "Every project is a live product. Screenshots are taken from the real sites.",
+    "processTitle": "How we work",
+    "processLead": "Four steps. Each one ends with a concrete result and timeline.",
+    "processAll": "See the full process",
+    "techTitle": "Technologies",
+    "techLead": "Start light, leave room to grow.",
+    "faqTitle": "Questions & answers",
+    "faqLead": "Pricing, timelines and payments — briefly.",
+    "faqAll": "All questions",
+    "contactTitle": "Got a project?",
+    "contactLead": "Leave your number or write to us — we reply within one business day.",
+    "contactCta": "Open the form"
+  },
+  "servicesPage": {
+    "title": "Services",
+    "lead": "It depends on the product: site, panel, bot, game. Below is what we do and what you get in each direction.",
+    "included": "What's included",
+    "stackTitle": "Technologies",
+    "nextCta": "Work in this direction",
+    "contactCta": "Discuss a project"
+  },
+  "services": {
+    "websites": {
+      "title": "Websites",
+      "short": "Corporate sites and landings — with copy, SEO and fast loading.",
+      "lead": "From a one-page landing to a multi-page corporate site. Every page is written for search, every image is compressed.",
+      "points": [
+        {
+          "title": "Structure and copy",
+          "text": "Pages start from the customer's questions — \"how much\", \"how long\", \"can I trust this\"."
+        },
+        {
+          "title": "SEO foundation",
+          "text": "Every page gets its own title, description, hreflang and JSON-LD. Sitemap and robots included."
+        },
+        {
+          "title": "Speed",
+          "text": "AVIF/WebP, small JS, LCP under two seconds. Lighthouse report included."
+        },
+        {
+          "title": "Content control",
+          "text": "If needed, you update copy and products yourself through the admin."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Cloudflare"
+      ]
+    },
+    "web-apps": {
+      "title": "Web applications",
+      "short": "Logins, roles, dashboards and real-time data — systems that run in the browser.",
+      "lead": "This is not a brochure site: people log in, enter data and watch processes move. The architecture is built to grow.",
+      "points": [
+        {
+          "title": "Access and roles",
+          "text": "Email or phone login, admin/manager/user roles, sessions stored safely."
+        },
+        {
+          "title": "Dashboard",
+          "text": "Filters, tables, exports. The numbers you need on one screen — no digging."
+        },
+        {
+          "title": "Real time",
+          "text": "Socket.IO keeps notifications, statuses and chat live."
+        },
+        {
+          "title": "Integrations",
+          "text": "Payments (Click, Payme), SMS, Telegram, data exchange with 1C or other systems."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Socket.IO"
+      ]
+    },
+    "saas": {
+      "title": "SaaS and admin panels",
+      "short": "Subscriptions, pricing tiers, multi-tenant systems and internal control panels.",
+      "lead": "SaaS is more than code: plans, limits, invoicing, support. All of it is designed during development, not bolted on later.",
+      "points": [
+        {
+          "title": "Plans and billing",
+          "text": "Monthly and yearly tiers, limits, trial periods. Payments wired to Click and Payme."
+        },
+        {
+          "title": "Multi-tenant",
+          "text": "Hundreds of companies in one system — each one's data isolated."
+        },
+        {
+          "title": "Admin panel",
+          "text": "Users, payments, settings. Every action goes to the log."
+        },
+        {
+          "title": "Metrics",
+          "text": "Churn, MRR, activity — inside the panel, no Excel required."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Go",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare"
+      ]
+    },
+    "telegram-bots": {
+      "title": "Telegram bots",
+      "short": "Orders, booking, notifications and payments — full flows inside a bot.",
+      "lead": "Telegram is the fastest channel in Uzbekistan. Customers order, track status and pay. You watch it all from one panel.",
+      "points": [
+        {
+          "title": "Order flow",
+          "text": "Inline buttons, states, cart. The customer picks instead of typing."
+        },
+        {
+          "title": "Payments",
+          "text": "Click and Payme inside the bot. Payment confirmation arrives automatically."
+        },
+        {
+          "title": "Notifications",
+          "text": "New order, payment, question — straight to the admin chat. Replies on time."
+        },
+        {
+          "title": "WebApp interface",
+          "text": "When needed, a full web app opens right inside the bot — a mini app."
+        }
+      ],
+      "stack": [
+        "Telegram Bot API",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Cloudflare Workers"
+      ]
+    },
+    "ai-chat": {
+      "title": "AI chat interfaces",
+      "short": "Support bots, knowledge-base assistants and text generation.",
+      "lead": "AI is not magic, it's a specific job: an assistant answering from your documents, ready-made replies for operators, a writing helper.",
+      "points": [
+        {
+          "title": "Knowledge base",
+          "text": "Answers from your own documents. Shows the source — it doesn't invent."
+        },
+        {
+          "title": "Languages",
+          "text": "Uzbek, Russian, English. No translation work needed."
+        },
+        {
+          "title": "Operator assist",
+          "text": "Suggests a ready reply to the customer's question — the operator just confirms."
+        },
+        {
+          "title": "Cost control",
+          "text": "Requests are counted and capped. The token budget can't run away."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "OpenAI API",
+        "PostgreSQL",
+        "pgvector",
+        "Cloudflare Workers"
+      ]
+    },
+    "games": {
+      "title": "Games",
+      "short": "Games for the browser and Telegram: mechanics, rankings, real-time play.",
+      "lead": "From a simple arcade to a full multiplayer platform. A game has to be fun and technically solid at the same time.",
+      "points": [
+        {
+          "title": "Multiplayer",
+          "text": "Real-time play, matchmaking, reconnect. Built on Socket.IO."
+        },
+        {
+          "title": "Bot opponents",
+          "text": "AI opponents in tiers — from teaching games to strong play."
+        },
+        {
+          "title": "Ranking and profile",
+          "text": "Stats, game history, ranks."
+        },
+        {
+          "title": "Mobile play",
+          "text": "Comfortable one-handed play on phones. Touch controls tuned separately."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Socket.IO",
+        "Canvas",
+        "WebGL",
+        "Node.js"
+      ]
+    }
+  },
+  "projectsPage": {
+    "title": "Projects",
+    "lead": "Every product is live — follow the link and see for yourself. Screenshots come from the sites, nothing was added.",
+    "filterLabel": "Filter by category",
+    "filterAll": "All",
+    "openProject": "Open project",
+    "empty": "No projects in this category yet.",
+    "listLabel": "Project list"
+  },
+  "projectDetail": {
+    "highlights": "Highlights",
+    "stack": "Technologies",
+    "about": "About the project",
+    "screenshots": "Screenshots",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "visitSite": "Open the site",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "backToProjects": "All projects"
+  },
+  "processPage": {
+    "title": "How we work",
+    "lead": "Four stages. Each one states what you get and how long it takes. Exact timing may shift a few days with scope.",
+    "stepLabel": "Step",
+    "outcome": "Outcome",
+    "timeline": "Timeline",
+    "steps": [
+      {
+        "title": "Brief",
+        "text": "A 20–30 minute call by phone or Telegram. What you need, who it's for, which problem it solves — we write it down.",
+        "outcome": "A scope document and a price range",
+        "timeline": "1–2 days"
+      },
+      {
+        "title": "Design and prototype",
+        "text": "We lay out the page structure and deliver key screens as an interactive prototype. Changes cost the least at this stage.",
+        "outcome": "An approved prototype and a fixed quote",
+        "timeline": "3–7 days"
+      },
+      {
+        "title": "Development",
+        "text": "Code goes in, visible results arrive weekly. The product sits on a staging environment — drop in any time.",
+        "outcome": "A working product in staging",
+        "timeline": "2–8 weeks"
+      },
+      {
+        "title": "Launch",
+        "text": "Domain, hosting, settings. After launch, one month of free help: bugs fixed, questions answered.",
+        "outcome": "A live product and a how-to guide",
+        "timeline": "1–3 days + 1 month of support"
+      }
+    ],
+    "cta": "Start a project?"
+  },
+  "techPage": {
+    "title": "Technologies",
+    "lead": "Chosen for the job, not for fashion. Everything here earns its place.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "data": "Data and infrastructure",
+      "platform": "Platforms and integrations"
+    }
+  },
+  "tech": {
+    "frontend": [
+      {
+        "name": "Next.js",
+        "note": "App Router, server components, static pages"
+      },
+      {
+        "name": "React",
+        "note": "interface logic"
+      },
+      {
+        "name": "TypeScript",
+        "note": "strict mode, errors at build time"
+      },
+      {
+        "name": "Tailwind CSS",
+        "note": "fast, consistent styling"
+      }
+    ],
+    "backend": [
+      {
+        "name": "Node.js",
+        "note": "APIs and realtime services"
+      },
+      {
+        "name": "Go",
+        "note": "high-load services"
+      },
+      {
+        "name": "Socket.IO",
+        "note": "real-time communication"
+      },
+      {
+        "name": "Cloudflare Workers",
+        "note": "edge compute"
+      }
+    ],
+    "data": [
+      {
+        "name": "PostgreSQL",
+        "note": "main database"
+      },
+      {
+        "name": "MongoDB",
+        "note": "flexible documents"
+      },
+      {
+        "name": "Redis",
+        "note": "caching and queues"
+      },
+      {
+        "name": "Cloudflare",
+        "note": "CDN, protection, DNS"
+      }
+    ],
+    "platform": [
+      {
+        "name": "Telegram Bot API",
+        "note": "bots and mini apps"
+      },
+      {
+        "name": "Click / Payme",
+        "note": "payment processing"
+      },
+      {
+        "name": "Playwright",
+        "note": "automated tests"
+      },
+      {
+        "name": "OpenAI API",
+        "note": "AI features"
+      }
+    ]
+  },
+  "faqPage": {
+    "title": "Questions & answers",
+    "lead": "The most common questions — with straight answers."
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "How is the price calculated?",
+        "a": "By scope: number of pages, features, integrations. After the brief we give you a quote with the price of each stage. No hidden fees."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "A landing takes 1–2 weeks, a corporate site 2–4 weeks, an app or SaaS 1–3 months. Exact timing is fixed after the brief, in the contract."
+      },
+      {
+        "q": "Can the site be in three languages?",
+        "a": "Yes. Uzbek (Latin), Russian and English — separate pages with their own SEO settings. Adding another language is possible too."
+      },
+      {
+        "q": "Who owns the domain and hosting?",
+        "a": "The domain is yours — you stay the owner. We help pick hosting or take it under management. We set it up through Cloudflare."
+      },
+      {
+        "q": "Do you connect payments?",
+        "a": "Yes — Click, Payme and other local payment systems. We test in sandbox mode and verify in production at launch."
+      },
+      {
+        "q": "How does payment work?",
+        "a": "Usually in three stages: 50% at the start, 30% at a milestone, 20% at delivery. Small projects can go with two."
+      },
+      {
+        "q": "What happens after launch?",
+        "a": "One month of free support is included: bug fixes and answers to questions. After that — a monthly support package or on demand."
+      },
+      {
+        "q": "Will you take on an existing site?",
+        "a": "Yes. We review it first and tell you straight: what to change, which part is worth rewriting. Then we agree on the work."
+      }
+    ]
+  },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Pick any channel — the reply comes within one business day. The form is the fastest path.",
+    "cards": {
+      "phone": "Phone",
+      "email": "Email",
+      "telegram": "Telegram",
+      "telegram2": "Telegram (work)"
+    },
+    "formTitle": "Leave your number",
+    "formLead": "Drop your number — we'll call or write on Telegram. The message is optional.",
+    "responseTime": "Reply within 1 business day",
+    "workHours": "Mon–Fri, 09:00–19:00 (Asia/Tashkent)"
+  },
+  "form": {
+    "phoneLabel": "Phone number",
+    "phoneHint": "Uzbek number: +998",
+    "phonePlaceholder": "90 123 45 67",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Briefly: what do you need? (optional)",
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "Number received — we'll be in touch soon",
+    "errorGeneric": "Couldn't send. Try again in a minute.",
+    "errorRate": "Too many requests. Please wait a bit.",
+    "errorPhone": "Number is wrong. Format: +998 90 123 45 67",
+    "errorOperator": "No such operator code. Please check the number.",
+    "errorIncomplete": "Number is incomplete — 9 digits needed.",
+    "valid": "Number is valid",
+    "loading": "Sending",
+    "required": "Required field"
+  },
+  "footer": {
+    "about": "Vebox — a studio building websites, Telegram bots, SaaS panels and games. Namangan, Uzbekistan.",
+    "navLabel": "Site sections",
+    "contactLabel": "Contact",
+    "rights": "© {year} Vebox. All rights reserved.",
+    "madeIn": "Made in Namangan"
+  },
+  "privacyPage": {
+    "title": "Privacy policy",
+    "updated": "Updated: December 2026",
+    "intro": "This document states openly what data vebox.uz uses. The rule is simple: only what's needed, nothing stored without a reason.",
+    "sections": [
+      {
+        "title": "Data sent through the form",
+        "text": "Only your phone number is required in the contact form. The message is optional. The data is used to reach you — a call or a message. It is never sold to third parties."
+      },
+      {
+        "title": "IP address and spam protection",
+        "text": "To cap request rates, a short hash of the IP address (with a daily secret salt) is kept temporarily — not the address itself. The forwarded message carries no full IP. A honeypot field and Cloudflare Turnstile stop bots."
+      },
+      {
+        "title": "Data from your browser request",
+        "text": "The greeting block on the home page shows city/country from Cloudflare and the page load time. It comes from your browser request, disappears when the page closes, and creates no cookies or identifiers. The only cookie stores your language (NEXT_LOCALE)."
+      },
+      {
+        "title": "Analytics",
+        "text": "Cookie-free Cloudflare Web Analytics may be used. It creates no personal identifiers."
+      },
+      {
+        "title": "Your rights",
+        "text": "You can request deletion of your data — write by email or Telegram and we'll delete it within 3 business days."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "404 — page not found",
+    "text": "Nothing lives at this address. The link may be outdated.",
+    "home": "Go home",
+    "projects": "See the work"
+  }
+}

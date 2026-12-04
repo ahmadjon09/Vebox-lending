@@ -1,0 +1,240 @@
+{
+  "chess": {
+    "uz": {
+      "title": "FARZIN shaxmat",
+      "category": "O'yin",
+      "description": "Shaxmat platformasi: onlayn reytingli duel, internetsiz AI raqib va mahalliy o'yin — bitta joyda. Jonli soatlar, 5 darajali bot va reyting jadvali.",
+      "highlights": [
+        "Onlayn reytingli o'yin va jonli soatlar",
+        "5 darajali offline AI raqib (Easy dan Strong gacha)",
+        "Wi-Fi / QR orqali mahalliy o'yin"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "PWA"
+      ]
+    },
+    "ru": {
+      "title": "FARZIN шахматы",
+      "category": "Игры",
+      "description": "Шахматная платформа: онлайн-дуэли с рейтингом, офлайн-AI и игра на одном устройстве — всё в одном месте. Живые часы, боты пяти уровней и таблица лидеров.",
+      "highlights": [
+        "Онлайн-игры с рейтингом и живыми часами",
+        "Офлайн-AI пяти уровней — от Easy до Strong",
+        "Локальная игра через Wi-Fi / QR"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "PWA"
+      ]
+    },
+    "en": {
+      "title": "FARZIN chess",
+      "category": "Games",
+      "description": "Chess platform: rated online duels, offline AI and local play in one place. Live clocks, five-tier bots and a leaderboard.",
+      "highlights": [
+        "Rated online play with live clocks",
+        "Five-tier offline AI — from Easy to Strong",
+        "Local play over Wi-Fi / QR"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "PWA"
+      ]
+    }
+  },
+  "aksam": {
+    "uz": {
+      "title": "AKSAM ishlab chiqarish",
+      "category": "Ishlab chiqarish",
+      "description": "1991-yildan beri lentalar, elastik tasmalar va brend yorliqlari ishlab chiqaruvchi kompleks uchun ko'p sahifali sayt: mahsulot katalogi, buyurtma formasi va 3 tilda kontent.",
+      "highlights": [
+        "3 ta mahsulot yo'nalishi: lentalar, tasmalar, yorliqlar",
+        "Katalogda har bir mahsulot alohida sahifada",
+        "O'zbek, rus va ingliz tillari"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    },
+    "ru": {
+      "title": "AKSAM производство",
+      "category": "Производство",
+      "description": "Многостраничный сайт производственного комплекса: ленты, эластичные тасмы и брендовые ярлыки с 1991 года. Каталог, форма заказа, контент на трёх языках.",
+      "highlights": [
+        "3 направления: ленты, тасмы, ярлыки",
+        "У каждого товара в каталоге своя страница",
+        "Узбекский, русский и английский языки"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    },
+    "en": {
+      "title": "AKSAM manufacturing",
+      "category": "Manufacturing",
+      "description": "Multi-page site for a production complex making ribbons, elastic tapes and brand labels since 1991. Catalog, order form, content in three languages.",
+      "highlights": [
+        "3 product lines: ribbons, tapes, labels",
+        "Every catalog item has its own page",
+        "Uzbek, Russian and English languages"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    }
+  },
+  "commedical": {
+    "uz": {
+      "title": "COM MEDICAL servis",
+      "category": "Tibbiyot",
+      "description": "Tibbiy apparatlar ta'miri va zapchastlar katalogi: xizmatlar, narxlar bilan ehtiyot qismlar bazasi va so'rov formasi. UZI, EKG, IVL va boshqa uskunalar yo'nalishlari.",
+      "highlights": [
+        "8 ta xizmat yo'nalishi alohida sahifalarda",
+        "Zapchastlar katalogi: artikul, brend va narx bilan",
+        "Bepul diagnostika va yozma kafolat tizimi"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    },
+    "ru": {
+      "title": "COM MEDICAL сервис",
+      "category": "Медицина",
+      "description": "Ремонт медицинского оборудования и каталог запчастей: услуги, база деталей с ценами и форма заявки. Направления — УЗИ, ЭКГ, ИВЛ и другие аппараты.",
+      "highlights": [
+        "8 направлений услуг на отдельных страницах",
+        "Каталог запчастей с артикулом, брендом и ценой",
+        "Бесплатная диагностика и письменная гарантия"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    },
+    "en": {
+      "title": "COM MEDICAL service",
+      "category": "Medical",
+      "description": "Medical equipment repair and spare-parts catalog: services, a priced parts database and a request form. Covers ultrasound, ECG, ventilators and more.",
+      "highlights": [
+        "8 service areas on separate pages",
+        "Parts catalog with SKU, brand and price",
+        "Free diagnostics and written warranty"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Vercel"
+      ]
+    }
+  },
+  "auralis": {
+    "uz": {
+      "title": "Auralis musiqa",
+      "category": "Musiqa",
+      "description": "Musiqa servisi: qidiruv, qo'shiqni aniqlash, hitlar jadvali va janrlar bo'yicha katalog. Shaxsiy pleylistlar va offlayn rejim.",
+      "highlights": [
+        "Qo'shiqni telefonga tinglab aniqlash funksiyasi",
+        "Trendlar, janrlar va shaxsiy kutubxona",
+        "Offlayn rejim (service worker bilan)"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "Service Worker"
+      ]
+    },
+    "ru": {
+      "title": "Auralis музыка",
+      "category": "Музыка",
+      "description": "Музыкальный сервис: поиск, определение песни, чарты и каталог по жанрам. Личные плейлисты и офлайн-режим.",
+      "highlights": [
+        "Определение песни по звуку с телефона",
+        "Тренды, жанры и личная библиотека",
+        "Офлайн-режим (на service worker)"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "Service Worker"
+      ]
+    },
+    "en": {
+      "title": "Auralis music",
+      "category": "Music",
+      "description": "Music service: search, song identification, charts and a genre catalog. Personal playlists and offline mode.",
+      "highlights": [
+        "Identify a song by listening through your phone",
+        "Trends, genres and a personal library",
+        "Offline mode (via service worker)"
+      ],
+      "stack": [
+        "Tailwind CSS",
+        "Cloudflare",
+        "Service Worker"
+      ]
+    }
+  },
+  "ytstreamsbot": {
+    "uz": {
+      "title": "YT Streams bot",
+      "category": "Telegram bot",
+      "description": "Telegram'da musiqa topish, qo'shiqni ovozdan aniqlash va TikTok, Instagram, YouTube, X va boshqa tarmoqlardan video yuklab olish boti.",
+      "highlights": [
+        "Qo'shiq yoki ijrochi nomi bo'yicha qidiruv — muqova bilan",
+        "Ovozli xabar yoki video orqali qo'shiqni aniqlash",
+        "TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK'dan yuklab olish"
+      ],
+      "stack": [
+        "Telegram Bot API",
+        "Node.js"
+      ]
+    },
+    "ru": {
+      "title": "YT Streams bot",
+      "category": "Telegram-бот",
+      "description": "Telegram-бот: поиск музыки, определение песни по голосу и скачивание видео из TikTok, Instagram, YouTube, X и других сетей.",
+      "highlights": [
+        "Поиск по названию трека или исполнителя — с обложкой",
+        "Определение песни по голосовому сообщению или видео",
+        "Скачивание из TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK"
+      ],
+      "stack": [
+        "Telegram Bot API",
+        "Node.js"
+      ]
+    },
+    "en": {
+      "title": "YT Streams bot",
+      "category": "Telegram bot",
+      "description": "Telegram bot: find music, recognise a song by voice and download videos from TikTok, Instagram, YouTube, X and other networks.",
+      "highlights": [
+        "Search by track or artist name — with cover art",
+        "Recognise a song from a voice message or video",
+        "Download from TikTok, Instagram, YouTube, X, Pinterest, Reddit, VK"
+      ],
+      "stack": [
+        "Telegram Bot API",
+        "Node.js"
+      ]
+    }
+  }
+}
