@@ -20,9 +20,18 @@ export default function RootRedirectPage() {
       <Script id="locale-redirect" strategy="beforeInteractive">
         {REDIRECT_SCRIPT}
       </Script>
-      <p style={{ margin: 0, fontSize: "14px", opacity: 0.72 }}>
-        Vebox — vebox.uz
-      </p>
+      <h1
+        style={{
+          margin: 0,
+          maxWidth: "680px",
+          fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+          fontWeight: 600,
+          lineHeight: 1.2,
+        }}
+      >
+        Vebox — veb-saytlar, Telegram botlar, SaaS va o‘yinlar
+      </h1>
+      <p style={{ margin: 0, fontSize: "14px", opacity: 0.72 }}>vebox.uz</p>
       <nav style={{ display: "flex", gap: "12px" }} aria-label="Language">
         <Link
           href="/uz"
