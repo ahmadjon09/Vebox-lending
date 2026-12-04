@@ -98,6 +98,7 @@ export function PageHero({ variant, title, lead, above }: PageHeroProps) {
         {above}
         <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.06] font-semibold tracking-tight text-balance">
           <BlurText
+            tag="span"
             text={title}
             animateBy="words"
             direction="top"
