@@ -1,6 +1,7 @@
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/routing';
-import { NextRequest, NextResponse } from 'next/server';
+import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
+import { NextRequest, NextResponse } from "next/server";
+import { getSafeCloudflareContext } from "@/lib/cf";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -17,40 +18,56 @@ export default function proxy(req: NextRequest) {
   );
 
   if (!hasLocalePrefix) {
-    const ua = req.headers.get('user-agent') ?? '';
-    const cookieLocale = req.cookies.get('NEXT_LOCALE')?.value;
+    const ua = req.headers.get("user-agent") ?? "";
+    const cookieLocale = req.cookies.get("NEXT_LOCALE")?.value;
     const cookieValid =
-      cookieLocale && (routing.locales as readonly string[]).includes(cookieLocale)
+      cookieLocale &&
+      (routing.locales as readonly string[]).includes(cookieLocale)
         ? cookieLocale
         : null;
 
     // Search engines: / is the x-default page — always point at /uz.
     if (BOT_RE.test(ua)) {
-      return NextResponse.redirect(new URL(`/uz${pathname === '/' ? '' : pathname}`, req.url), 307);
+      return NextResponse.redirect(
+        new URL(`/uz${pathname === "/" ? "" : pathname}`, req.url),
+        307,
+      );
     }
 
     if (cookieValid) {
       return NextResponse.redirect(
-        new URL(`/${cookieValid}${pathname === '/' ? '' : pathname}`, req.url),
+        new URL(`/${cookieValid}${pathname === "/" ? "" : pathname}`, req.url),
         307,
       );
     }
 
     // Cloudflare country hints for first-time visitors.
-    const cfCountry = (req as NextRequest & { cf?: { country?: string } }).cf
-      ?.country?.toUpperCase();
-    const accept = (req.headers.get('accept-language') ?? '').toLowerCase();
+    const { cf: ctxCf } = getSafeCloudflareContext();
+    const cfCountry = (
+      ctxCf?.country ??
+      (req as NextRequest & { cf?: { country?: string } }).cf?.country ??
+      req.headers.get("cf-ipcountry")
+    )?.toUpperCase();
+    const accept = (req.headers.get("accept-language") ?? "").toLowerCase();
     let locale = routing.defaultLocale;
-    if (cfCountry === 'RU' || cfCountry === 'BY' || cfCountry === 'KZ') {
-      locale = 'ru';
-    } else if (cfCountry === 'UZ' || cfCountry === 'TJ' || cfCountry === 'TM' || cfCountry === 'KG') {
-      locale = 'uz';
-    } else if (accept.startsWith('ru')) {
-      locale = 'ru';
-    } else if (accept.startsWith('en')) {
-      locale = 'en';
+    if (cfCountry === "RU" || cfCountry === "BY" || cfCountry === "KZ") {
+      locale = "ru";
+    } else if (
+      cfCountry === "UZ" ||
+      cfCountry === "TJ" ||
+      cfCountry === "TM" ||
+      cfCountry === "KG"
+    ) {
+      locale = "uz";
+    } else if (accept.startsWith("ru")) {
+      locale = "ru";
+    } else if (accept.startsWith("en")) {
+      locale = "en";
     }
-    return NextResponse.redirect(new URL(`/${locale}${pathname === '/' ? '' : pathname}`, req.url), 307);
+    return NextResponse.redirect(
+      new URL(`/${locale}${pathname === "/" ? "" : pathname}`, req.url),
+      307,
+    );
   }
 
   return intlMiddleware(req);
@@ -58,5 +75,5 @@ export default function proxy(req: NextRequest) {
 
 export const config = {
   // Skip API routes, Next internals and all static assets.
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };
