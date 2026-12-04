@@ -18,8 +18,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build",
-    "build:next": "next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
@@ -28,9 +27,9 @@
     "sync:projects": "tsx scripts/sync-projects.ts",
     "sync:projects:force": "tsx scripts/sync-projects.ts --force",
     "test:e2e": "playwright test",
-    "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "test:form": "node scripts/test-form.mjs"
+    "preview:cf": "next build && wrangler dev",
+    "deploy:cf": "next build && wrangler deploy",
+    "test:form": "tsx scripts/test-form.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

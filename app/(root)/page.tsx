@@ -1,0 +1,42 @@
+import Link from "next/link";
+import Script from "next/script";
+
+const REDIRECT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)NEXT_LOCALE=(uz|ru|en)(?:;|$)/);var l=m?m[1]:null;if(!l){var nav=(navigator.language||'').toLowerCase();l=nav.startsWith('ru')?'ru':nav.startsWith('en')?'en':'uz';}if(window.location.pathname==='/'){window.location.replace('/'+l);}}catch(e){window.location.replace('/uz');}})();`;
+
+export default function RootRedirectPage() {
+  return (
+    <main
+      style={{
+        minHeight: "100svh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "16px",
+        padding: "24px",
+        textAlign: "center",
+      }}
+    >
+      <Script id="locale-redirect" strategy="beforeInteractive">
+        {REDIRECT_SCRIPT}
+      </Script>
+      <p style={{ margin: 0, fontSize: "14px", opacity: 0.72 }}>
+        Vebox — vebox.uz
+      </p>
+      <nav style={{ display: "flex", gap: "12px" }} aria-label="Language">
+        <Link
+          href="/uz"
+          style={{ color: "#c3f53c", textDecoration: "none", fontWeight: 600 }}
+        >
+          O‘zbekcha
+        </Link>
+        <Link href="/ru" style={{ color: "#ecefe6", textDecoration: "none" }}>
+          Русский
+        </Link>
+        <Link href="/en" style={{ color: "#ecefe6", textDecoration: "none" }}>
+          English
+        </Link>
+      </nav>
+    </main>
+  );
+}
