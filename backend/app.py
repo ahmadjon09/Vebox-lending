@@ -11,17 +11,17 @@ Start:  python app.py            (or: uvicorn app:hf_app --host 0.0.0.0 --port 7
 from __future__ import annotations
 
 import logging
+import os
 import time
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s :: %(message)s")
 
-from vbox.api import app as api_app  # noqa: E402  (API first: routes take priority)
-from vbox.runtime import server_port  # noqa: E402
-
 # ZeroGPU Spaces refuse to boot when no @spaces.GPU function is registered at
 # startup ("No @spaces.GPU function detected during startup"). This bot/API is
-# CPU-only, so register a placeholder *before* gradio is imported; the report
-# itself is sent to the ZeroGPU device API in __main__ (see spaces.zero.startup).
+# CPU-only, so register a placeholder and send the ZeroGPU startup report
+# manually in __main__ — spaces must be imported before gradio/torch.
+# (HF Gradio Spaces install their own spaces==0.52.1 alongside our
+# requirements, which is why requirements.txt pins exactly that.)
 try:
     import spaces
 
@@ -32,6 +32,9 @@ try:
 
 except ImportError:  # local dev without `spaces` installed — no-op
     spaces = None  # type: ignore[assignment]
+
+from vbox.api import app as api_app  # noqa: E402  (API first: routes take priority)
+from vbox.runtime import server_port  # noqa: E402
 
 try:
     import gradio as gr
@@ -73,9 +76,10 @@ if __name__ == "__main__":
     port = server_port()
     # ZeroGPU: send the startup report from here — gradio's launch() (which
     # normally sends it) is never called because Gradio is mounted on FastAPI
-    # and uvicorn serves the app directly. Off ZeroGPU this attribute does not
-    # exist and the report is skipped silently.
-    _report = getattr(getattr(spaces, "zero", None), "startup", None) if spaces else None
+    # and uvicorn serves the app directly. Only on ZeroGPU (SPACES_ZERO_GPU),
+    # where the device API actually exists.
+    on_zerogpu = os.environ.get("SPACES_ZERO_GPU", "").strip().lower() in {"1", "true", "yes", "on"}
+    _report = getattr(getattr(spaces, "zero", None), "startup", None) if (spaces and on_zerogpu) else None
     if callable(_report):
         try:
             _report()
