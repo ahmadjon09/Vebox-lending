@@ -254,7 +254,10 @@ class Database:
 
     async def fetch_all(self, query: str, **params: Any) -> list[dict[str, Any]]:
         q = self._q(query)
-        bound = tuple(params.values()) if self.is_sqlite else params
+        # Both drivers take positional params. Passing the dict itself to
+        # asyncpg would unpack its *keys* as values (fetch(*dict)), so the
+        # query would receive parameter names instead of values.
+        bound = tuple(params.values())
         async with self._engine.connect() as c:
             res = await c.exec_driver_sql(q, bound)
             cols = list(res.keys())
@@ -266,7 +269,7 @@ class Database:
 
     async def execute(self, query: str, **params: Any) -> int:
         q = self._q(query)
-        bound = tuple(params.values()) if self.is_sqlite else params
+        bound = tuple(params.values())
         async with self._engine.begin() as c:
             res = await c.exec_driver_sql(q, bound)
             try:
@@ -278,7 +281,7 @@ class Database:
         q = self._q(query)
         if not self.is_sqlite and "RETURNING" not in q.upper():
             q = q + " RETURNING id"
-        bound = tuple(params.values()) if self.is_sqlite else params
+        bound = tuple(params.values())
         async with self._engine.begin() as c:
             res = await c.exec_driver_sql(q, bound)
             if self.is_sqlite:
@@ -422,7 +425,9 @@ async def seed() -> None:
                 username=username,
                 name=name,
                 role=role,
-                is_online=online,
+                # Postgres BOOLEAN columns reject 1/0 (SQLite accepts them):
+                # send a real bool, which SQLite stores as 1/0 anyway.
+                is_online=bool(online),
                 sort=sort,
                 created_at=now(),
             )

@@ -80,3 +80,113 @@ def test_every_query_param_is_a_valid_asyncpg_kwarg():
     accepted = inspect.signature(asyncpg.connect).parameters
     unknown = [k for k in kwargs if k not in accepted]
     assert unknown == []
+
+
+# ── Postgres parameter binding (startup crash #2) ──────────────────────────────
+# The seed INSERT crashed with: "invalid input for query argument $4: 'is_online'
+# (a boolean is required (got type str))" — asyncpg's prepare/fetch were given
+# the raw dict, and fetch(*dict) unpacks the parameter *names* as values.
+# These tests exercise the Postgres code path (is_sqlite=False) with a fake
+# engine and assert that the bound argument is a positional tuple of values.
+
+import asyncio  # noqa: E402
+
+import vbox.db as vboxdb  # noqa: E402
+
+
+class _FakeResult:
+    def __init__(self, rows=(), keys=("id",)):
+        self._rows = list(rows)
+        self._keys = list(keys)
+        self.lastrowid = None
+        self.rowcount = len(self._rows)
+
+    def keys(self):
+        return self._keys
+
+    def fetchall(self):
+        return self._rows
+
+    def fetchone(self):
+        return self._rows[0] if self._rows else None
+
+
+class _RecordingConn:
+    def __init__(self, engine, rows=(), keys=("id",)):
+        self._engine = engine
+        self._result = _FakeResult(rows, keys)
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def exec_driver_sql(self, query, bound):
+        self._engine.calls.append((query, bound))
+        return self._result
+
+
+class _FakeEngine:
+    """Mimics the async engine's connect()/begin() context managers."""
+
+    def __init__(self, rows=(), keys=("id",)):
+        self.calls = []
+        self._rows = rows
+        self._keys = keys
+
+    def connect(self):
+        return _RecordingConn(self, self._rows, self._keys)
+
+    def begin(self):
+        return _RecordingConn(self, self._rows, self._keys)
+
+
+@pytest.fixture
+def postgres_db(monkeypatch):
+    fake = _FakeEngine(rows=[(7,)], keys=["id"])
+    monkeypatch.setattr(vboxdb.db, "_engine", fake)
+    monkeypatch.setattr(vboxdb.db, "is_sqlite", False)
+    return fake
+
+
+def test_execute_binds_positional_values_not_dict_keys(postgres_db):
+    async def run():
+        await vboxdb.db.execute(
+            "INSERT INTO supports (username, name, role, is_online, sort) VALUES (?, ?, ?, ?, ?)",
+            username="wxkow",
+            name="Vebox",
+            role="Founder",
+            is_online=True,
+            sort=1,
+        )
+
+    asyncio.run(run())
+    query, bound = postgres_db.calls[0]
+    assert query == "INSERT INTO supports (username, name, role, is_online, sort) VALUES ($1, $2, $3, $4, $5)"
+    assert bound == ("wxkow", "Vebox", "Founder", True, 1)
+    # asyncpg does bind(*bound) — keys must never appear as values.
+    assert "is_online" not in bound
+
+
+def test_fetch_all_binds_positional_values(postgres_db):
+    async def run():
+        await vboxdb.db.fetch_all("SELECT * FROM ideas WHERE user_id = ?", user_id=123)
+
+    asyncio.run(run())
+    query, bound = postgres_db.calls[0]
+    assert query == "SELECT * FROM ideas WHERE user_id = $1"
+    assert bound == (123,)
+
+
+def test_insert_returning_id_binds_positional_values(postgres_db):
+    async def run():
+        return await vboxdb.db.insert_returning_id(
+            "INSERT INTO ideas (ticket, user_id) VALUES (?, ?)", ticket="VBOX-1", user_id=42
+        )
+
+    new_id = asyncio.run(run())
+    query, bound = postgres_db.calls[0]
+    assert "RETURNING id" in query
+    assert bound == ("VBOX-1", 42)
+    assert new_id == 7
