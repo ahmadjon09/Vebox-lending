@@ -1,6 +1,6 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://vebox.uz';
 export const SITE_NAME = 'Vebox';
-export const SITE_TAGLINE = 'Vebox — sayt, bot va AI platforma';
+export const SITE_TAGLINE = 'Vebox — sayt, bot va mahsulot studiyasi';
 export const LOCALES = ['uz', 'ru', 'en'] as const;
 export type SiteLocale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: SiteLocale = 'uz';
@@ -17,9 +17,6 @@ export const CONTACT = {
   telegram1Label: 'Telegram',
   telegram2: 'https://t.me/makhmudov_sn',
   telegram2Label: '@makhmudov_sn',
-  /** Main project / idea bot — set NEXT_PUBLIC_BOT_USERNAME to your bot. */
-  botUsername: process.env.NEXT_PUBLIC_BOT_USERNAME || 'Veboxuzbot',
-  botUrl: `https://t.me/${process.env.NEXT_PUBLIC_BOT_USERNAME || 'Veboxuzbot'}`,
   supportUsername: process.env.NEXT_PUBLIC_SUPPORT_USERNAME || 'wxkow',
 } as const;
 
@@ -42,8 +39,6 @@ export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 export const NAV_ITEMS = [
   { href: '/services', key: 'services' },
   { href: '/pricing', key: 'pricing' },
-  { href: '/platform', key: 'platform' },
-  { href: '/bot', key: 'bot' },
   { href: '/projects', key: 'projects' },
   { href: '/contact', key: 'contact' },
 ] as const;

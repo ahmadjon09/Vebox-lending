@@ -11,8 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/services',
     '/pricing',
-    '/platform',
-    '/bot',
     '/start',
     '/process',
     '/faq',

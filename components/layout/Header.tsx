@@ -101,7 +101,7 @@ export function Header({ locale }: { locale: SiteLocale }) {
                   <LinkFX
                     href={item.href}
                     locale={locale}
-                    className="flex min-h-12 items-center justify-between py-3 text-xl font-semibold text-paper"
+                    className="min-h-14 w-full items-center justify-between gap-3 px-2 py-3 text-[19px] font-semibold text-paper"
                     trailing={<ArrowRight size={18} className="text-accent" aria-hidden />}
                   >
                     {t(item.key)}
@@ -112,20 +112,20 @@ export function Header({ locale }: { locale: SiteLocale }) {
                 <Link
                   href="/contact"
                   locale={locale}
-                  className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent font-semibold text-ink"
+                  className="mt-3 flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-semibold text-ink"
                 >
                   {tc('ctaContact')}
                 </Link>
               </MobileMenuItem>,
               <MobileMenuItem key="extras">
-                <div className="flex items-center justify-center py-4">
+                <div className="flex items-center justify-center px-2 py-4">
                   <LangSwitcher />
                 </div>
               </MobileMenuItem>,
               <MobileMenuItem key="phone">
                 <a
                   href={CONTACT.phoneHref}
-                  className="block py-3 text-base text-muted hover:text-paper"
+                  className="block px-2 py-3 text-base text-muted hover:text-paper"
                 >
                   {CONTACT.phoneDisplay}
                 </a>
