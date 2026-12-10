@@ -49,21 +49,29 @@ gh secret set SECRET_KEY
 
 ## 3. Space tomonidagi secret'lar (Actions emas!)
 
-Hugging Face → Space → **Settings → Variables and secrets**. Bularsiz API
-ishlaydi, lekin bot va baza ulanmaydi:
+Hugging Face → Space → **Settings → Variables and secrets**. Ishlaydigan
+production deploy uchun quyidagilarni qo'ying. Parol, token va DB ulanish
+satrlarini **Secret** qiling; URL va username kabi maxfiy bo'lmaganlarini
+**Variable** qilib qo'yish mumkin.
 
-| Nomi | Qiymat |
-| --- | --- |
-| `DATABASE_URL` | Neon: `postgresql://user:pass@ep-…neon.tech/vebox?sslmode=require` |
-| `TELEGRAM_BOT_TOKEN` | BotFather tokeni |
-| `ADMIN_CHAT_IDS` | `123456789` (vergul bilan bir nechta) |
-| `ADMIN_USER` / `ADMIN_PASSWORD` | admin panel login/parol |
-| `SECRET_KEY` | Actions secret'i bilan bir xil |
-| `WEBHOOK_SECRET` | tasodifiy; Telegram har update'da qaytaradi |
-| `PUBLIC_BASE_URL` | `https://your-name-vebox-api.hf.space` |
-| `SITE_URL` | `https://vebox.uz` |
-| `CORS_ORIGINS` | `https://vebox.uz,https://www.vebox.uz` |
-| `BOT_USERNAME` | `Veboxuzbot` |
+| Nomi | Turi | Qiymat / izoh |
+| --- | --- | --- |
+| `DATABASE_URL` | Secret | Neon: `postgresql://user:pass@ep-…neon.tech/vebox?sslmode=require`; doimiy DB. Bo'sh bo'lsa SQLite ishlaydi, lekin Space restart bo'lganda ma'lumotga tayanmang. |
+| `TELEGRAM_BOT_TOKEN` | Secret | BotFather tokeni; bot funksiyalari va bot setup uchun kerak. |
+| `ADMIN_CHAT_IDS` | Variable | Telegram chat ID(lar), masalan `123456789`; bir nechtasini vergul bilan ajrating. |
+| `ADMIN_USER` | Variable | Admin panel login, masalan `admin`. |
+| `ADMIN_PASSWORD` | Secret | Admin panel uchun kuchli, alohida parol. |
+| `SECRET_KEY` | Secret | Kamida 32 tasodifiy belgi; **GitHub Actions'dagi `SECRET_KEY` bilan aynan bir xil** bo'lsin. |
+| `WEBHOOK_SECRET` | Secret | Tasodifiy Telegram webhook siri. |
+| `PUBLIC_BASE_URL` | Variable | Space manzili, masalan `https://your-name-vebox-api.hf.space`. |
+| `SITE_URL` | Variable | `https://vebox.uz` |
+| `CORS_ORIGINS` | Variable | `https://vebox.uz,https://www.vebox.uz` |
+| `BOT_USERNAME` | Variable | `Veboxuzbot` (`@` belgisiz). |
+
+`DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `ADMIN_PASSWORD`, `SECRET_KEY` va
+`WEBHOOK_SECRET`ni GitHub repoga yoki kodga yozmang. CI Python 3.11 bilan test
+qiladi: `requirements.txt`dagi `pydantic-core`/PyO3 versiyasi Python 3.14 da
+build bo'lmaydi. Hugging Face Space README'sida ham Python 3.11 belgilangan.
 
 ## 4. Deploy
 

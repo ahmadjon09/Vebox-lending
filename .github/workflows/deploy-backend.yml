@@ -38,6 +38,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Keep CI on the same supported runtime declared in backend/README.md.
+      # The pinned pydantic-core 2.27.2 (PyO3 0.22) cannot build on Python 3.14.
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
       - name: Check configuration
         run: |
           set -euo pipefail
