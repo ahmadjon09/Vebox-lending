@@ -19,10 +19,13 @@ import time
 import urllib.error
 import urllib.request
 
-PORT = os.environ.get("PORT", "7860")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from vbox.runtime import server_port  # noqa: E402
+
+PORT = str(server_port())
 INTERVAL = int(os.environ.get("CHECK_INTERVAL_S", "60"))
 HEALTH = f"http://127.0.0.1:{PORT}{os.environ.get('HEALTH_PATH', '/api/health')}"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def spawn() -> subprocess.Popen:
