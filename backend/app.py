@@ -18,6 +18,21 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 from vbox.api import app as api_app  # noqa: E402  (API first: routes take priority)
 from vbox.runtime import server_port  # noqa: E402
 
+# ZeroGPU Spaces refuse to boot when no @spaces.GPU function is registered at
+# startup ("No @spaces.GPU function detected during startup"). This bot/API is
+# CPU-only, so register a placeholder *before* gradio is imported; the report
+# itself is sent to the ZeroGPU device API in __main__ (see spaces.zero.startup).
+try:
+    import spaces
+
+    @spaces.GPU(duration=1)
+    def _zero_gpu_placeholder() -> str:
+        """Never called. Exists so ZeroGPU detects a GPU function at boot."""
+        return "ok"
+
+except ImportError:  # local dev without `spaces` installed — no-op
+    spaces = None  # type: ignore[assignment]
+
 try:
     import gradio as gr
 
@@ -56,6 +71,16 @@ if __name__ == "__main__":
     import uvicorn
 
     port = server_port()
+    # ZeroGPU: send the startup report from here — gradio's launch() (which
+    # normally sends it) is never called because Gradio is mounted on FastAPI
+    # and uvicorn serves the app directly. Off ZeroGPU this attribute does not
+    # exist and the report is skipped silently.
+    _report = getattr(getattr(spaces, "zero", None), "startup", None) if spaces else None
+    if callable(_report):
+        try:
+            _report()
+        except Exception as exc:
+            logging.getLogger("vbox").warning("spaces.zero.startup() failed: %s", exc)
     # A leftover (zombie) process can still hold the port on a restarted Space:
     # wait for it briefly, then fail loudly instead of hanging silently.
     for attempt in range(10):
