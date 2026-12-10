@@ -11,12 +11,12 @@ Start:  python app.py            (or: uvicorn app:hf_app --host 0.0.0.0 --port 7
 from __future__ import annotations
 
 import logging
-import os
 import time
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s :: %(message)s")
 
 from vbox.api import app as api_app  # noqa: E402  (API first: routes take priority)
+from vbox.runtime import server_port  # noqa: E402
 
 try:
     import gradio as gr
@@ -32,7 +32,9 @@ try:
         )
 
     demo = gr.Interface(fn=_status, inputs=None, outputs=gr.Markdown(), title="Vebox API")
-    hf_app = gr.mount_gradio_app(api_app, demo, path="/ui")
+    # Hugging Face enables SSR by default. The SSR Node process can bind the
+    # app's HTTP port before uvicorn; this status page doesn't need SSR.
+    hf_app = gr.mount_gradio_app(api_app, demo, path="/ui", ssr_mode=False)
 except Exception as exc:  # gradio optional for local runs
     logging.getLogger("vbox").warning("gradio not mounted: %s", exc)
     hf_app = api_app
@@ -53,7 +55,7 @@ def _port_is_free(port: int) -> bool:
 if __name__ == "__main__":
     import uvicorn
 
-    port = int(os.environ.get("PORT", "7860"))
+    port = server_port()
     # A leftover (zombie) process can still hold the port on a restarted Space:
     # wait for it briefly, then fail loudly instead of hanging silently.
     for attempt in range(10):

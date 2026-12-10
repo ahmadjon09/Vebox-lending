@@ -86,8 +86,13 @@ admin panel has the same button. Idempotent — safe to run any number of times.
 - **Sleep**: free hardware pauses after ~48 h of inactivity; the next request
   wakes it. The website never waits on the API for page delivery (static
   export + CDN) and the forms degrade gracefully.
+- **Space port**: the app listens on `GRADIO_SERVER_PORT` (defaults to 7860),
+  not the generic `PORT` variable, which may be reserved internally by Spaces.
+  The mounted `/ui` disables SSR so Gradio's Node renderer cannot take the
+  public uvicorn port before the API starts.
 - **Zombie ports**: `python scripts/supervise.py` health-checks
-  `/api/health` every 60 s and kills/restarts a hung uvicorn (3 misses).
+  `/api/health` every 60 s and kills/restarts a hung uvicorn (3 misses); it
+  uses the same `GRADIO_SERVER_PORT` setting as `app.py`.
 - **Neon**: async pool (`pool_pre_ping`, size 5, 6 s command timeout), every
   table indexed on its hot paths, queries stay in single-digit ms.
 - **ZeroGPU**: not required. The bot and API are CPU-only; if you add an AI
