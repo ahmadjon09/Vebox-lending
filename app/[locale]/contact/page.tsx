@@ -22,7 +22,7 @@ export async function generateMetadata({
     path: '/contact',
     title: t('title'),
     description: t('description'),
-    ogImage: `/${locale}/opengraph-image`,
+    ogImage: `/og-cover.jpg`,
   });
 }
 

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { NAV_ITEMS, CONTACT, type SiteLocale } from '@/lib/site';
+import Image from 'next/image';
+import { NAV_ITEMS, SECONDARY_NAV, CONTACT, type SiteLocale } from '@/lib/site';
 import { LangSwitcher } from './LangSwitcher';
 import { LinkFX } from '@/components/ui/LinkFX';
 
@@ -16,9 +17,13 @@ export function Footer({ locale }: { locale: SiteLocale }) {
           <Link
             href="/"
             locale={locale}
-            className="font-display text-xl font-semibold tracking-tight text-paper"
+            className="flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-paper"
           >
-            Vebox<span className="text-accent">.</span>
+            <Image src="/logo.png" alt="" width={44} height={44} className="h-11 w-11" />
+            <span className="tracking-[0.16em]">VEBOX</span>
+            <span className="text-accent" aria-hidden>
+              .
+            </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{tf('about')}</p>
           <p className="mt-6 text-xs tracking-widest text-muted-2 uppercase">
@@ -32,6 +37,18 @@ export function Footer({ locale }: { locale: SiteLocale }) {
           </h2>
           <ul className="mt-4 space-y-2.5">
             {NAV_ITEMS.map((item) => (
+              <li key={item.key}>
+                <LinkFX
+                  href={item.href}
+                  locale={locale}
+                  className="text-sm text-muted hover:text-paper"
+                  scramble={20}
+                >
+                  {t(item.key)}
+                </LinkFX>
+              </li>
+            ))}
+            {SECONDARY_NAV.filter((i) => i.key !== 'privacy').map((item) => (
               <li key={item.key}>
                 <LinkFX
                   href={item.href}

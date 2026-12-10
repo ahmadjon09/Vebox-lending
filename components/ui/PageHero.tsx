@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { ShaderFrame, type ShaderVariant } from '@/components/shader/ShaderFrame';
-import BlurText from '@/components/reactbits/text/BlurText';
+import { RevealText } from '@/components/motion/RevealText';
 import type { ReactNode } from 'react';
 
 const Silk = dynamic(() => import('@/components/reactbits/backgrounds/Silk'), {
@@ -27,8 +27,8 @@ const SHADERS: Record<
   services: {
     Component: Silk,
     props: {
-      color: '#14524a',
-      sheenColor: '#c3f53c',
+      color: '#0b3b5c',
+      sheenColor: '#35e6ff',
       speed: 0.6,
       scale: 1.1,
       mouseInteraction: true,
@@ -52,7 +52,7 @@ const SHADERS: Record<
   contact: {
     Component: Plasma,
     props: {
-      color: '#14524a',
+      color: '#0b3b5c',
       speed: 0.5,
       twist: 0.7,
       wave: 0.8,
@@ -65,7 +65,7 @@ const SHADERS: Record<
   privacy: {
     Component: GradientBlinds,
     props: {
-      gradientColors: ['#0b0d0a', '#14524a', '#c3f53c'],
+      gradientColors: ['#05080f', '#0b3b5c', '#35e6ff'],
       angle: 100,
       noise: 0.22,
       blindCount: 16,
@@ -97,13 +97,15 @@ export function PageHero({ variant, title, lead, above }: PageHeroProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         {above}
         <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.06] font-semibold tracking-tight text-balance">
-          <BlurText
-            tag="span"
+          <RevealText
+            as="span"
             text={title}
-            animateBy="words"
-            direction="top"
-            threshold={0.2}
-            stepDuration={0.045}
+            effect="blur"
+            stagger={38}
+            delay={40}
+            immediate
+            ghost
+            className="inline"
           />
         </h1>
         {lead ? (

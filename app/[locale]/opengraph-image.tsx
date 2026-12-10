@@ -28,7 +28,7 @@ export default async function OpengraphImage({
         flexDirection: "column",
         justifyContent: "space-between",
         background:
-          "radial-gradient(900px 460px at 82% -10%, rgba(20,184,166,0.32), transparent 60%), radial-gradient(760px 420px at 8% 110%, rgba(195,245,60,0.22), transparent 60%), #0b0d0a",
+          "radial-gradient(900px 460px at 82% -10%, rgba(139,107,245,0.32), transparent 60%), radial-gradient(760px 420px at 8% 110%, rgba(53,230,255,0.22), transparent 60%), #05080f",
         padding: 72,
         fontFamily: "sans-serif",
       }}
@@ -39,14 +39,14 @@ export default async function OpengraphImage({
             width: 26,
             height: 26,
             borderRadius: 8,
-            background: "#c3f53c",
+            background: "#35e6ff",
           }}
         />
         <div
           style={{
             fontSize: 44,
             fontWeight: 700,
-            color: "#ecefe6",
+            color: "#eaf3ff",
             letterSpacing: -1,
           }}
         >
@@ -56,8 +56,8 @@ export default async function OpengraphImage({
           style={{
             marginLeft: 18,
             fontSize: 22,
-            color: "#c3f53c",
-            border: "2px solid rgba(195,245,60,0.4)",
+            color: "#35e6ff",
+            border: "2px solid rgba(53,230,255,0.4)",
             borderRadius: 999,
             padding: "6px 20px",
           }}
@@ -78,7 +78,7 @@ export default async function OpengraphImage({
           style={{
             fontSize: 66,
             fontWeight: 800,
-            color: "#ecefe6",
+            color: "#eaf3ff",
             lineHeight: 1.06,
             letterSpacing: -1.5,
           }}
@@ -88,7 +88,7 @@ export default async function OpengraphImage({
         <div
           style={{
             fontSize: 27,
-            color: "rgba(236,239,230,0.72)",
+            color: "rgba(234,243,255,0.72)",
             lineHeight: 1.35,
           }}
         >
@@ -101,10 +101,10 @@ export default async function OpengraphImage({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderTop: "2px solid rgba(236,239,230,0.14)",
+          borderTop: "2px solid rgba(234,243,255,0.14)",
           paddingTop: 28,
           fontSize: 22,
-          color: "rgba(236,239,230,0.55)",
+          color: "rgba(234,243,255,0.55)",
         }}
       >
         <div>web · bots · saas · games</div>

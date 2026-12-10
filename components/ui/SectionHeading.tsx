@@ -1,7 +1,6 @@
 'use client';
 
-import ScrollFloat from '@/components/reactbits/text/ScrollFloat';
-import ScrollReveal from '@/components/reactbits/text/ScrollReveal';
+import { RevealText } from '@/components/motion/RevealText';
 
 interface SectionHeadingProps {
   title: string;
@@ -14,10 +13,10 @@ interface SectionHeadingProps {
 }
 
 /**
- * Section heading with scroll-driven text animation:
- *  - effect="float"  → ScrollFloat (words drift up into place on scroll)
- *  - effect="reveal" → ScrollReveal (blur reveal, word by word)
- * Both render plain text on the server (SEO) and animate on the client.
+ * Section heading with a scroll-driven word reveal.
+ *  - effect="float"  → words drift up into place
+ *  - effect="reveal" → words focus in from a blur
+ * Plain text is in the HTML for SEO; the animation costs one CSS keyframe.
  */
 export function SectionHeading({
   title,
@@ -38,50 +37,17 @@ export function SectionHeading({
             : 'text-[clamp(1.55rem,3.4vw,2.45rem)] leading-[1.12]'
         }`}
       >
-        {effect === 'float' ? (
-          <ScrollFloat
-            tag="span"
-            containerClassName={align === 'center' ? 'block text-center' : 'block'}
-            textClassName="inline-block"
-            animationDuration={1.1}
-            stagger={0.045}
-            distance={70}
-            stretch={14}
-            mode="enter"
-          >
-            {title}
-          </ScrollFloat>
-        ) : (
-          <ScrollReveal
-            tag="span"
-            containerClassName={align === 'center' ? 'block text-center' : 'block'}
-            textClassName="inline-block"
-            enableBlur
-            blurStrength={5}
-            baseOpacity={0.18}
-            stagger={0.05}
-            splitBy="words"
-            mode="enter"
-          >
-            {title}
-          </ScrollReveal>
-        )}
+        <RevealText
+          as="span"
+          text={title}
+          effect={effect === 'float' ? 'rise' : 'blur'}
+          stagger={42}
+          className="inline-block"
+        />
       </h2>
       {lead ? (
         <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-          <ScrollReveal
-            tag="span"
-            containerClassName="block"
-            textClassName="inline-block"
-            enableBlur
-            blurStrength={3}
-            baseOpacity={0.35}
-            stagger={0.012}
-            splitBy="words"
-            mode="enter"
-          >
-            {lead}
-          </ScrollReveal>
+          <RevealText as="span" text={lead} effect="fade" className="inline" />
         </p>
       ) : null}
     </div>

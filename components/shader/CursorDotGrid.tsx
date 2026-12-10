@@ -13,8 +13,8 @@ export function CursorDotGrid() {
     <DotGrid
       dotSize={3.2}
       gap={26}
-      baseColor="#2a3326"
-      activeColor="#c3f53c"
+      baseColor="#16243c"
+      activeColor="#35e6ff"
       proximity={130}
       strength={0.22}
       glow={0.7}

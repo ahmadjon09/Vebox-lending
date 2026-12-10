@@ -23,6 +23,7 @@ export interface RateStore {
 }
 
 export interface SendEnv {
+  BACKEND_URL?: string;
   TELEGRAM_BOT_TOKEN?: string;
   ADMIN_CHAT_IDS?: string;
   TURNSTILE_SECRET?: string;
@@ -286,6 +287,20 @@ export async function handleSend(
     }
   }
   if (!anyOk) return json(502, { ok: false, error: "upstream" });
+
+  // Mirror into the admin panel (Neon) — best effort, never blocks the reply.
+  const backend = (env.BACKEND_URL ?? "").replace(/\/$/, "");
+  if (backend) {
+    try {
+      await fetch(`${backend}/api/v1/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, message, locale }),
+      });
+    } catch {
+      /* panel copy is optional */
+    }
+  }
 
   await store.put(ipKey, String(ipCount + 1), { expirationTtl: 3600 });
   await store.put(phoneKey, String(Date.now()), { expirationTtl: 600 });

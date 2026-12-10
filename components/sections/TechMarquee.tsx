@@ -59,7 +59,7 @@ export function TechMarquee({
           pauseOnHover
           scaleOnHover
           fadeOut
-          fadeOutColor="#0b0d0a"
+          fadeOutColor="#05080f"
           ariaLabel="Technologies"
         />
       </div>

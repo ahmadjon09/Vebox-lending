@@ -1,14 +1,7 @@
 'use client';
 
 import * as Dialog from '@radix-ui/react-dialog';
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import { List, X } from '@phosphor-icons/react/dist/ssr';
 
 const MenuCloseContext = createContext<() => void>(() => {});
@@ -21,14 +14,11 @@ interface MobileMenuProps {
 }
 
 /**
- * Full-screen mobile menu built on a Radix Dialog with staggered item
- * entrance (motion). Keeps focus trapping and ESC handling for free.
+ * Full-screen mobile menu on a Radix Dialog (focus trap + ESC for free).
+ * Items stagger in with a CSS animation — no motion/GSAP on the client.
  */
 export function MobileMenu({ label, closeLabel, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -61,16 +51,9 @@ export function MobileMenu({ label, closeLabel, children }: MobileMenuProps) {
               </Dialog.Close>
             </div>
             <nav className="no-scrollbar mt-8 flex-1 overflow-y-auto" aria-label={label}>
-              <motion.ul
-                className="space-y-1"
-                initial={mounted && !reduce ? 'hidden' : false}
-                animate="show"
-                variants={{
-                  show: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } },
-                }}
-              >
+              <ul className="menu-stagger space-y-1">
                 {Array.isArray(children) ? children : [children]}
-              </motion.ul>
+              </ul>
             </nav>
           </MenuCloseContext.Provider>
         </Dialog.Content>
@@ -80,22 +63,10 @@ export function MobileMenu({ label, closeLabel, children }: MobileMenuProps) {
 }
 
 export function MobileMenuItem({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
   const close = useMenuClose();
   return (
-    <motion.li
-      onClick={close}
-      variants={
-        reduce
-          ? undefined
-          : {
-              hidden: { opacity: 0, x: 26 },
-              show: { opacity: 1, x: 0, transition: { duration: 0.32, ease: [0.16, 1, 0.3, 1] } },
-            }
-      }
-      className="border-b border-hairline"
-    >
+    <li onClick={close} className="reveal-word-rise border-b border-hairline">
       {children}
-    </motion.li>
+    </li>
   );
 }

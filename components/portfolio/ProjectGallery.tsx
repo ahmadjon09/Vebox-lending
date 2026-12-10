@@ -85,7 +85,7 @@ export function ProjectGallery() {
         <CircularGallery
           items={items}
           bend={1.1}
-          textColor="#ecefe6"
+          textColor="#eaf3ff"
           borderRadius={0.12}
           scrollSpeed={1.1}
           scrollEase={0.9}

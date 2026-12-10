@@ -6,7 +6,8 @@ export interface ProcessStep {
   title: string;
   text: string;
   outcome: string;
-  timeline: string;
+  /** Optional: only used when a step genuinely has a fixed length. */
+  timeline?: string;
 }
 
 interface ProcessStepsProps {
@@ -60,19 +61,11 @@ export function ProcessSteps({
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted sm:text-base">
                   {step.text}
                 </p>
-                <dl className="mt-6 grid gap-3 border-t border-hairline pt-5 text-sm sm:grid-cols-2">
-                  <div>
-                    <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
-                      {t('outcome')}
-                    </dt>
-                    <dd className="mt-1 text-paper">{step.outcome}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
-                      {t('timeline')}
-                    </dt>
-                    <dd className="mt-1 text-accent">{step.timeline}</dd>
-                  </div>
+                <dl className="mt-6 border-t border-hairline pt-5 text-sm">
+                  <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
+                    {t('outcome')}
+                  </dt>
+                  <dd className="mt-1 text-paper">{step.outcome}</dd>
                 </dl>
               </div>
             </li>

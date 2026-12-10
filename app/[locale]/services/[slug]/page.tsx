@@ -43,7 +43,7 @@ export async function generateMetadata({
     path: `/services/${slug}`,
     title: t('title', { name: ts(`${slug}.title`) }),
     description: t('description', { short: ts(`${slug}.short`) }),
-    ogImage: `/${locale}/opengraph-image`,
+    ogImage: `/og-cover.jpg`,
   });
 }
 

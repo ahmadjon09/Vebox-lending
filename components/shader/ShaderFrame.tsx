@@ -40,6 +40,8 @@ function prefersReducedMotion(): boolean {
 
 /**
  * Hosts a WebGL shader background with the project's performance rules:
+ *  - never on the critical path: it mounts only after the first real intent
+ *    (pointer move / scroll), so the hero paints before any WebGL work
  *  - renders only while visible (IntersectionObserver → rAF pauses)
  *  - static CSS gradient fallback for reduced motion, weak devices, no WebGL
  *  - DPR capped at 1.5
@@ -55,10 +57,35 @@ export function ShaderFrame({
   const hostRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [active, setActive] = useState(false);
+  const [intent, setIntent] = useState(false);
+
+  // Defer the WebGL module until the visitor actually interacts (or 1.8 s pass).
+  useEffect(() => {
+    let done = false;
+    const fire = () => {
+      if (done) return;
+      done = true;
+      setIntent(true);
+      cleanup();
+    };
+    const cleanup = () => {
+      window.removeEventListener('pointermove', fire);
+      window.removeEventListener('pointerdown', fire);
+      window.removeEventListener('scroll', fire);
+      window.removeEventListener('keydown', fire);
+      clearTimeout(timer);
+    };
+    const timer = window.setTimeout(fire, 1800);
+    window.addEventListener('pointermove', fire, { passive: true, once: true });
+    window.addEventListener('pointerdown', fire, { passive: true, once: true });
+    window.addEventListener('scroll', fire, { passive: true, once: true });
+    window.addEventListener('keydown', fire, { once: true });
+    return cleanup;
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || !intent) return;
 
     const weak =
       (navigator.hardwareConcurrency ?? 8) <= 4 || !canRunWebGL();
@@ -77,7 +104,7 @@ export function ShaderFrame({
     );
     io.observe(host);
     return () => io.disconnect();
-  }, []);
+  }, [intent]);
 
   return (
     <div
@@ -89,6 +116,7 @@ export function ShaderFrame({
         <Shader
           paused={!inView}
           {...shaderProps}
+          intro
           className="absolute inset-0 h-full w-full"
         />
       ) : null}
