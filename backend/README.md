@@ -68,6 +68,10 @@ personal account) to *create* a compute Space; static Spaces stay free.
 | `SITE_URL` | `https://vebox.uz` |
 | `CORS_ORIGINS` | `https://vebox.uz,https://www.vebox.uz` |
 | `BOT_USERNAME` | `Veboxuzbot` |
+| `SECRET_KEY` (again) | must equal the GitHub **Actions** secret `SECRET_KEY` |
+
+The GitHub side (`HF_TOKEN`, `SECRET_KEY`, `HF_SPACE`, `SPACE_URL`) is documented
+in [`.github/SECRETS.md`](../.github/SECRETS.md).
 
 ## Bot auto-setup
 
