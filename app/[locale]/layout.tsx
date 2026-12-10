@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import { Unbounded, Manrope } from 'next/font/google';
+import '@fontsource-variable/unbounded/wght.css';
+import '@fontsource-variable/manrope/wght.css';
 import { Toaster } from 'sonner';
 import { routing } from '@/i18n/routing';
 import { Header } from '@/components/layout/Header';
@@ -14,20 +15,6 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { jsonLdGraph, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { SITE_URL, type SiteLocale } from '@/lib/site';
 import '../globals.css';
-
-const unbounded = Unbounded({
-  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
-  variable: '--font-unbounded',
-  display: 'swap',
-  preload: true,
-});
-
-const manrope = Manrope({
-  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
-  variable: '--font-manrope',
-  display: 'swap',
-  preload: true,
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -65,7 +52,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: [{ color: '#0b0d0a' }],
+  themeColor: [{ color: '#05080f' }],
   width: 'device-width',
   initialScale: 1,
 };
@@ -84,14 +71,13 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${unbounded.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
           <SmoothScroll />
           <CursorFX />
-          <ClickSpark sparkColor="#c3f53c" sparkSize={8} sparkRadius={24} sparkCount={7} duration={0.42} shape="star" glow={0.5}>
+          <ClickSpark sparkColor="#35e6ff" sparkSize={8} sparkRadius={24} sparkCount={7} duration={0.42} shape="star" glow={0.5}>
             <Header locale={locale as SiteLocale} />
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
@@ -103,9 +89,9 @@ export default async function LocaleLayout({
             position="bottom-center"
             toastOptions={{
               style: {
-                background: '#181c15',
-                border: '1px solid rgba(236,239,230,0.12)',
-                color: '#ecefe6',
+                background: '#0f172a',
+                border: '1px solid rgba(234,243,255,0.14)',
+                color: '#eaf3ff',
               },
             }}
           />

@@ -18,7 +18,7 @@ export async function generateMetadata({
     path: '/privacy',
     title: t('title'),
     description: t('description'),
-    ogImage: `/${locale}/opengraph-image`,
+    ogImage: `/og-cover.jpg`,
   });
 }
 

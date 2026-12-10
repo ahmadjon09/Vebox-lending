@@ -39,3 +39,10 @@ yarn-error.log*
 pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# python backend
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/dev.db

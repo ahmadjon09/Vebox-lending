@@ -212,7 +212,7 @@ export function PhoneInput({
                   : complete && operatorOk
                     ? 'border-accent/50 bg-accent/8'
                     : focused === idx
-                      ? 'border-accent bg-accent/8 shadow-[0_0_0_3px_rgba(195,245,60,0.14)]'
+                      ? 'border-accent bg-accent/8 shadow-[0_0_0_3px_rgba(53,230,255,0.14)]'
                       : 'border-hairline-strong bg-glass hover:border-muted-2'
               }`}
             />

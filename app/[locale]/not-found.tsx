@@ -29,8 +29,8 @@ export default function NotFound() {
         <DotGrid
           dotSize={2.4}
           gap={26}
-          baseColor="#1c2418"
-          activeColor="#c3f53c"
+          baseColor="#0d1a2e"
+          activeColor="#35e6ff"
           proximity={110}
           strength={0.16}
           glow={0.6}
@@ -63,7 +63,7 @@ export default function NotFound() {
             className="font-display text-[clamp(5.5rem,21vw,15rem)] leading-[0.92] font-semibold tracking-tight text-transparent"
             speed={0.55}
             enableShadows
-            shadowColors={['#c3f53c', '#14b8a6']}
+            shadowColors={['#35e6ff', '#22d3ee']}
             intensity={0.55}
             skew={2}
             offset={5}
@@ -97,7 +97,7 @@ export default function NotFound() {
               locale={locale}
               className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-accent-2"
             >
-              <ShinyText color="#0b0d0a" shineColor="#ffffff" speed={3.2} className="font-semibold">
+              <ShinyText color="#05080f" shineColor="#ffffff" speed={3.2} className="font-semibold">
                 {t('home')}
               </ShinyText>
               <House

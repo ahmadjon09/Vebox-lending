@@ -35,7 +35,7 @@ export default async function ProjectOgImage({
         flexDirection: "column",
         justifyContent: "space-between",
         background:
-          "radial-gradient(880px 460px at 85% -12%, rgba(124,108,240,0.3), transparent 60%), radial-gradient(700px 420px at 10% 112%, rgba(20,184,166,0.28), transparent 60%), #0b0d0a",
+          "radial-gradient(880px 460px at 85% -12%, rgba(124,108,240,0.3), transparent 60%), radial-gradient(700px 420px at 10% 112%, rgba(139,107,245,0.28), transparent 60%), #05080f",
         padding: 72,
         fontFamily: "sans-serif",
       }}
@@ -46,14 +46,14 @@ export default async function ProjectOgImage({
             width: 26,
             height: 26,
             borderRadius: 8,
-            background: "#c3f53c",
+            background: "#35e6ff",
           }}
         />
         <div
           style={{
             fontSize: 40,
             fontWeight: 700,
-            color: "#ecefe6",
+            color: "#eaf3ff",
             letterSpacing: -1,
           }}
         >
@@ -63,8 +63,8 @@ export default async function ProjectOgImage({
           style={{
             marginLeft: 16,
             fontSize: 21,
-            color: "#c3f53c",
-            border: "2px solid rgba(195,245,60,0.4)",
+            color: "#35e6ff",
+            border: "2px solid rgba(53,230,255,0.4)",
             borderRadius: 999,
             padding: "5px 18px",
           }}
@@ -85,7 +85,7 @@ export default async function ProjectOgImage({
           style={{
             fontSize: 74,
             fontWeight: 800,
-            color: "#ecefe6",
+            color: "#eaf3ff",
             lineHeight: 1.04,
             letterSpacing: -2,
           }}
@@ -95,7 +95,7 @@ export default async function ProjectOgImage({
         <div
           style={{
             fontSize: 27,
-            color: "rgba(236,239,230,0.72)",
+            color: "rgba(234,243,255,0.72)",
             lineHeight: 1.35,
           }}
         >
@@ -108,10 +108,10 @@ export default async function ProjectOgImage({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderTop: "2px solid rgba(236,239,230,0.14)",
+          borderTop: "2px solid rgba(234,243,255,0.14)",
           paddingTop: 28,
           fontSize: 22,
-          color: "rgba(236,239,230,0.55)",
+          color: "rgba(234,243,255,0.55)",
         }}
       >
         <div>{content.stack.slice(0, 4).join(" · ")}</div>

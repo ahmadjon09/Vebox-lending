@@ -31,8 +31,8 @@ export default function RootLayout({
       <body
         style={{
           margin: 0,
-          background: "#0b0d0a",
-          color: "#ecefe6",
+          background: "#05080f",
+          color: "#eaf3ff",
           fontFamily: "system-ui, sans-serif",
         }}
       >

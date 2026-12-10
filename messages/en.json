@@ -35,6 +35,22 @@
     "privacy": {
       "title": "Privacy policy | Vebox",
       "description": "What the Vebox form collects, what the IP block shows and where anything is stored. Open and short."
+    },
+    "pricing": {
+      "title": "Pricing — free landing, bot and hosting | Vebox",
+      "description": "Vebox pricing is public: a simple landing page, Telegram bot and static hosting are free. Servers, databases and full products are quoted — payable with Telegram Stars."
+    },
+    "platform": {
+      "title": "Platform — server, database and cache architecture | Vebox",
+      "description": "The Vebox platform: static site on a CDN, API on a Hugging Face Gradio Space, Neon Postgres. Worker-less, stable through caching and rate limits."
+    },
+    "bot": {
+      "title": "Telegram bot — anonymous ideas, 5 languages, admin panel | Vebox",
+      "description": "The Vebox bot: /start /help /about /support, inline buttons, automatic language (uz, ru, en, tr, es), anonymous submissions and admin replies."
+    },
+    "start": {
+      "title": "Start free — submit your project | Vebox",
+      "description": "Send your project anonymously or message the bot. Simple landing pages and bots are free — reply within one business day."
     }
   },
   "nav": {
@@ -47,7 +63,11 @@
     "closeMenu": "Close menu",
     "skip": "Skip to content",
     "langLabel": "Language",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "pricing": "Pricing",
+    "platform": "Platform",
+    "bot": "Bot",
+    "start": "Start free"
   },
   "common": {
     "brand": "Vebox",
@@ -70,11 +90,13 @@
     "close": "Close"
   },
   "hero": {
-    "badge": "Namangan · web studio",
-    "title": "Websites, bots and apps — from zero to launch",
-    "lead": "Vebox turns an idea into a product with a measurable outcome: prototype, code, launch and support after it.",
-    "ctaPrimary": "See the work",
-    "ctaSecondary": "Discuss a project"
+    "badge": "Vebox · built for the AI era",
+    "title": "Site, bot and AI — from idea to launch",
+    "lead": "Vebox turns your idea into a measurable product. A simple landing page and a Telegram bot are free. Bigger systems come with a fixed scope and price.",
+    "ctaPrimary": "Start free",
+    "ctaSecondary": "Pricing and terms",
+    "freePill": "Landing + bot free",
+    "aiPill": "AI-agent ready"
   },
   "geo": {
     "greetingMorning": "Good morning",
@@ -106,7 +128,22 @@
     "faqAll": "All questions",
     "contactTitle": "Got a project?",
     "contactLead": "Leave your number or write to us — we reply within one business day.",
-    "contactCta": "Open the form"
+    "contactCta": "Open the form",
+    "freeTitle": "What is free, what is paid",
+    "freeLead": "Straight talk: we host a simple site and bot for free on our own infra. You only pay for servers and real engineering on big projects.",
+    "freeCta": "See all terms",
+    "aiTitle": "Ready for AI agents and bots",
+    "aiLead": "The site is built to be machine-readable: llms.txt, clean semantics, JSON-LD, sitemap and stable HTML. ChatGPT, Perplexity and crawlers find you faster.",
+    "aiPoints": [
+      "llms.txt and llms-full.txt",
+      "JSON-LD + canonical on every page",
+      "hreflang for 3 languages",
+      "Static HTML — fast for crawlers"
+    ],
+    "aiCta": "Why it is built this way",
+    "botTitle": "Telling the bot is easier",
+    "botLead": "The bot is anonymous: no name needed. Your idea lands in the admin panel and the answer comes back to the same bot. It detects your language and has /help /about /support.",
+    "botCta": "Open the bot"
   },
   "servicesPage": {
     "title": "Services",
@@ -548,5 +585,189 @@
     "text": "Nothing lives at this address. The link may be outdated.",
     "home": "Go home",
     "projects": "See the work"
+  },
+  "free": {
+    "tag": "Free",
+    "tagPaid": "Paid",
+    "tagQuote": "By quote",
+    "landing": {
+      "title": "Landing page",
+      "note": "One page, 3 languages, SEO, Telegram form. Domain: a vebox.uz subdomain or your own."
+    },
+    "bot": {
+      "title": "Telegram bot",
+      "note": "Takes ideas, talks to the admin panel, speaks 5 languages."
+    },
+    "hosting": {
+      "title": "Hosting and domain",
+      "note": "Worker-less static hosting, CDN cache, automatic HTTPS. Domain hookup is free."
+    },
+    "server": {
+      "title": "Server, database, worker",
+      "note": "Neon Postgres, Python runtime, webhook, cron and rate limits — billed to your account."
+    },
+    "product": {
+      "title": "Full product",
+      "note": "SaaS, dashboards, payments, AI assistant, multi-tenancy. Price follows scope."
+    }
+  },
+  "pricingPage": {
+    "title": "Pricing and terms",
+    "lead": "No hidden pricing. We ship the free part first — you see the result, then we scale.",
+    "includes": "What is included",
+    "cta": "Get started",
+    "ctaPaid": "Request a quote",
+    "donTitle": "Support the bot",
+    "donText": "You can support the project with Telegram Stars right inside the bot. Every star goes into servers and new projects.",
+    "donCta": "/support command in the bot",
+    "bigTitle": "Big work, big responsibility",
+    "bigText": "Servers, databases, AI and payments cost real money. So on large projects the client covers infrastructure and engineering — we deliver the code, the architecture and the support. The quote is always written and up front.",
+    "domainTitle": "Domain",
+    "domainText": "Free: a yourname.vebox.uz subdomain with SSL. Connecting your own domain is free too — we hand you the DNS records.",
+    "hostTitle": "Who hosts",
+    "hostText": "Projects that need no workers or servers we host for free. If a worker or server is required, the client pays for it — we set it up and keep it running.",
+    "payTitle": "How payment works",
+    "payText": "Click, Payme, bank transfer or Telegram Stars. No prepayment is needed to start."
+  },
+  "platformPage": {
+    "title": "Platform architecture",
+    "lead": "Three layers: a static site, a light API, one database. Each layer does one job — that is why it is fast and cheap.",
+    "layersTitle": "Layers",
+    "layers": [
+      {
+        "name": "Site — static, on a CDN",
+        "text": "Next.js static export served by the Cloudflare CDN. The worker never runs for page requests — only for /api/send. Result: low TTFB and a stable cache."
+      },
+      {
+        "name": "API — HF Gradio Space",
+        "text": "A FastAPI app inside the Gradio SDK on port 7860. /api/v1/* routes, the admin API and the bot webhook. Free CPU Basic, 16 GB RAM."
+      },
+      {
+        "name": "Database — Neon Postgres",
+        "text": "Connected through DATABASE_URL. Serverless, starts at 0.25 CU and autoscales. All content, ideas and users live here."
+      },
+      {
+        "name": "Bot — webhook",
+        "text": "aiogram 3 talks to the API over a webhook. Telegram updates are queued; the admin reply travels back through the same path."
+      }
+    ],
+    "cacheTitle": "Caching and stability",
+    "cache": [
+      "Static HTML + immutable /_next/static caching (1 year)",
+      "A 30-second micro-cache in the app: identical requests never hit the database twice",
+      "A database connection pool with timeouts, so a cold Neon start still answers",
+      "Rate limits per IP, user and endpoint, with 429 and Retry-After",
+      "If the Gradio Space sleeps, the site stays static — form writes are queued"
+    ],
+    "riskTitle": "What can go wrong, and what we do",
+    "risks": [
+      {
+        "risk": "The Gradio Space falls asleep (48 h idle)",
+        "fix": "The first request wakes it; the site stays static anyway, and caching hides the delay."
+      },
+      {
+        "risk": "Zombie port or a hung process",
+        "fix": "A supervisor script health-checks every 60 s and restarts the process when it stops answering."
+      },
+      {
+        "risk": "Neon quota runs out",
+        "fix": "Every table is indexed and queries stay under 50 ms; the admin panel warns as the limit approaches."
+      },
+      {
+        "risk": "ZeroGPU quota",
+        "fix": "AI features are optional: without a GPU the API switches to CPU mode and the bot and site keep running."
+      }
+    ],
+    "adminTitle": "Admin panel — full control",
+    "adminText": "Site copy, pricing, projects, ideas, bot replies, users and server health — in one place. Everything is stored in Neon, and the defaults never get lost.",
+    "adminCta": "Open the admin panel"
+  },
+  "botPage": {
+    "title": "Telegram bot",
+    "lead": "Send your idea — anonymously, in 5 languages, with buttons. The reply is written in the admin panel and comes back to this bot.",
+    "langsTitle": "Languages",
+    "langsText": "The bot detects your Telegram language: Uzbek, Russian, English, Turkish, Spanish. /lang switches manually and the choice is remembered.",
+    "commandsTitle": "Commands",
+    "commands": [
+      {
+        "c": "/start",
+        "d": "Greeting and the main menu (inline buttons)"
+      },
+      {
+        "c": "/help",
+        "d": "How to use it: send an idea, check status, change language"
+      },
+      {
+        "c": "/about",
+        "d": "What Vebox does and what is free"
+      },
+      {
+        "c": "/support",
+        "d": "Every support contact: username, name, pagination"
+      },
+      {
+        "c": "/idea",
+        "d": "Send a new idea or project (anonymous)"
+      },
+      {
+        "c": "/status",
+        "d": "Status of the ideas you sent"
+      },
+      {
+        "c": "/lang",
+        "d": "Switch language"
+      },
+      {
+        "c": "/donate",
+        "d": "Support with Telegram Stars"
+      }
+    ],
+    "anonTitle": "How anonymity works",
+    "anon": [
+      "No name, surname or phone is asked for — only the idea text",
+      "From the site: the IP is hashed and kept under 30 days",
+      "From the bot: the chat_id exists only to deliver the reply, never shown",
+      "The admin panel shows a pseudonym, not a real name"
+    ],
+    "supportTitle": "Support directory",
+    "supportText": "/support lists each support member with username, name and status. Five per page with inline ◀ ▶ buttons.",
+    "starsTitle": "Telegram Stars",
+    "starsText": "Donate inside the bot: 50, 100, 250 or your own amount. Paid with Telegram Stars — no card needed. Every payment is logged.",
+    "cta": "Open the bot",
+    "noToken": "The bot is not connected yet: set NEXT_PUBLIC_BOT_USERNAME."
+  },
+  "startPage": {
+    "title": "Submit your project",
+    "lead": "Two ways: through the bot (faster, nicer) or the anonymous form on the site. Both land in the admin panel.",
+    "botTitle": "1. Through the bot — recommended",
+    "botPoints": "It detects your language, guides you with buttons, delivers the reply here, and /status shows progress.",
+    "formTitle": "2. Through the site — anonymous",
+    "anonTitle": "What anonymous means",
+    "anonPoints": "No name or phone required. Your IP is hashed (deleted after 30 days). The admin panel sees a pseudonym; any reply appears under it.",
+    "name": "Nickname (optional)",
+    "contact": "Contact (optional)",
+    "contactHint": "Telegram username, email or phone — you get the reply faster.",
+    "idea": "Idea or project",
+    "ideaPlaceholder": "What do you want to build? For whom? What result do you need?",
+    "budget": "Budget (optional)",
+    "budgetOptions": [
+      "Free option",
+      "up to $100",
+      "$100–500",
+      "$500+",
+      "Not sure"
+    ],
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "Received. You will get the reply in the bot or on this page.",
+    "error": "Could not send. Try again later or message the bot.",
+    "ticket": "Ticket",
+    "thanks": "Thanks! Your idea is in the queue.",
+    "honeypot": "Do not fill this field",
+    "required": "The idea needs at least 20 characters",
+    "anonPitch": "Sending the idea to the bot is easier: it detects your language, the reply lands in the same chat, and /status tracks progress. Anonymity is the same either way — no name or phone required."
+  },
+  "adminPage": {
+    "title": "Admin panel"
   }
 }

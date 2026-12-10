@@ -9,6 +9,8 @@ import { ProcessSteps } from '@/components/sections/ProcessSteps';
 import { TechMarquee } from '@/components/sections/TechMarquee';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ContactTeaser } from '@/components/sections/ContactTeaser';
+import { FreeTiers } from '@/components/sections/FreeTiers';
+import { AiBotSplit } from '@/components/sections/AiBotSplit';
 import { buildPageMetadata, jsonLdGraph, offerCatalogJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SERVICE_SLUGS, SITE_URL, type SiteLocale } from '@/lib/site';
@@ -25,7 +27,7 @@ export async function generateMetadata({
     path: '/',
     title: t('title'),
     description: t('description'),
-    ogImage: `/${locale}/opengraph-image`,
+    ogImage: `/og-cover.jpg`,
   });
 }
 
@@ -62,7 +64,11 @@ export default async function HomePage({
         lead={t('servicesLead')}
       />
 
+      <FreeTiers locale={loc} headingId="home-free" />
+
       <ScrollTicker items={['Vebox', 'Web', 'Bots', 'SaaS', 'AI', 'Games', 'Namangan']} />
+
+      <AiBotSplit locale={loc} headingId="home-ai-bot" />
 
       <ProjectsShowcase
         headingId="home-projects"

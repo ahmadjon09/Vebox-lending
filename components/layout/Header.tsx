@@ -9,6 +9,7 @@ import { MobileMenu, MobileMenuItem } from './MobileMenu';
 import { LinkFX } from '@/components/ui/LinkFX';
 import Magnet from '@/components/reactbits/animations/Magnet';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import Image from 'next/image';
 
 export function Header({ locale }: { locale: SiteLocale }) {
   const t = useTranslations('nav');
@@ -41,14 +42,25 @@ export function Header({ locale }: { locale: SiteLocale }) {
         <Link
           href="/"
           locale={locale}
-          className="font-display text-lg font-semibold tracking-tight text-paper"
+          className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-paper"
           aria-label="Vebox"
         >
-          Vebox<span className="text-accent">.</span>
+          <Image
+            src="/logo.png"
+            alt=""
+            width={34}
+            height={34}
+            priority
+            className="h-[30px] w-[30px] drop-shadow-[0_0_14px_rgba(53,230,255,0.45)] sm:h-[34px] sm:w-[34px]"
+          />
+          <span className="tracking-[0.16em]">VEBOX</span>
+          <span className="text-accent" aria-hidden>
+            .
+          </span>
         </Link>
 
         <nav aria-label={tc('brand')} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -56,7 +68,7 @@ export function Header({ locale }: { locale: SiteLocale }) {
                   <LinkFX
                     href={item.href}
                     locale={locale}
-                    className={`rounded-full px-3.5 py-2 text-sm font-medium ${
+                    className={`rounded-full px-3 py-2 text-[13px] font-medium ${
                       active ? 'bg-accent/12 text-accent' : 'text-muted hover:text-paper'
                     }`}
                   >

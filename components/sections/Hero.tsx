@@ -62,7 +62,7 @@ export function Hero() {
         Shader={Aurora}
         variant="home"
         shaderProps={{
-          colorStops: ['#0b0d0a', '#14524a', '#c3f53c'],
+          colorStops: ['#05080f', '#0b3b5c', '#35e6ff'],
           amplitude: 1.15,
           blend: 0.38,
           speed: 0.55,
@@ -81,8 +81,8 @@ export function Hero() {
         <DotGrid
           dotSize={2.6}
           gap={24}
-          baseColor="#1c2418"
-          activeColor="#c3f53c"
+          baseColor="#0d1a2e"
+          activeColor="#35e6ff"
           proximity={120}
           strength={0.18}
           glow={0.65}
@@ -133,7 +133,7 @@ export function Hero() {
                   locale={locale}
                   className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-accent-2"
                 >
-                  <ShinyText color="#0b0d0a" shineColor="#ffffff" speed={3.2} className="font-semibold">
+                  <ShinyText color="#05080f" shineColor="#ffffff" speed={3.2} className="font-semibold">
                     {t('ctaPrimary')}
                   </ShinyText>
                   <ArrowRight

@@ -33,7 +33,7 @@ export function CursorFX() {
     <>
       <TargetCursor
         targetSelector="a, button, [role='button'], input, textarea, summary"
-        cursorColor="#c3f53c"
+        cursorColor="#35e6ff"
         cursorColorOnTarget="#ffffff"
         spinDuration={2.4}
         hoverDuration={0.22}
@@ -41,7 +41,7 @@ export function CursorFX() {
         hideDefaultCursor={false}
       />
       <ClickSpark
-        sparkColor="#c3f53c"
+        sparkColor="#35e6ff"
         sparkSize={8}
         sparkRadius={26}
         sparkCount={7}

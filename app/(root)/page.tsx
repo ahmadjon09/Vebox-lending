@@ -35,14 +35,14 @@ export default function RootRedirectPage() {
       <nav style={{ display: "flex", gap: "12px" }} aria-label="Language">
         <Link
           href="/uz"
-          style={{ color: "#c3f53c", textDecoration: "none", fontWeight: 600 }}
+          style={{ color: "#35e6ff", textDecoration: "none", fontWeight: 600 }}
         >
           O‘zbekcha
         </Link>
-        <Link href="/ru" style={{ color: "#ecefe6", textDecoration: "none" }}>
+        <Link href="/ru" style={{ color: "#eaf3ff", textDecoration: "none" }}>
           Русский
         </Link>
-        <Link href="/en" style={{ color: "#ecefe6", textDecoration: "none" }}>
+        <Link href="/en" style={{ color: "#eaf3ff", textDecoration: "none" }}>
           English
         </Link>
       </nav>
