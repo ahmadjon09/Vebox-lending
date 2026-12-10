@@ -13,7 +13,7 @@ import type { Icon } from '@phosphor-icons/react';
 import { PageHero } from '@/components/ui/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { buildPageMetadata } from '@/lib/seo';
-import { CONTACT, API_BASE, type SiteLocale } from '@/lib/site';
+import { type SiteLocale } from '@/lib/site';
 
 export async function generateMetadata({
   params,
@@ -125,37 +125,6 @@ export default async function PlatformPage({
         </div>
       </section>
 
-      <section className="relative pb-24">
-        <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
-          <div className="rounded-3xl border border-hairline-strong bg-ink-2/70 p-7 sm:p-10">
-            <h2 className="font-display text-[clamp(1.3rem,2.6vw,1.9rem)] font-semibold tracking-tight">
-              {t('adminTitle')}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              {t('adminText')}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={API_BASE ? `${API_BASE}/admin` : '/admin'}
-                className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-ink hover:bg-accent-2"
-              >
-                {t('adminCta')}
-              </a>
-              <code className="rounded-full border border-hairline px-4 py-2 font-mono text-[11px] text-muted-2">
-                {API_BASE || 'NEXT_PUBLIC_API_URL'} · DATABASE_URL → Neon
-              </code>
-              <a
-                href={CONTACT.botUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-paper"
-              >
-                {CONTACT.botUsername}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

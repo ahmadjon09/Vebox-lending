@@ -22,11 +22,11 @@
     },
     "process": {
       "title": "Qanday ishlaymiz — 4 qadam | Vebox",
-      "description": "Brif, prototip, ishlab chiqish, ishga tushirish. Har bir bosqichning aniq muddati va natijasi — Vebox ish jarayoni."
+      "description": "Brif, prototip, ishlab chiqish, ishga tushirish. Har bir bosqichda aniq natija — muddat vazifa hajmiga qarab."
     },
     "faq": {
       "title": "Savol-javoblar — narx, muddat, qo'llab-quvvatlash | Vebox",
-      "description": "Vebox haqida ko'p so'raladigan savollar: narx qanday hisoblanadi, muddat, to'lov (Click/Payme), hosting, qo'llab-quvvatlash."
+      "description": "Ko'p so'raladigan savollar: narx qanday hisoblanadi, muddat, to'lov (Click/Payme/Stars), hosting va qo'llab-quvvatlash."
     },
     "contact": {
       "title": "Aloqa — telefon, Telegram, forma | Vebox",
@@ -130,17 +130,17 @@
     "contactLead": "Telefoningizni qoldiring yoki yozing — bir ish kuni ichida javob beramiz.",
     "contactCta": "Formani ochish",
     "freeTitle": "Nima bepul, nima pullik",
-    "freeLead": "Ochiq aytamiz: oddiy sayt va botni biz o'z hostingimizda bepul ishga tushiramiz. Faqat katta loyihalarda server va ishlab chiqish pullik.",
+    "freeLead": "Ochiq aytamiz: oddiy sayt va botni o'z hostingimizda bepul ishga tushiramiz. Server va katta loyihalargina pullik.",
     "freeCta": "Barcha shartlar",
-    "aiTitle": "AI agentlar va botlar uchun tayyor",
-    "aiLead": "Sayt mashina o'qiydigan tarzda qurilgan: llms.txt, toza semantika, JSON-LD, sitemap va barqaror HTML. ChatGPT, Perplexity va qidiruv botlari sizni tez topadi.",
+    "aiTitle": "G'oyangiz AI va botlar orqali ham topiladi",
+    "aiLead": "Sayt mashina o'qiydigan tarzda qurilgan: llms.txt, toza semantika, JSON-LD va sitemap. ChatGPT, Perplexity va qidiruv botlari sizni tez topadi.",
     "aiPoints": [
       "llms.txt va llms-full.txt",
       "Har sahifada JSON-LD va canonical",
       "hreflang 3 til uchun",
       "Statik HTML — botlar uchun tez"
     ],
-    "aiCta": "Nima uchun shunday qurilgan",
+    "aiCta": "Qanday ishlaydi",
     "botTitle": "G'oyani botdan aytish osonroq",
     "botLead": "Bot anonim ishlaydi: ism shart emas. G'oyangiz admin panelga tushadi, javob shu botga qaytadi. Tilni o'zi aniqlaydi, /help /about /support bor.",
     "botCta": "Botni ochish"
@@ -337,7 +337,7 @@
   },
   "projectsPage": {
     "title": "Ishlar",
-    "lead": "Har bir mahsulot tirik — havola orqali o'zingiz ko'rishingiz mumkin. Skrinshotlar saytlardan olingan, hech narsa qo'shilmagan.",
+    "lead": "Har bir mahsulot tirik — havola orqali o'zingiz ko'rishingiz mumkin.",
     "filterLabel": "Kategoriya bo'yicha filtr",
     "filterAll": "Hammasi",
     "openProject": "Ishni ochish",
@@ -358,34 +358,30 @@
   },
   "processPage": {
     "title": "Qanday ishlaymiz",
-    "lead": "To'rt bosqich. Har birida nima olasiz va qancha vaqt ketishi ochiq yozilgan. Vazifa kattaligiga qarab muddat ± bir necha kun farq qilishi mumkin.",
+    "lead": "To'rt bosqich. Har birida nima olasiz — ochiq yozilgan. Lending bir kunda tayyor bo'lishi mumkin, kattaroq ish hajmi kelishiladi.",
     "stepLabel": "Qadam",
     "outcome": "Natija",
     "timeline": "Muddat",
     "steps": [
       {
         "title": "Brif",
-        "text": "Telefonda yoki Telegramda 20-30 daqiqa gaplashamiz. Nima kerak, kim uchun, qanday muammo yechilishi kerak — shular yozib olinadi.",
-        "outcome": "Vazifa hujjati va taxminiy narx oralig'i",
-        "timeline": "1-2 kun"
+        "text": "Telefonda yoki Telegramda 20-30 daqiqa gaplashamiz. Nima kerak, kim uchun, qanday natija kerak — shu aniqlanadi.",
+        "outcome": "Aniq vazifa va hajm"
       },
       {
-        "title": "Dizayn va prototip",
-        "text": "Sahifalar tuzilmasi chiziladi, asosiy ekranlar interaktiv prototip ko'rinishida keladi. Shu bosqichda o'zgartirish arzon.",
-        "outcome": "Tasdiqlangan prototip va aniq smeta",
-        "timeline": "3-7 kun"
+        "title": "Reja va prototip",
+        "text": "Sahifalar tuzilmasi, ekranlar va matn skeleti. Shu bosqichda ortiqcha narsalarni kesamiz.",
+        "outcome": "Tasdiqlangan tuzilma"
       },
       {
         "title": "Ishlab chiqish",
-        "text": "Kod yoziladi, har hafta ko'rinadigan natija beriladi. Test muhitida turadi — istalgan payt qarab turasiz.",
-        "outcome": "Test muhitidagi ishlaydigan mahsulot",
-        "timeline": "2-8 hafta"
+        "text": "Kod, kontent, integratsiyalar. Har kuni ko'rish uchun havola beramiz.",
+        "outcome": "Ishlaydigan versiya"
       },
       {
         "title": "Ishga tushirish",
-        "text": "Domen, hosting, sozlamalar. Ishga tushgandan keyin 1 oy bepul yordam: xatolar tuzatiladi, savollarga javob beriladi.",
-        "outcome": "Tirik mahsulot va qo'llanma",
-        "timeline": "1-3 kun + 1 oy qo'llab-quvvatlash"
+        "text": "Domen, SSL, tekshiruv, qidiruvga topshirish va qisqa yo'riqnoma.",
+        "outcome": "Tayyor sayt yoki bot"
       }
     ],
     "cta": "Loyihani boshlaymizmi?"
@@ -525,8 +521,8 @@
     },
     "formTitle": "Telefoningizni qoldiring",
     "formLead": "Raqamingizni yozing — qo'ng'iroq qilamiz yoki Telegramdan yozamiz. Xabar — ixtiyoriy.",
-    "responseTime": "Javob vaqti: 1 ish kuni",
-    "workHours": "Dushanba–Juma, 09:00–19:00 (Asia/Tashkent)"
+    "responseTime": "Javob: imkon qadar tez — odatda shu kuni",
+    "workHours": "Dushanba–Shanba, 09:00–20:00 (Asia/Tashkent)"
   },
   "form": {
     "phoneLabel": "Telefon raqami",
@@ -678,8 +674,8 @@
         "fix": "AI funksiyalar ixtiyoriy: GPU yo'q bo'lsa CPU rejimga o'tadi, bot va sayt ishlashda davom etadi."
       }
     ],
-    "adminTitle": "Admin panel — to'liq boshqaruv",
-    "adminText": "Sayt matni, narxlar, loyihalar, g'oyalar, bot javoblari, foydalanuvchilar va server holati — bitta joyda. Barcha o'zgarishlar Neon da saqlanadi, standart matnlar hech qachon yo'qolmaydi.",
+    "adminTitle": "Boshqaruv paneli",
+    "adminText": "Matn, narx, supportlar, g'oyalar va bot javoblari — hammasi bir joyda. Standart matnlar saqlanadi va bir tugma bilan tiklanadi.",
     "adminCta": "Admin panelni ochish"
   },
   "botPage": {

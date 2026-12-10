@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -115,6 +115,8 @@ interface DotGridProps {
   mouseInteraction?: boolean;
   clickShock?: boolean;
   paused?: boolean;
+  /** Mount the WebGL field only once the page is idle (keeps LCP fast). */
+  lazy?: boolean;
   dpr?: number;
   className?: string;
   style?: CSSProperties;
@@ -173,12 +175,25 @@ const DotGrid = ({
   mouseInteraction = true,
   clickShock = true,
   paused = false,
+  lazy = false,
   dpr,
   className = '',
   style
 }: DotGridProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<{ rebuild: () => void; refresh: () => void } | null>(null);
+  const [ready, setReady] = useState(!lazy);
+
+  // Idle-mount: the field is decoration, so it waits for the first idle frame.
+  useEffect(() => {
+    if (!lazy) return;
+    const start = () => setReady(true);
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 900));
+    const handle = idle(start);
+    return () => {
+      if (window.cancelIdleCallback && typeof handle === 'number') window.cancelIdleCallback(handle);
+    };
+  }, [lazy]);
   const settings = {
     dotSize,
     gap,
@@ -207,6 +222,7 @@ const DotGrid = ({
   settingsRef.current = settings;
 
   useEffect(() => {
+    if (!ready) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -655,7 +671,7 @@ const DotGrid = ({
       gl.deleteProgram(program);
       engineRef.current = null;
     };
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     engineRef.current?.rebuild();

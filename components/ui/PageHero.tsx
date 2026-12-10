@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { ShaderFrame, type ShaderVariant } from '@/components/shader/ShaderFrame';
-import BlurText from '@/components/reactbits/text/BlurText';
+import { RevealText } from '@/components/motion/RevealText';
 import type { ReactNode } from 'react';
 
 const Silk = dynamic(() => import('@/components/reactbits/backgrounds/Silk'), {
@@ -97,13 +97,15 @@ export function PageHero({ variant, title, lead, above }: PageHeroProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         {above}
         <h1 className="mt-5 max-w-3xl font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.06] font-semibold tracking-tight text-balance">
-          <BlurText
-            tag="span"
+          <RevealText
+            as="span"
             text={title}
-            animateBy="words"
-            direction="top"
-            threshold={0.2}
-            stepDuration={0.045}
+            effect="blur"
+            stagger={38}
+            delay={40}
+            immediate
+            ghost
+            className="inline"
           />
         </h1>
         {lead ? (

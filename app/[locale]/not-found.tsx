@@ -4,10 +4,8 @@ import dynamic from 'next/dynamic';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Compass, House, Stack } from '@phosphor-icons/react/dist/ssr';
-import GlitchText from '@/components/reactbits/text/GlitchText';
-import ScrollReveal from '@/components/reactbits/text/ScrollReveal';
 import Magnet from '@/components/reactbits/animations/Magnet';
-import ShinyText from '@/components/reactbits/text/ShinyText';
+import { RevealText } from '@/components/motion/RevealText';
 
 const DotGrid = dynamic(() => import('@/components/reactbits/backgrounds/DotGrid'), {
   ssr: false,
@@ -27,6 +25,7 @@ export default function NotFound() {
       {/* cursor-reactive dot field */}
       <div className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen" aria-hidden>
         <DotGrid
+          lazy
           dotSize={2.4}
           gap={26}
           baseColor="#0d1a2e"
@@ -59,33 +58,13 @@ export default function NotFound() {
 
         {/* giant glitch numeral */}
         <div className="mt-4 select-none" aria-hidden>
-          <GlitchText
-            className="font-display text-[clamp(5.5rem,21vw,15rem)] leading-[0.92] font-semibold tracking-tight text-transparent"
-            speed={0.55}
-            enableShadows
-            shadowColors={['#35e6ff', '#22d3ee']}
-            intensity={0.55}
-            skew={2}
-            offset={5}
-          >
+          <span className="font-display text-[clamp(5.5rem,21vw,15rem)] leading-[0.92] font-semibold tracking-tight text-accent/20">
             404
-          </GlitchText>
+          </span>
         </div>
 
         <h1 className="mt-2 max-w-2xl font-display text-[clamp(1.75rem,4.8vw,3.15rem)] leading-[1.08] font-semibold tracking-tight text-balance">
-          <ScrollReveal
-            tag="span"
-            containerClassName="block"
-            textClassName="inline-block"
-            enableBlur
-            blurStrength={6}
-            baseOpacity={0.15}
-            stagger={0.05}
-            splitBy="words"
-            mode="enter"
-          >
-            {t('title')}
-          </ScrollReveal>
+          <RevealText as="span" text={t('title')} effect="blur" stagger={40} immediate ghost className="inline" />
         </h1>
 
         <p className="mt-5 max-w-md text-base leading-relaxed text-muted">{t('text')}</p>
@@ -97,9 +76,7 @@ export default function NotFound() {
               locale={locale}
               className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-accent-2"
             >
-              <ShinyText color="#05080f" shineColor="#ffffff" speed={3.2} className="font-semibold">
-                {t('home')}
-              </ShinyText>
+              {t('home')}
               <House
                 size={16}
                 weight="bold"

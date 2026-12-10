@@ -10,7 +10,6 @@ import { TechMarquee } from '@/components/sections/TechMarquee';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ContactTeaser } from '@/components/sections/ContactTeaser';
 import { FreeTiers } from '@/components/sections/FreeTiers';
-import { AiBotSplit } from '@/components/sections/AiBotSplit';
 import { buildPageMetadata, jsonLdGraph, offerCatalogJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SERVICE_SLUGS, SITE_URL, type SiteLocale } from '@/lib/site';
@@ -68,7 +67,6 @@ export default async function HomePage({
 
       <ScrollTicker items={['Vebox', 'Web', 'Bots', 'SaaS', 'AI', 'Games', 'Namangan']} />
 
-      <AiBotSplit locale={loc} headingId="home-ai-bot" />
 
       <ProjectsShowcase
         headingId="home-projects"

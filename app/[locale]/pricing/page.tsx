@@ -135,7 +135,7 @@ export default async function PricingPage({
             className="flex items-center gap-3 rounded-2xl hairline p-5 text-sm text-paper hover:border-accent/40"
           >
             <TelegramLogo size={20} weight="duotone" className="text-accent" aria-hidden />
-            {t('donCta')}
+            @{CONTACT.botUsername}
           </a>
         </div>
       </section>

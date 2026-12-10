@@ -67,7 +67,15 @@ personal account) to *create* a compute Space; static Spaces stay free.
 | `PUBLIC_BASE_URL` | `https://<user>-<space>.hf.space` |
 | `SITE_URL` | `https://vebox.uz` |
 | `CORS_ORIGINS` | `https://vebox.uz,https://www.vebox.uz` |
-| `BOT_USERNAME` | `veboxbot` |
+| `BOT_USERNAME` | `Veboxuzbot` |
+
+## Bot auto-setup
+
+`vbox/bot_setup.py` runs on every boot and pushes name, short description,
+description and the command menu in **uz · ru · en · tr · es** through the Bot
+API (`setMyName`, `setMyShortDescription`, `setMyDescription`, `setMyCommands`).
+The GitHub Action calls `POST /api/v1/bot/setup` after each deploy, and the
+admin panel has the same button. Idempotent — safe to run any number of times.
 
 ## Operational notes
 

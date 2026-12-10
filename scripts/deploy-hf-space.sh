@@ -35,10 +35,13 @@ echo "→ pushing to https://huggingface.co/spaces/${REPO}"
 git push -q --force space main
 
 echo "✓ pushed. Build logs: https://huggingface.co/spaces/${REPO}/logs"
-echo "  URL will be: https://$(echo "$REPO" | tr '[:upper:]_' '[:lower:]-').hf.space"
+BASE="https://$(echo "$REPO" | tr '[:upper:]_' '[:lower:]-').hf.space"
+echo "  URL will be: ${BASE}"
 echo
 echo "Next:"
 echo "  1. Add Space secrets (DATABASE_URL, TELEGRAM_BOT_TOKEN, ADMIN_CHAT_IDS,"
 echo "     ADMIN_USER, ADMIN_PASSWORD, SECRET_KEY, WEBHOOK_SECRET, PUBLIC_BASE_URL)."
 echo "  2. Set BACKEND_URL in Cloudflare Pages to the .hf.space URL."
-echo "  3. Open /admin/system → 'Telegram webhook'ni qayta ulash'."
+echo "  3. The bot configures itself on boot (name, bio, description, / commands"
+echo "     in uz/ru/en/tr/es). Verify:"
+echo "       curl -X POST ${BASE}/api/v1/bot/setup -H 'Content-Type: application/json' -d '{\"secret\":\"<SECRET_KEY>\"}'"

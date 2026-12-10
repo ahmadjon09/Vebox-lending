@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { ShaderFrame } from '@/components/shader/ShaderFrame';
-import SplitText from '@/components/reactbits/text/SplitText';
+import { RevealText } from '@/components/motion/RevealText';
 import Magnet from '@/components/reactbits/animations/Magnet';
 import ShinyText from '@/components/reactbits/text/ShinyText';
 import {
@@ -76,9 +76,10 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </ShaderFrame>
 
-      {/* cursor-reactive dot field */}
+      {/* cursor-reactive dot field — mounted lazily, after the hero has painted */}
       <div className="pointer-events-none absolute inset-0 opacity-45 mix-blend-screen" aria-hidden>
         <DotGrid
+          lazy
           dotSize={2.6}
           gap={24}
           baseColor="#0d1a2e"
@@ -94,9 +95,9 @@ export function Hero() {
         />
       </div>
 
-      {/* film grain */}
+      {/* film grain — 12 fps is plenty at 5% opacity and costs a quarter of the CPU */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" aria-hidden>
-        <Noise opacity={0.55} size={1.1} fps={24} blendMode="overlay" contrast={210} colored={false} />
+        <Noise opacity={0.55} size={1.1} fps={12} blendMode="overlay" contrast={210} colored={false} />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] flex-1 px-4 sm:px-6">
@@ -108,16 +109,15 @@ export function Hero() {
             </p>
 
             <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.15rem,6.4vw,4.7rem)] leading-[1.02] font-semibold tracking-tight text-balance">
-              <SplitText
-                tag="span"
+              <RevealText
+                as="span"
                 text={t('title')}
                 effect="rise"
-                trigger="load"
-                splitType="words"
-                delay={36}
-                duration={0.9}
-                mask
-                textAlign="left"
+                stagger={32}
+                delay={60}
+                immediate
+                ghost
+                className="inline"
               />
             </h1>
 

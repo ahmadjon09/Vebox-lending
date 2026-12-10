@@ -1,0 +1,118 @@
+name: Deploy backend → Hugging Face Space
+
+# Backend only. Force-pushes the contents of backend/ to the Space repo
+# (the Space is a mirror of this folder — no merge, no drift), waits for the
+# build, then configures the Telegram bot (name, bio, descriptions, commands
+# in 5 languages) and prints a health report.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/deploy-backend.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force push even if nothing changed'
+        type: boolean
+        default: true
+
+concurrency:
+  group: hf-space-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_SPACE: ${{ vars.HF_SPACE }}          # e.g. your-name/vebox-api
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      SPACE_URL: ${{ vars.SPACE_URL }}        # e.g. https://your-name-vebox-api.hf.space
+      BOT_HEALTH_SECRET: ${{ secrets.SECRET_KEY }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        run: |
+          set -euo pipefail
+          [[ -n "${HF_SPACE}" ]] || { echo "::error::Repository variable HF_SPACE is not set"; exit 1; }
+          [[ -n "${HF_TOKEN}" ]] || { echo "::error::Repository secret HF_TOKEN is not set"; exit 1; }
+          echo "Deploying backend/ → https://huggingface.co/spaces/${HF_SPACE}"
+
+      - name: Lint + test the backend
+        working-directory: backend
+        run: |
+          python3 -m pip install --quiet -r requirements.txt pytest
+          python3 -m compileall -q vbox app.py
+          python3 -m pytest tests -q
+
+      - name: Stage a clean mirror of backend/
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/space && mkdir -p /tmp/space
+          rsync -a --delete \
+            --exclude '.venv' --exclude '__pycache__' --exclude 'dev.db' \
+            --exclude '.pytest_cache' --exclude 'tests' --exclude '*.pyc' \
+            backend/ /tmp/space/
+          # the Space README carries the sdk/app_file front-matter
+          test -f /tmp/space/README.md || cp backend/README.md /tmp/space/README.md
+
+      - name: Force push to the Space
+        run: |
+          set -euo pipefail
+          cd /tmp/space
+          git init -q -b main
+          git config user.email "deploy@vebox.uz"
+          git config user.name "Vebox deploy"
+          git add -A
+          git commit -qm "deploy: ${GITHUB_SHA::8} $(date -u +%FT%TZ)"
+          git remote add space "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}"
+          git push --force space main
+          echo "pushed $(git rev-parse --short HEAD)"
+
+      - name: Wait for the Space to come up
+        run: |
+          set -uo pipefail
+          base="${SPACE_URL:-https://$(echo "${HF_SPACE}" | tr '[:upper:]_' '[:lower:]-').hf.space}"
+          echo "waiting for ${base}/api/health"
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /tmp/health.json -w '%{http_code}' --max-time 20 "${base}/api/health" || true)
+            if [[ "${code}" == "200" ]]; then
+              echo "up after $((i*15))s: $(cat /tmp/health.json)"
+              echo "BASE=${base}" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "attempt ${i}: HTTP ${code} — sleeping 15s"
+            sleep 15
+          done
+          echo "::warning::Space did not answer /api/health in 10 min (cold build on free CPU can be slow). Deploy itself succeeded."
+
+      - name: Configure the Telegram bot (name, bio, commands · 5 languages)
+        if: env.BASE != ''
+        run: |
+          set -uo pipefail
+          code=$(curl -s -o /tmp/bot.json -w '%{http_code}' --max-time 60 \
+            -X POST "${BASE}/api/v1/bot/setup" \
+            -H 'Content-Type: application/json' \
+            -d "{\"secret\": \"${BOT_HEALTH_SECRET}\"}" || true)
+          echo "setup HTTP ${code}"; cat /tmp/bot.json || true
+          if [[ "${code}" != "200" ]]; then
+            echo "::warning::bot setup did not run (bot token missing on the Space, or secret mismatch)"
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Backend deploy"
+            echo "- Space: \`${HF_SPACE}\`"
+            echo "- Commit: \`${GITHUB_SHA::8}\`"
+            echo "- Health: \`${BASE:-n/a}/api/health\`"
+            echo "- Bot: \`@${BOT_USERNAME:-Veboxuzbot}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

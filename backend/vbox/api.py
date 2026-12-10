@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
-from . import admin, bot, services
+from . import admin, bot, bot_setup, services
 from .config import settings
 from .db import db, seed
 from .security import check_admin_credentials, hash_ip, make_csrf, make_session, read_session
@@ -58,6 +58,13 @@ async def lifespan(app: FastAPI):
             await bot.set_webhook(cfg.public_base_url)
         except Exception as exc:  # never block startup on Telegram
             log.warning("webhook setup skipped: %s", exc)
+    # Name, bio, descriptions and the / command menu in 5 languages — every boot,
+    # so a renamed/restarted Space can never drift from the code.
+    if cfg.bot_token:
+        try:
+            await bot_setup.configure_bot(cfg.bot_username)
+        except Exception as exc:
+            log.warning("bot auto-setup skipped: %s", exc)
     yield
     await Telegram().close()
     await db.dispose()
@@ -126,6 +133,19 @@ def create_app() -> FastAPI:
             "env": services.settings_meta(),
             "version": "1.0.0",
         }
+
+    @app.post("/api/v1/bot/setup")
+    async def bot_setup_endpoint(request: Request):
+        """Re-run the Telegram profile/commands setup (called by CI and the panel)."""
+        data = await request.json()
+        if data.get("secret") not in (settings().secret_key, settings().webhook_secret):
+            return JSONResponse({"ok": False}, status_code=403)
+        report = await bot_setup.configure_bot(settings().bot_username)
+        return {"ok": not report.get("errors"), "report": report}
+
+    @app.get("/api/v1/bot/health")
+    async def bot_health():
+        return await bot_setup.health()
 
     @app.get("/api/v1/settings")
     async def public_settings():

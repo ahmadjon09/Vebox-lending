@@ -1,14 +1,7 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-
-const ScrollVelocity = dynamic(
-  () => import('@/components/reactbits/text/ScrollVelocity'),
-  { ssr: false },
-);
-
 /**
- * Kinetic type strip between sections — velocity reacts to scroll speed.
+ * Kinetic type strip between sections. Pure CSS marquee (the `marquee-track`
+ * keyframe in globals.css) — it used to need GSAP + a rAF loop per frame.
+ * Duplicated content is aria-hidden so screen readers read the words once.
  */
 export function ScrollTicker({
   items,
@@ -17,19 +10,24 @@ export function ScrollTicker({
   items: string[];
   direction?: 'left' | 'right';
 }) {
+  const row = [...items, ...items];
   return (
-    <div className="relative overflow-hidden border-y border-hairline py-5" aria-hidden>
-      <ScrollVelocity
-        texts={[items.join('   ·   ').toUpperCase()]}
-        velocity={direction === 'right' ? -90 : 90}
-        numCopies={4}
-        separator="   ·   "
-        pauseOnHover
-        fadeEdges
-        skewWithVelocity={0.6}
-        gap={28}
-        className="font-display text-[clamp(1.4rem,3.4vw,2.4rem)] font-semibold tracking-tight text-paper/20 uppercase"
-      />
+    <div className="marquee-mask relative overflow-hidden border-y border-hairline py-5 select-none">
+      <div
+        className="marquee-track flex items-center gap-8"
+        style={direction === 'right' ? { animationDirection: 'reverse' } : undefined}
+      >
+        {row.map((word, i) => (
+          <span
+            key={`${word}-${i}`}
+            aria-hidden={i >= items.length}
+            className="flex items-center gap-8 font-display text-[clamp(1.1rem,2.4vw,1.7rem)] font-semibold tracking-tight whitespace-nowrap text-paper/70"
+          >
+            {word}
+            <span className="h-1.5 w-1.5 rounded-full bg-accent/70" aria-hidden />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

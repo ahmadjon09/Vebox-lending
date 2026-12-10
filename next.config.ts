@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   // Drop the Next.js dev/telemetry hint header on responses.
   poweredByHeader: false,
   reactStrictMode: true,
+  // Preview/dev only: allows the sandbox proxy host to load HMR resources.
+  // Ignored entirely by `next build` (static export).
+  ...(process.env.NODE_ENV === 'development'
+    ? { allowedDevOrigins: ['*.e2b.app', '*.arena.ai'] }
+    : {}),
   trailingSlash: false,
   /**
    * Dev only: proxy the API to the local FastAPI server so the browser always

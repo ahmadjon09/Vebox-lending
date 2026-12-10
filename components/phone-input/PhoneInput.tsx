@@ -1,24 +1,24 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ClipboardEvent,
-  type KeyboardEvent,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { Check, Warning } from '@phosphor-icons/react/dist/ssr';
-import { UZ as FlagUZ } from 'country-flag-icons/react/3x2';
 
-/** Uzbek mobile operator prefixes (digits 1–2 of the national number). */
+/**
+ * Uzbek phone input.
+ *
+ * One real <input> (native autofill, one tab stop, screen readers announce the
+ * whole number) that shows the number live-formatted as `90 123 45 67`.
+ * Parsing is forgiving: `998 90 123 45 67`, `+998-90-123-45-67`, `8 90 …`,
+ * `90 1234567` all normalise to the same 9 national digits.
+ */
+
+/** Uzbek mobile operator prefixes (first two national digits). */
 const OPERATOR_CODES = new Set([
   '33', '50', '55', '61', '62', '65', '66', '67', '69', '70', '71', '72',
   '73', '74', '75', '76', '77', '78', '79', '88', '90', '91', '93', '94',
   '95', '97', '98', '99',
 ]);
 
-const GROUPS = [2, 3, 2, 2]; // 9 digits total: [XX] [XXX] [XX] [XX]
 const TOTAL = 9;
 
 export type PhoneState = {
@@ -35,19 +35,38 @@ interface PhoneInputProps {
   errorMessages: Record<'errorPhone' | 'errorOperator' | 'errorIncomplete', string>;
   validMessage: string;
   onChange: (state: PhoneState) => void;
-  shakeSignal?: number; // increment to trigger a shake (e.g. on failed submit)
+  shakeSignal?: number;
 }
 
-function digitsOnly(s: string): string {
-  return s.replace(/\D/g, '');
-}
-
-/** Normalises any pasted variant to 9 national digits. */
-function normalisePasted(raw: string): string {
-  let d = digitsOnly(raw);
-  if (d.length > 9 && d.startsWith('998')) d = d.slice(3);
-  if (d.length > 9 && d.startsWith('7')) d = d.slice(1);
+/** Keep only digits, drop the country/trunk prefix, cap at 9. */
+export function normalisePhone(raw: string): string {
+  let d = raw.replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  while (d.length > TOTAL) {
+    if (d.startsWith('998')) {
+      d = d.slice(3);
+      continue;
+    }
+    if (d.startsWith('8') && d.length >= 10) {
+      d = d.slice(1);
+      continue;
+    }
+    d = d.slice(0, TOTAL);
+  }
   return d.slice(0, TOTAL);
+}
+
+/** 901234567 → "90 123 45 67" (progressively, while typing). */
+export function formatPhone(digits: string): string {
+  const parts: string[] = [];
+  const groups = [2, 3, 2, 2];
+  let cursor = 0;
+  for (const size of groups) {
+    if (cursor >= digits.length) break;
+    parts.push(digits.slice(cursor, cursor + size));
+    cursor += size;
+  }
+  return parts.join(' ');
 }
 
 export function PhoneInput({
@@ -59,212 +78,117 @@ export function PhoneInput({
   onChange,
   shakeSignal = 0,
 }: PhoneInputProps) {
-  const [digits, setDigits] = useState<string[]>(() => Array(TOTAL).fill(''));
+  const [digits, setDigits] = useState('');
+  const [focused, setFocused] = useState(false);
   const [shake, setShake] = useState(0);
-  const [focused, setFocused] = useState<number | null>(null);
-  const inputs = useRef<Array<HTMLInputElement | null>>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  const complete = digits.length === TOTAL;
+  const operatorOk = complete && OPERATOR_CODES.has(digits.slice(0, 2));
+  const valid = complete && operatorOk;
+  const showError = digits.length > 0 && complete && !operatorOk;
 
   useEffect(() => {
-    const value = digits.join('');
-    const complete = value.length === TOTAL;
-    const operatorOk = complete && OPERATOR_CODES.has(value.slice(0, 2));
-    const valid = complete && operatorOk;
-    onChange({
-      value,
+    onChangeRef.current({
+      value: digits,
       complete,
       valid,
-      errorKey: complete ? (operatorOk ? null : 'errorOperator') : 'errorIncomplete',
+      errorKey: valid ? null : complete ? 'errorOperator' : 'errorIncomplete',
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [digits]);
+  }, [digits, complete, valid]);
 
   useEffect(() => {
     if (shakeSignal > 0) setShake((s) => s + 1);
   }, [shakeSignal]);
 
-  const focusAt = useCallback((idx: number) => {
-    const el = inputs.current[Math.max(0, Math.min(TOTAL - 1, idx))];
-    el?.focus();
-    el?.select();
+  const apply = useCallback((raw: string) => {
+    setDigits(normalisePhone(raw));
   }, []);
-
-  const fillFrom = useCallback(
-    (startIdx: number, digitChars: string) => {
-      setDigits((prev) => {
-        const next = [...prev];
-        let i = startIdx;
-        for (const ch of digitChars) {
-          if (i >= TOTAL) break;
-          next[i] = ch;
-          i += 1;
-        }
-        return next;
-      });
-      const nextIdx = Math.min(TOTAL - 1, startIdx + digitChars.length);
-      requestAnimationFrame(() => focusAt(nextIdx));
-    },
-    [focusAt],
-  );
-
-  function handleChange(idx: number, raw: string) {
-    const d = digitsOnly(raw);
-    if (!d) {
-      setDigits((prev) => {
-        const next = [...prev];
-        next[idx] = '';
-        return next;
-      });
-      return;
-    }
-    // multi-char (autofill / programmatic insert) — normalise and spread
-    if (d.length > 1) {
-      fillFrom(idx, normalisePasted(raw));
-      return;
-    }
-    setDigits((prev) => {
-      const next = [...prev];
-      next[idx] = d;
-      return next;
-    });
-    if (idx < TOTAL - 1) requestAnimationFrame(() => focusAt(idx + 1));
-  }
-
-  function handleKeyDown(idx: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Backspace') {
-      if (digits[idx] === '' && idx > 0) {
-        e.preventDefault();
-        setDigits((prev) => {
-          const next = [...prev];
-          next[idx - 1] = '';
-          return next;
-        });
-        focusAt(idx - 1);
-      }
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      focusAt(idx - 1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      focusAt(idx + 1);
-    } else if (e.key === 'Delete') {
-      e.preventDefault();
-      setDigits((prev) => {
-        const next = [...prev];
-        next[idx] = '';
-        return next;
-      });
-    } else if (e.key === 'Home') {
-      e.preventDefault();
-      focusAt(0);
-    } else if (e.key === 'End') {
-      e.preventDefault();
-      focusAt(TOTAL - 1);
-    }
-  }
 
   function handlePaste(e: ClipboardEvent<HTMLInputElement>) {
     e.preventDefault();
-    const pasted = normalisePasted(e.clipboardData.getData('text'));
-    if (!pasted) return;
-    const idx = e.currentTarget.dataset.idx ? Number(e.currentTarget.dataset.idx) : 0;
-    fillFrom(idx, pasted);
+    apply(e.clipboardData.getData('text'));
   }
 
-  const value = digits.join('');
-  const complete = value.length === TOTAL;
-  const operatorOk = complete && OPERATOR_CODES.has(value.slice(0, 2));
-  const showError = complete && !operatorOk;
+  const formatted = formatPhone(digits);
 
-  // build group cells: [XX] [XXX] [XX] [XX]
-  const cells: React.ReactNode[] = [];
-  let cursor = 0;
-  GROUPS.forEach((count, g) => {
-    cells.push(
-      <div key={`g-${g}`} className="flex min-w-0 items-center gap-1 sm:gap-1.5">
-        {Array.from({ length: count }, (_, i) => {
-          const idx = cursor + i;
-          return (
-            <input
-              key={idx}
-              ref={(el) => {
-                inputs.current[idx] = el;
-              }}
-              data-idx={idx}
-              type="text"
-              inputMode="numeric"
-              autoComplete={idx === 0 ? 'tel-national' : 'off'}
-              aria-label={`${label} ${idx + 1}/${TOTAL}`}
-              maxLength={2}
-              disabled={disabled}
-              value={digits[idx] ?? ''}
-              placeholder="0"
-              onChange={(e) => handleChange(idx, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(idx, e)}
-              onPaste={handlePaste}
-              onFocus={(e) => {
-                setFocused(idx);
-                e.target.select();
-              }}
-              onBlur={() => setFocused(null)}
-              className={`phone-cell h-11 w-4 min-w-0 flex-1 sm:w-10 rounded-lg border text-center text-base font-semibold text-paper outline-none transition-all duration-150 sm:h-12 sm:max-w-11 ${
-                showError
-                  ? 'border-danger/70 bg-danger/8'
-                  : complete && operatorOk
-                    ? 'border-accent/50 bg-accent/8'
-                    : focused === idx
-                      ? 'border-accent bg-accent/8 shadow-[0_0_0_3px_rgba(53,230,255,0.14)]'
-                      : 'border-hairline-strong bg-glass hover:border-muted-2'
-              }`}
-            />
-          );
-        })}
-      </div>,
-    );
-    cursor += count;
-    if (g < GROUPS.length - 1) {
-      cells.push(
-        <span key={`sep-${g}`} className="h-6 w-px bg-hairline-strong" aria-hidden />,
-      );
+  // Keep the caret at the end while typing/appending; deletions keep their spot.
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el || document.activeElement !== el) return;
+    const end = el.value.length;
+    if (el.selectionStart !== end && el.selectionEnd === end) {
+      el.setSelectionRange(end, end);
     }
-  });
+  }, [formatted]);
 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label className="text-sm font-semibold text-paper">{label}</label>
+        <label htmlFor="phone-national" className="text-sm font-semibold text-paper">
+          {label}
+        </label>
         <span className="shrink-0 text-xs text-muted-2">{hint}</span>
       </div>
+
       <div
-        role="group"
-        aria-label={label}
-        className={`mt-2.5 flex w-full items-center gap-1.5 sm:gap-2 ${
+        className={`mt-2.5 flex h-12 w-full items-center gap-2 rounded-xl border bg-glass px-3 transition-colors duration-150 ${
           shake > 0 ? 'animate-[shake_0.4s_ease]' : ''
+        } ${
+          showError
+            ? 'border-danger/70'
+            : valid
+              ? 'border-accent/60'
+              : focused
+                ? 'border-accent shadow-[0_0_0_3px_rgba(53,230,255,0.14)]'
+                : 'border-hairline-strong hover:border-muted-2'
         }`}
         onAnimationEnd={() => setShake(0)}
       >
-        {/* +998 prefix chip with the library flag */}
-        <span className="flex h-11 shrink-0 items-center gap-2 rounded-lg border border-hairline-strong bg-glass px-2.5 text-base font-semibold text-paper sm:h-12 sm:px-3">
-          {FlagUZ ? <FlagUZ title="Uzbekistan" /> : null}
-          <span className="tracking-tight">+998</span>
+        <span className="flex shrink-0 items-center gap-1.5 border-r border-hairline pr-2.5 text-sm font-semibold text-paper">
+          <span aria-hidden className="text-base leading-none">
+            🇺🇿
+          </span>
+          +998
         </span>
-        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">{cells}</div>
-        <span
-          className="flex h-6 w-6 shrink-0 items-center justify-center"
-          aria-live="polite"
-        >
-          {complete && operatorOk ? (
-            <Check size={20} weight="bold" className="text-accent" aria-label="ok" />
+
+        <input
+          ref={inputRef}
+          id="phone-national"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          disabled={disabled}
+          value={formatted}
+          aria-label={label}
+          aria-invalid={showError || undefined}
+          aria-describedby="phone-help"
+          placeholder="90 123 45 67"
+          onPaste={handlePaste}
+          onChange={(e) => apply(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          className="phone-cell min-w-0 flex-1 bg-transparent font-mono text-base font-semibold tracking-wide text-paper outline-none placeholder:font-sans placeholder:text-muted-2"
+        />
+
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden>
+          {valid ? (
+            <Check size={18} weight="bold" className="text-accent" />
           ) : showError ? (
-            <Warning size={19} weight="bold" className="text-danger" aria-label="error" />
+            <Warning size={17} weight="bold" className="text-danger" />
           ) : null}
         </span>
       </div>
-      <p className="mt-2 min-h-5 text-xs" aria-live="polite">
+
+      <p id="phone-help" className="mt-2 min-h-5 text-xs" aria-live="polite">
         {showError ? (
           <span className="text-danger">{errorMessages.errorOperator}</span>
-        ) : value.length > 0 && !complete ? (
+        ) : digits.length > 0 && !complete ? (
           <span className="text-muted-2">{errorMessages.errorIncomplete}</span>
-        ) : complete && operatorOk ? (
+        ) : valid ? (
           <span className="text-accent">{validMessage}</span>
         ) : null}
       </p>

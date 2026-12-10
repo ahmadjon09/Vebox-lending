@@ -483,6 +483,11 @@ Har bir o'zgarish Neon bazasida saqlanadi.</p>
   login {cfg.login_attempts_per_15m}/15 daqiqa. Gradio Space 48 soat harakatsizlikdan keyin uxlaydi —
   birinchi so'rov uni uyg'otadi, sayt esa statik bo'lib qolaveradi.
 </p>
+<form method="post" action="{base}/system/bot" style="margin-top:12px">
+  <input type="hidden" name="csrf" value="{csrf}">
+  <button>Bot profilini va buyruqlarni sozlash (5 til)</button>
+  <span class="muted small">ism · bio · tavsif · /buyruqlar</span>
+</form>
 <form method="post" action="{base}/system/webhook" style="margin-top:12px">
   <input type="hidden" name="csrf" value="{csrf}">
   <button class="ghost">Telegram webhook'ni qayta ulash</button>
@@ -497,6 +502,21 @@ Har bir o'zgarish Neon bazasida saqlanadi.</p>
 <tr><td>ADMIN_PASSWORD</td><td>{'✅' if cfg.admin_password else '⚠️ sozlanmagan (dev)'}</td></tr>
 </tbody></table></div>"""
         return HTMLResponse(layout("Tizim", body, user=read_session(session_of(request))["u"], flash=flash, csrf=csrf_token(request)))
+
+    @app.post(f"{base}/system/bot")
+    async def admin_bot_setup(request: Request, csrf: str = Form("")):
+        if not require(request):
+            return RedirectResponse(base, status_code=303)
+        if guard(request, csrf):
+            return RedirectResponse(f"{base}/system?error=CSRF", status_code=303)
+        from .bot_setup import configure_bot
+
+        report = await configure_bot(settings().bot_username)
+        ok = not report.get("errors")
+        return RedirectResponse(
+            f"{base}/system?flash=" + ("Bot+sozlandi+(5+til)" if ok else "Bot+sozlanmadi"),
+            status_code=303,
+        )
 
     @app.post(f"{base}/system/webhook")
     async def admin_webhook(request: Request, csrf: str = Form("")):

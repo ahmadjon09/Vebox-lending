@@ -2,16 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import '@fontsource-variable/unbounded/wght.css';
-import '@fontsource-variable/manrope/wght.css';
 import { Toaster } from 'sonner';
 import { routing } from '@/i18n/routing';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { SmoothScroll } from '@/components/scroll/SmoothScroll';
-import { CursorFX } from '@/components/effects/CursorFX';
-import ClickSpark from '@/components/reactbits/animations/ClickSpark';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { RevealFailsafe } from '@/components/effects/RevealFailsafe';
 import { jsonLdGraph, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { SITE_URL, type SiteLocale } from '@/lib/site';
 import '../globals.css';
@@ -57,6 +53,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * The two fonts that paint the first screen are preloaded (one file each) so
+ * the hero heading never waits for CSS discovery. Cyrillic/latin-ext subsets
+ * stay lazy — they are only fetched when a page actually contains those glyphs.
+ */
+const FONT_PRELOADS = [
+  { href: '/fonts/unbounded-latin-wght-normal.woff2', type: 'font/woff2' },
+  { href: '/fonts/manrope-latin-wght-normal.woff2', type: 'font/woff2' },
+];
+
 export default async function LocaleLayout({
   children,
   params,
@@ -73,17 +79,19 @@ export default async function LocaleLayout({
       lang={locale}
       suppressHydrationWarning
     >
+      <head>
+        {FONT_PRELOADS.map((f) => (
+          <link key={f.href} rel="preload" href={f.href} as="font" type={f.type} crossOrigin="anonymous" />
+        ))}
+      </head>
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>
-          <SmoothScroll />
-          <CursorFX />
-          <ClickSpark sparkColor="#35e6ff" sparkSize={8} sparkRadius={24} sparkCount={7} duration={0.42} shape="star" glow={0.5}>
-            <Header locale={locale as SiteLocale} />
-            <main id="main" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-            <Footer locale={locale as SiteLocale} />
-          </ClickSpark>
+          <RevealFailsafe />
+          <Header locale={locale as SiteLocale} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer locale={locale as SiteLocale} />
           <Toaster
             theme="dark"
             position="bottom-center"

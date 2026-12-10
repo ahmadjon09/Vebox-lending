@@ -18,8 +18,8 @@ export const CONTACT = {
   telegram2: 'https://t.me/makhmudov_sn',
   telegram2Label: '@makhmudov_sn',
   /** Main project / idea bot — set NEXT_PUBLIC_BOT_USERNAME to your bot. */
-  botUsername: process.env.NEXT_PUBLIC_BOT_USERNAME || 'veboxbot',
-  botUrl: `https://t.me/${process.env.NEXT_PUBLIC_BOT_USERNAME || 'veboxbot'}`,
+  botUsername: process.env.NEXT_PUBLIC_BOT_USERNAME || 'Veboxuzbot',
+  botUrl: `https://t.me/${process.env.NEXT_PUBLIC_BOT_USERNAME || 'Veboxuzbot'}`,
   supportUsername: process.env.NEXT_PUBLIC_SUPPORT_USERNAME || 'wxkow',
 } as const;
 

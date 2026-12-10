@@ -59,7 +59,7 @@ class Settings:
 
     # ── telegram ─────────────────────────────────────────────────────────────
     bot_token: str = field(default_factory=lambda: _env("TELEGRAM_BOT_TOKEN"))
-    bot_username: str = field(default_factory=lambda: _env("BOT_USERNAME", "veboxbot"))
+    bot_username: str = field(default_factory=lambda: _env("BOT_USERNAME", "Veboxuzbot"))
     admin_chat_ids: list[int] = field(default_factory=lambda: _ids("ADMIN_CHAT_IDS"))
     webhook_secret: str = field(default_factory=lambda: _env("WEBHOOK_SECRET"))
     stars_price_small: int = field(default_factory=lambda: _int("STARS_PRESET_1", 50))

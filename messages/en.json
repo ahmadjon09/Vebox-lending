@@ -22,11 +22,11 @@
     },
     "process": {
       "title": "How we work — 4 steps | Vebox",
-      "description": "Brief, prototype, development, launch. Every stage has a clear timeline and outcome — the Vebox process."
+      "description": "Brief, prototype, build, launch. Every step has a clear outcome; timing depends on scope."
     },
     "faq": {
       "title": "FAQ — pricing, timelines, support | Vebox",
-      "description": "Common questions about Vebox: how pricing works, timelines, payments (Click/Payme), hosting, support after launch."
+      "description": "Common questions: how pricing works, deadlines, payment (Click/Payme/Stars), hosting and support."
     },
     "contact": {
       "title": "Contact — phone, Telegram, form | Vebox",
@@ -132,17 +132,17 @@
     "freeTitle": "What is free, what is paid",
     "freeLead": "Straight talk: we host a simple site and bot for free on our own infra. You only pay for servers and real engineering on big projects.",
     "freeCta": "See all terms",
-    "aiTitle": "Ready for AI agents and bots",
-    "aiLead": "The site is built to be machine-readable: llms.txt, clean semantics, JSON-LD, sitemap and stable HTML. ChatGPT, Perplexity and crawlers find you faster.",
+    "aiTitle": "AI and bots find your idea too",
+    "aiLead": "Built to be machine-readable: llms.txt, clean semantics, JSON-LD and a sitemap. ChatGPT, Perplexity and search crawlers find you faster.",
     "aiPoints": [
       "llms.txt and llms-full.txt",
       "JSON-LD + canonical on every page",
       "hreflang for 3 languages",
       "Static HTML — fast for crawlers"
     ],
-    "aiCta": "Why it is built this way",
+    "aiCta": "How it works",
     "botTitle": "Telling the bot is easier",
-    "botLead": "The bot is anonymous: no name needed. Your idea lands in the admin panel and the answer comes back to the same bot. It detects your language and has /help /about /support.",
+    "botLead": "The bot is anonymous: no name needed. Your idea lands in the panel and the reply comes back here. It detects your language and has /help /about /support.",
     "botCta": "Open the bot"
   },
   "servicesPage": {
@@ -337,7 +337,7 @@
   },
   "projectsPage": {
     "title": "Projects",
-    "lead": "Every product is live — follow the link and see for yourself. Screenshots come from the sites, nothing was added.",
+    "lead": "Every product is live — open the link and see for yourself.",
     "filterLabel": "Filter by category",
     "filterAll": "All",
     "openProject": "Open project",
@@ -358,34 +358,30 @@
   },
   "processPage": {
     "title": "How we work",
-    "lead": "Four stages. Each one states what you get and how long it takes. Exact timing may shift a few days with scope.",
+    "lead": "Four steps, each with a clear outcome. A landing page can be ready in a day; bigger scopes get their own estimate.",
     "stepLabel": "Step",
     "outcome": "Outcome",
     "timeline": "Timeline",
     "steps": [
       {
         "title": "Brief",
-        "text": "A 20–30 minute call by phone or Telegram. What you need, who it's for, which problem it solves — we write it down.",
-        "outcome": "A scope document and a price range",
-        "timeline": "1–2 days"
+        "text": "20–30 minutes on Telegram or a call. What is needed, for whom and what result.",
+        "outcome": "A clear task and scope"
       },
       {
-        "title": "Design and prototype",
-        "text": "We lay out the page structure and deliver key screens as an interactive prototype. Changes cost the least at this stage.",
-        "outcome": "An approved prototype and a fixed quote",
-        "timeline": "3–7 days"
+        "title": "Plan and prototype",
+        "text": "Page structure, screens and the text skeleton. We cut what is not needed here.",
+        "outcome": "Approved structure"
       },
       {
-        "title": "Development",
-        "text": "Code goes in, visible results arrive weekly. The product sits on a staging environment — drop in any time.",
-        "outcome": "A working product in staging",
-        "timeline": "2–8 weeks"
+        "title": "Build",
+        "text": "Code, content, integrations. A preview link every day.",
+        "outcome": "A working version"
       },
       {
         "title": "Launch",
-        "text": "Domain, hosting, settings. After launch, one month of free help: bugs fixed, questions answered.",
-        "outcome": "A live product and a how-to guide",
-        "timeline": "1–3 days + 1 month of support"
+        "text": "Domain, SSL, checks, search submission and a short handover.",
+        "outcome": "A finished site or bot"
       }
     ],
     "cta": "Start a project?"
@@ -525,8 +521,8 @@
     },
     "formTitle": "Leave your number",
     "formLead": "Drop your number — we'll call or write on Telegram. The message is optional.",
-    "responseTime": "Reply within 1 business day",
-    "workHours": "Mon–Fri, 09:00–19:00 (Asia/Tashkent)"
+    "responseTime": "Reply: as fast as we can — usually the same day",
+    "workHours": "Monday–Saturday, 09:00–20:00 (Asia/Tashkent)"
   },
   "form": {
     "phoneLabel": "Phone number",
@@ -678,8 +674,8 @@
         "fix": "AI features are optional: without a GPU the API switches to CPU mode and the bot and site keep running."
       }
     ],
-    "adminTitle": "Admin panel — full control",
-    "adminText": "Site copy, pricing, projects, ideas, bot replies, users and server health — in one place. Everything is stored in Neon, and the defaults never get lost.",
+    "adminTitle": "Control panel",
+    "adminText": "Copy, prices, support, ideas and bot replies in one place. Defaults are kept and restored with one click.",
     "adminCta": "Open the admin panel"
   },
   "botPage": {

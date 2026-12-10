@@ -1,18 +1,13 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import dynamic from 'next/dynamic';
 import { Link } from '@/i18n/routing';
 import type { SiteLocale } from '@/lib/site';
 import type { ProcessStep } from './ProcessSteps';
 
-const ScrollStack = dynamic(() => import('@/components/reactbits/ui/ScrollStack'), {
-  ssr: false,
-});
-
 /**
- * Pinned, stacking process cards (ScrollStack) — the wow version of the
- * process timeline used on /process.
+ * Process cards for /process. Plain CSS: no scroll-jacking, no per-frame JS —
+ * each card is a static panel that fades in once (see .reveal-fade).
  */
 export function ProcessStack({
   locale,
@@ -26,23 +21,12 @@ export function ProcessStack({
 
   return (
     <div className="relative">
-      <ScrollStack
-        itemDistance={22}
-        itemStackDistance={12}
-        stackPosition="18%"
-        itemScale={0.03}
-        baseScale={0.92}
-        dimAmount={0.35}
-        blurAmount={1.5}
-        rotationAmount={2.2}
-        tiltAmount={1.4}
-        holdDistance={0.26}
-        useWindowScroll
-      >
+      <ol className="space-y-4">
         {steps.map((step, i) => (
-          <div
+          <li
             key={step.title}
-            className="scroll-stack-item rounded-3xl border border-hairline bg-ink-2/95 p-7 shadow-card backdrop-blur-sm sm:p-10"
+            className="reveal-fade rounded-3xl border border-hairline bg-ink-2/95 p-7 shadow-card sm:p-10"
+            data-reveal="scroll"
           >
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent/40 font-display text-base font-semibold text-accent">
@@ -55,23 +39,15 @@ export function ProcessStack({
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {step.text}
             </p>
-            <dl className="mt-7 grid gap-4 border-t border-hairline pt-6 sm:grid-cols-2">
-              <div>
-                <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
-                  {t('outcome')}
-                </dt>
-                <dd className="mt-1.5 text-paper">{step.outcome}</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
-                  {t('timeline')}
-                </dt>
-                <dd className="mt-1.5 text-accent">{step.timeline}</dd>
-              </div>
+            <dl className="mt-7 border-t border-hairline pt-6">
+              <dt className="text-[11px] font-semibold tracking-widest text-muted-2 uppercase">
+                {t('outcome')}
+              </dt>
+              <dd className="mt-1.5 text-paper">{step.outcome}</dd>
             </dl>
-          </div>
+          </li>
         ))}
-      </ScrollStack>
+      </ol>
 
       <div className="mt-12">
         <Link
