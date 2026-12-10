@@ -178,6 +178,15 @@ Required repository configuration:
 | variable | `HF_SPACE` | `your-name/vebox-api` |
 | variable | `SPACE_URL` | `https://your-name-vebox-api.hf.space` |
 
+Fastest way to set all four (reads values, never echoes them):
+
+```bash
+./scripts/setup-github.sh
+```
+
+Step-by-step with screenshots-free instructions, the Space-side secrets and a
+troubleshooting table: [`.github/SECRETS.md`](.github/SECRETS.md).
+
 Manual fallback (same result):
 
 ```bash

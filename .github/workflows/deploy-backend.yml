@@ -41,8 +41,9 @@ jobs:
       - name: Check configuration
         run: |
           set -euo pipefail
-          [[ -n "${HF_SPACE}" ]] || { echo "::error::Repository variable HF_SPACE is not set"; exit 1; }
-          [[ -n "${HF_TOKEN}" ]] || { echo "::error::Repository secret HF_TOKEN is not set"; exit 1; }
+          [[ -n "${HF_SPACE}" ]] || { echo "::error::Repository variable HF_SPACE is not set (Settings → Secrets and variables → Actions → Variables)"; exit 1; }
+          [[ -n "${HF_TOKEN}" ]] || { echo "::error::Repository secret HF_TOKEN is not set (Settings → Secrets and variables → Actions → Secrets)"; exit 1; }
+          [[ -n "${SPACE_URL}" ]] || echo "::warning::Repository variable SPACE_URL is not set — it will be derived from HF_SPACE"
           echo "Deploying backend/ → https://huggingface.co/spaces/${HF_SPACE}"
 
       - name: Lint + test the backend
