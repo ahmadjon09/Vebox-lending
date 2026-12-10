@@ -58,7 +58,7 @@ personal account) to *create* a compute Space; static Spaces stay free.
 
 | Name | Value |
 | --- | --- |
-| `DATABASE_URL` | Neon: `postgresql://user:pass@ep-…neon.tech/vebox?sslmode=require` |
+| `DATABASE_URL` | Neon: `postgresql://user:pass@ep-…neon.tech/vebox?sslmode=require` (Neon's `&channel_binding=require` suffix is stripped automatically — asyncpg has no channel-binding support) |
 | `TELEGRAM_BOT_TOKEN` | BotFather token |
 | `ADMIN_CHAT_IDS` | `123456789,987654321` |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | admin credentials (`pbkdf2$…` hashes accepted) |
