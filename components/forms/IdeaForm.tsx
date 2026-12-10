@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { API_BASE, CONTACT, type SiteLocale } from '@/lib/site';
+import { API_BASE, type SiteLocale } from '@/lib/site';
 
 /**
  * Anonymous project submission (site side of the idea pipeline).
@@ -61,14 +61,6 @@ export function IdeaForm({ locale, compact = false }: { locale: SiteLocale; comp
           </p>
         ) : null}
         <p className="mt-3 text-sm text-muted">{t('success')}</p>
-        <a
-          href={CONTACT.botUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-ink"
-        >
-          Telegram bot
-        </a>
       </div>
     );
   }

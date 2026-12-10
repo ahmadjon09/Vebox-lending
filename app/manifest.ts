@@ -4,10 +4,10 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Vebox — sayt, bot va AI platforma',
+    name: 'Vebox — sayt va bot studiyasi',
     short_name: 'Vebox',
     description:
-      "Vebox — veb-sayt, Telegram bot, SaaS va AI platformalar. Oddiy landing va bot bepul. Namangan, O'zbekiston.",
+      "Vebox — veb-sayt, Telegram bot va SaaS. Oddiy landing va bot bepul. Namangan, O'zbekiston.",
     start_url: '/uz',
     display: 'standalone',
     background_color: '#05080f',
@@ -22,7 +22,6 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: 'Boshlash', short_name: 'Start', url: '/uz/start' },
-      { name: 'Bot', short_name: 'Bot', url: '/uz/bot' },
     ],
   };
 }

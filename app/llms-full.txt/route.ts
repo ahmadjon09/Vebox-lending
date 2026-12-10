@@ -19,7 +19,6 @@ export async function GET() {
   out.push(`> ${home('lead')}`);
   out.push('');
   out.push(`Contact: ${CONTACT.phoneDisplay} · ${CONTACT.email} · ${CONTACT.telegram1}`);
-  out.push(`Bot: ${CONTACT.botUrl}`);
   out.push('');
 
   out.push('## Services');

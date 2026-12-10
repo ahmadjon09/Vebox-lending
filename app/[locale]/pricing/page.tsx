@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Check, Phone, EnvelopeSimple, CreditCard, TelegramLogo, Star } from '@phosphor-icons/react/dist/ssr';
+import { Check, Phone, EnvelopeSimple, CreditCard } from '@phosphor-icons/react/dist/ssr';
 import { PageHero } from '@/components/ui/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -51,7 +51,6 @@ export default async function PricingPage({
     { title: t('domainTitle'), text: t('domainText'), icon: Check },
     { title: t('hostTitle'), text: t('hostText'), icon: Check },
     { title: t('payTitle'), text: t('payText'), icon: CreditCard },
-    { title: t('donTitle'), text: t('donText'), icon: Star },
   ] as const;
 
   return (
@@ -113,7 +112,7 @@ export default async function PricingPage({
       </section>
 
       <section className="relative pb-24">
-        <div className="mx-auto grid w-full max-w-[1200px] gap-4 px-4 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-4 px-4 sm:px-6 sm:grid-cols-2">
           <a
             href={CONTACT.phoneHref}
             className="flex items-center gap-3 rounded-2xl hairline p-5 text-sm text-paper hover:border-accent/40"
@@ -127,15 +126,6 @@ export default async function PricingPage({
           >
             <EnvelopeSimple size={20} weight="duotone" className="text-accent" aria-hidden />
             <span className="break-all">{CONTACT.email}</span>
-          </a>
-          <a
-            href={CONTACT.botUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl hairline p-5 text-sm text-paper hover:border-accent/40"
-          >
-            <TelegramLogo size={20} weight="duotone" className="text-accent" aria-hidden />
-            @{CONTACT.botUsername}
           </a>
         </div>
       </section>

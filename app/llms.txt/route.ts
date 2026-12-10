@@ -25,7 +25,6 @@ export async function GET() {
   lines.push(`- Phone: ${CONTACT.phoneDisplay}`);
   lines.push(`- Email: ${CONTACT.email}`);
   lines.push(`- Telegram: ${CONTACT.telegram1}, ${CONTACT.telegram2}`);
-  lines.push(`- Idea bot (anonymous submissions, 5 languages): ${CONTACT.botUrl}`);
   lines.push('');
   lines.push('## Languages');
   lines.push(`- Uzbek (default): ${SITE_URL}/uz`);
@@ -37,8 +36,6 @@ export async function GET() {
     ['/', 'Home — services, portfolio, process, free/paid terms'],
     ['/services', 'All services'],
     ['/pricing', 'What is free (landing, bot, hosting) and what is paid (server, big product)'],
-    ['/platform', 'Architecture: static CDN site, FastAPI on Hugging Face Gradio Space, Neon Postgres'],
-    ['/bot', 'Telegram bot: /help /about /support /idea /status /donate, 5 languages'],
     ['/start', 'Start free — anonymous project submission'],
     ['/projects', 'Portfolio (real screenshots)'],
     ['/process', 'How we work: 4 steps'],
@@ -74,7 +71,7 @@ export async function GET() {
   lines.push('- Content is static HTML; no JavaScript is required to read any page.');
   lines.push('- Every page carries JSON-LD (Organization, WebSite, Service, FAQPage, BreadcrumbList).');
   lines.push('- Quotes are always written and agreed in advance; no prepayment is required to start.');
-  lines.push('- To submit or discuss a project, use the Telegram bot or /uz/start (anonymous is fine).');
+  lines.push('- To submit or discuss a project, use /uz/start (anonymous is fine) or the contact page.');
 
   return new Response(lines.join('\n') + '\n', {
     headers: {

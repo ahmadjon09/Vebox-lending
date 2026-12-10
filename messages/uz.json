@@ -38,19 +38,11 @@
     },
     "pricing": {
       "title": "Narxlar — bepul landing, bot va hosting | Vebox",
-      "description": "Vebox narxlari ochiq: oddiy landing sahifa, Telegram bot va statik hosting bepul. Server, baza va katta mahsulot — kelishuv bo'yicha, to'lov Telegram Stars orqali ham."
-    },
-    "platform": {
-      "title": "Platforma — server, baza va kesh arxitekturasi | Vebox",
-      "description": "Vebox platformasi: statik sayt CDN da, API Hugging Face Gradio Space da, baza Neon Postgres. Workersiz ishlaydi, kesh va rate limit bilan barqaror."
-    },
-    "bot": {
-      "title": "Telegram bot — anonim g'oya, 5 til, admin panel | Vebox",
-      "description": "Vebox boti: /start /help /about /support, inline tugmalar, avtomatik til (uz, ru, en, tr, es), anonim loyiha qabul qilish va admin panelda javob yozish."
+      "description": "Vebox narxlari ochiq: oddiy landing sahifa, Telegram bot va statik hosting bepul. Server, baza va katta mahsulot — kelishuv bo'yicha."
     },
     "start": {
       "title": "Bepul boshlash — loyihani yuborish | Vebox",
-      "description": "Loyihangizni anonim yuboring yoki botinga yozing. Oddiy landing va bot bepul — javob bir ish kuni ichida."
+      "description": "Loyihangizni anonim yuboring. Oddiy landing va bot bepul — javob imkon qadar tez."
     }
   },
   "nav": {
@@ -65,8 +57,6 @@
     "langLabel": "Til",
     "privacy": "Maxfiylik",
     "pricing": "Narxlar",
-    "platform": "Platforma",
-    "bot": "Bot",
     "start": "Bepul boshlash"
   },
   "common": {
@@ -130,7 +120,7 @@
     "contactLead": "Telefoningizni qoldiring yoki yozing — bir ish kuni ichida javob beramiz.",
     "contactCta": "Formani ochish",
     "freeTitle": "Nima bepul, nima pullik",
-    "freeLead": "Ochiq aytamiz: oddiy sayt va botni o'z hostingimizda bepul ishga tushiramiz. Server va katta loyihalargina pullik.",
+    "freeLead": "Ochiq aytamiz: oddiy sayt va Telegram botni o'z hostingimizda bepul ishga tushiramiz. Server va katta loyihalargina pullik.",
     "freeCta": "Barcha shartlar",
     "aiTitle": "G'oyangiz AI va botlar orqali ham topiladi",
     "aiLead": "Sayt mashina o'qiydigan tarzda qurilgan: llms.txt, toza semantika, JSON-LD va sitemap. ChatGPT, Perplexity va qidiruv botlari sizni tez topadi.",
@@ -140,10 +130,7 @@
       "hreflang 3 til uchun",
       "Statik HTML — botlar uchun tez"
     ],
-    "aiCta": "Qanday ishlaydi",
-    "botTitle": "G'oyani botdan aytish osonroq",
-    "botLead": "Bot anonim ishlaydi: ism shart emas. G'oyangiz admin panelga tushadi, javob shu botga qaytadi. Tilni o'zi aniqlaydi, /help /about /support bor.",
-    "botCta": "Botni ochish"
+    "aiCta": "Qanday ishlaydi"
   },
   "servicesPage": {
     "title": "Xizmatlar",
@@ -592,7 +579,7 @@
     },
     "bot": {
       "title": "Telegram bot",
-      "note": "G'oya qabul qiladi, admin panel bilan bog'lanadi, 5 tilda gapiradi."
+      "note": "G'oya qabul qiladi, 5 tilda gapiradi, javob bizga tushadi."
     },
     "hosting": {
       "title": "Hosting va domen",
@@ -613,9 +600,6 @@
     "includes": "Nima kiradi",
     "cta": "Boshlash",
     "ctaPaid": "Hisob-kitob olish",
-    "donTitle": "Botni qo'llab-quvvatlash",
-    "donText": "Bot ichida Telegram Stars orqali donat qilish mumkin. Har bir yulduz yangi server va loyihalarga ketadi.",
-    "donCta": "Botda /support buyrug'i",
     "bigTitle": "Katta ish — katta mas'uliyat",
     "bigText": "Server, baza, AI va to'lovlar real xarajat talab qiladi. Shuning uchun yirik loyihalarda infratuzilma va ishlab chiqishni mijoz qoplaydi — biz kod, arxitektura va qo'llab-quvvatlashni beramiz. Hisob-kitob har doim oldindan, yozma.",
     "domainTitle": "Domen",
@@ -625,121 +609,12 @@
     "payTitle": "Qanday to'lanadi",
     "payText": "Click, Payme, bank o'tkazmasi yoki Telegram Stars. Boshlash uchun oldindan to'lov shart emas."
   },
-  "platformPage": {
-    "title": "Platforma arxitekturasi",
-    "lead": "Uch qatlam: statik sayt, yengil API, bitta baza. Har bir qatlam o'z ishini qiladi — shuning uchun tez va arzon.",
-    "layersTitle": "Qatlamlar",
-    "layers": [
-      {
-        "name": "Sayt — statik, CDN",
-        "text": "Next.js statik eksport, Cloudflare CDN. Worker har bir sahifa so'rovida ishlamaydi — faqat /api/send uchun. Natija: TTFB past, kesh barqaror."
-      },
-      {
-        "name": "API — HF Gradio Space",
-        "text": "FastAPI ilova Gradio SDK ichida 7860-portda. /api/v1/* marshrutlari, admin panel API, bot webhook. Bepul CPU Basic, 16 GB RAM."
-      },
-      {
-        "name": "Baza — Neon Postgres",
-        "text": "DATABASE_URL orqali ulanadi. Serverless, 0.25 CU bilan boshlanadi, avtomatik scale. Barcha kontent, g'oyalar, foydalanuvchilar shu yerda."
-      },
-      {
-        "name": "Bot — webhook",
-        "text": "aiogram 3 webhook orqali API ga ulanadi. Telegram update'lari navbatga tushadi, admin javobi shu yerga qaytadi."
-      }
-    ],
-    "cacheTitle": "Kesh va barqarorlik",
-    "cache": [
-      "Statik HTML + immutable /_next/static kesh (1 yil)",
-      "Ilova darajasida 30 soniyalik mikro-kesh: bir xil so'rov DB ga ikki marta bormaydi",
-      "DB ulanish puli (pool) + timeout: Neon sovuq startda ham javob qaytadi",
-      "Rate limit: IP + user + endpoint bo'yicha, 429 va Retry-After bilan",
-      "Gradio Space uxlab qolsa, sayt statik qoladi — forma navbatga yoziladi"
-    ],
-    "riskTitle": "Nima bo'lishi mumkin va nima qilamiz",
-    "risks": [
-      {
-        "risk": "Gradio Space uxlab qoladi (48 soat harakatsiz)",
-        "fix": "Birinchi so'rov uni uyg'otadi; sayt esa baribir statik. Kesh tufayli foydalanuvchi sezmaydi."
-      },
-      {
-        "risk": "Zombi port yoki osilib qolgan jarayon",
-        "fix": "Supervisor skript 60 soniyada health-check qiladi, javob bermasa jarayonni qayta ishga tushiradi."
-      },
-      {
-        "risk": "Neon kvotasi tugaydi",
-        "fix": "Barcha jadvallar indekslangan, so'rovlar 50 ms dan tez; limit ko'rinsa admin panel ogohlantiradi."
-      },
-      {
-        "risk": "ZeroGPU kvotasi",
-        "fix": "AI funksiyalar ixtiyoriy: GPU yo'q bo'lsa CPU rejimga o'tadi, bot va sayt ishlashda davom etadi."
-      }
-    ],
-    "adminTitle": "Boshqaruv paneli",
-    "adminText": "Matn, narx, supportlar, g'oyalar va bot javoblari — hammasi bir joyda. Standart matnlar saqlanadi va bir tugma bilan tiklanadi.",
-    "adminCta": "Admin panelni ochish"
-  },
-  "botPage": {
-    "title": "Telegram bot",
-    "lead": "G'oyangizni yozing — anonim, 5 tilda, tugmalar bilan. Admin panelda javob yoziladi va shu botga qaytadi.",
-    "langsTitle": "Tillar",
-    "langsText": "Bot Telegram tilini o'zi aniqlaydi: o'zbek, rus, ingliz, turk, ispan. /lang bilan qo'lda almashtirish ham mumkin — tanlov eslab qolinadi.",
-    "commandsTitle": "Buyruqlar",
-    "commands": [
-      {
-        "c": "/start",
-        "d": "Salomlashish va asosiy menyu (inline tugmalar)"
-      },
-      {
-        "c": "/help",
-        "d": "Qanday ishlatish: g'oya yuborish, status, til"
-      },
-      {
-        "c": "/about",
-        "d": "Vebox nima qiladi va nima bepul"
-      },
-      {
-        "c": "/support",
-        "d": "Barcha supportlar ro'yxati: username, ism, pagination"
-      },
-      {
-        "c": "/idea",
-        "d": "Yangi g'oya yoki loyiha yuborish (anonim)"
-      },
-      {
-        "c": "/status",
-        "d": "Yuborilgan g'oyalar holati"
-      },
-      {
-        "c": "/lang",
-        "d": "Tilni almashtirish"
-      },
-      {
-        "c": "/donate",
-        "d": "Telegram Stars bilan qo'llab-quvvatlash"
-      }
-    ],
-    "anonTitle": "Anonim qanday ishlaydi",
-    "anon": [
-      "Ism, familiya yoki telefon so'ralmaydi — faqat g'oya matni",
-      "Saytda yuborilsa: IP xeshlanadi, 30 kun saqlanmaydi",
-      "Botda yuborilsa: chat_id faqat javob qaytarish uchun, ko'rsatilmaydi",
-      "Admin panelda ham taxallus ko'rinadi, haqiqiy ism emas"
-    ],
-    "supportTitle": "Support ro'yxati",
-    "supportText": "/support har bir supportni username, ism va holat bilan ko'rsatadi. 5 tadan sahifalanadi — inline ◀ ▶ tugmalari bilan.",
-    "starsTitle": "Telegram Stars",
-    "starsText": "Bot ichida donat: 50, 100, 250 yoki o'z summangiz. To'lov Telegram Stars orqali — karta kerak emas. Har bir to'lov jurnalga yoziladi.",
-    "cta": "Botni ochish",
-    "noToken": "Bot hali ulanmagan: NEXT_PUBLIC_BOT_USERNAME ni o'rnating."
-  },
   "startPage": {
     "title": "Loyihangizni yuboring",
-    "lead": "Ikki yo'l bor: bot orqali (tezroq va qulay) yoki saytdagi anonim forma. Ikkalasi ham admin panelga tushadi.",
-    "botTitle": "1. Bot orqali — tavsiya",
-    "botPoints": "Tilni o'zi aniqlaydi, tugmalar bilan yuradi, javob shu yerda keladi, holatni /status bilan ko'rasiz.",
+    "lead": "Loyihangizni bir daqiqada yuboring — anonim, ro'yxatdan o'tishsiz. Javobni shu sahifada olasiz.",
     "formTitle": "2. Sayt orqali — anonim",
     "anonTitle": "Anonim nima degani",
-    "anonPoints": "Ism va telefon shart emas. IP manzil xeshlanadi (30 kundan keyin o'chadi). Admin panelda taxallus ko'rinadi — javob yozsangiz, saytda shu taxallus ostida chiqadi.",
+    "anonPoints": "Ism va telefon shart emas. IP manzil xeshlanadi (30 kundan keyin o'chadi). Murojaatga taxallus beriladi — javob shu taxallus ostida chiqadi.",
     "name": "Taxallus (ixtiyoriy)",
     "contact": "Aloqa (ixtiyoriy)",
     "contactHint": "Telegram username, email yoki telefon — javob tezroq keladi.",
@@ -755,13 +630,13 @@
     ],
     "submit": "Yuborish",
     "sending": "Yuborilmoqda...",
-    "success": "Qabul qilindi. Javobni botda yoki shu sahifada olasiz.",
+    "success": "Qabul qilindi. Javobni shu sahifadagi murojaat raqami bo'yicha olasiz.",
     "error": "Yuborib bo'lmadi. Keyinroq urinib ko'ring yoki botga yozing.",
     "ticket": "Murojaat raqami",
     "thanks": "Rahmat! G'oyangiz navbatda.",
     "honeypot": "Bu maydonni to'ldirmang",
     "required": "G'oya matni kamida 20 belgi bo'lishi kerak",
-    "anonPitch": "G'oyani botdan yuborish qulayroq: tilni o'zi aniqlaydi, javob shu chatga keladi, holatni /status bilan kuzatasiz. Anonimlik ikkala yo'lda ham bir xil — ism va telefon shart emas."
+    "anonPitch": "Anonim yuborilgan g'oya ham to'liq ko'rib chiqiladi: bir xil navbat, bir xil javob muddati."
   },
   "adminPage": {
     "title": "Admin panel"
