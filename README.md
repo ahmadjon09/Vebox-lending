@@ -111,7 +111,7 @@ visitor ──▶ Cloudflare CDN (static HTML, immutable assets)
 
 ## Admin panel
 
-`https://<space>.hf.space/admin` (cookie session, CSRF on every mutation,
+`https://vebox.uz/a/admin` (proxied to the Space; cookie session, CSRF on every mutation,
 rate-limited login, CSP + `noindex`):
 
 - dashboard (ideas, last 24 h, answered, users, stars, DB latency)
@@ -164,6 +164,15 @@ Variables: `BACKEND_URL` (Space URL), `NEXT_PUBLIC_API_URL`, `TELEGRAM_BOT_TOKEN
 `ADMIN_CHAT_IDS`, `TURNSTILE_SECRET` (secrets), `NEXT_PUBLIC_BOT_USERNAME`.
 Optional KV binding `RATE_LIMIT_KV` makes `/api/send` rate limits durable.
 
+**Admin panel** — `https://vebox.uz/a/admin` proxies to the Space through the
+same Worker/Pages function (`lib/cf-admin-proxy.ts`): requests hit the
+backend's `/a/admin` first (set the Space secret `ADMIN_PATH=a/admin` for this
+native mode) and fall back to the default `/admin` layout automatically. All
+links/redirects are rewritten to stay under `/a/admin`. Login is `ADMIN_USER` /
+`ADMIN_PASSWORD` from the Space secrets. Ideas submitted on `/start` land in
+the same panel (G'oyalar). If you have PRO and switch the Space to `cpu-basic`
+nothing changes.
+
 **Backend — Hugging Face Space** (Gradio SDK, CPU basic, free).
 Automatic: `.github/workflows/deploy-backend.yml` force-pushes `backend/` to the
 Space on every push to `main` that touches `backend/**` (or on demand from the
@@ -195,7 +204,7 @@ HF_TOKEN=hf_xxx ./scripts/deploy-hf-space.sh your-name/vebox-api
 
 Then add the Space secrets from `backend/README.md` / `.env.example`
 (`DATABASE_URL` from Neon, `TELEGRAM_BOT_TOKEN`, `ADMIN_*`, `SECRET_KEY`,
-`WEBHOOK_SECRET`, `PUBLIC_BASE_URL`, `CORS_ORIGINS`). Open `/admin/system` and
+`WEBHOOK_SECRET`, `PUBLIC_BASE_URL`, `CORS_ORIGINS`). Open `/a/admin/system` and
 press “Telegram webhook'ni qayta ulash”.
 
 ## Portfolio sync

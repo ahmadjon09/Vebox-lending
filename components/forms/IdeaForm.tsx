@@ -7,8 +7,10 @@ import { API_BASE, type SiteLocale } from '@/lib/site';
 
 /**
  * Anonymous project submission (site side of the idea pipeline).
- * Posts to the backend (`NEXT_PUBLIC_API_URL/api/v1/ideas`) and — when the
- * backend is not configured — falls back to the Cloudflare `/api/send` route.
+ * Posts to the backend (`NEXT_PUBLIC_API_URL/api/v1/ideas`, or same-origin
+ * `/api/v1/ideas` which the Cloudflare worker proxies to the Space). When the
+ * backend is unreachable the user gets a visible error — there is no silent
+ * fallback (ideas are meant for the admin pipeline, not the Telegram dump).
  */
 export function IdeaForm({ locale, compact = false }: { locale: SiteLocale; compact?: boolean }) {
   const t = useTranslations('startPage');

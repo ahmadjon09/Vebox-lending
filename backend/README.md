@@ -25,7 +25,7 @@ GET  /api/v1/ideas/feed          answered ideas (public wall)
 POST /api/v1/ideas               anonymous idea (honeypot + rate limit)
 POST /api/v1/contact             contact form → admins
 POST /telegram/webhook           Telegram updates (secret-token checked)
-GET  /admin                      admin panel (session + CSRF)
+GET  /admin                      admin panel (session + CSRF) — remountable via ADMIN_PATH, e.g. ADMIN_PATH=a/admin
 ```
 
 ## Local development
@@ -38,6 +38,7 @@ ADMIN_PASSWORD=dev-pass SECRET_KEY=dev-secret-key-please-change \
 ./.venv/bin/python -m uvicorn app:hf_app --host 0.0.0.0 --port 7860 --reload
 # API:   http://localhost:7860/api/health
 # Admin: http://localhost:7860/admin  (admin / dev-pass)
+# ADMIN_PATH=a/admin python -m uvicorn app:hf_app ...  # serve it at /a/admin instead
 ./.venv/bin/python -m pytest tests -q     # 13 tests, no network
 ```
 

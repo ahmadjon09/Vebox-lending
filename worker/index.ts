@@ -1,4 +1,5 @@
 import { handleSend, type SendEnv } from "./send";
+import { isAdminPath, proxyAdmin } from "../lib/cf-admin-proxy";
 
 interface AssetsFetcher {
   fetch(request: Request): Promise<Response>;
@@ -50,6 +51,11 @@ async function proxy(request: Request, env: Env, url: URL): Promise<Response> {
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // Admin panel (server-rendered by the FastAPI backend) at /a/admin.
+    if (isAdminPath(url.pathname)) {
+      return proxyAdmin(request, env);
+    }
 
     if (url.pathname === "/api/send") {
       return handleSend(request, env);
