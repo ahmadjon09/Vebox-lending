@@ -9,12 +9,16 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .config import settings
+
+log = logging.getLogger("vbox.db")
 
 SCHEMA_POSTGRES = """
 CREATE TABLE IF NOT EXISTS users (
@@ -146,19 +150,47 @@ SEED_SUPPORTS = [
 
 
 def _normalize_url(url: str) -> tuple[str, bool]:
-    """Return (sqlalchemy-free dsn, is_sqlite)."""
+    """Return (sqlalchemy-ready dsn, is_sqlite).
+
+    Neon connection strings are libpq-style (`?sslmode=require&
+    channel_binding=require`), but SQLAlchemy's asyncpg dialect hands every
+    query parameter to `asyncpg.connect()` as a keyword argument — and
+    asyncpg has no `channel_binding` parameter (verified through 0.32.0),
+    so leaving it in the DSN crashes startup with
+    `TypeError: connect() got an unexpected keyword argument
+    'channel_binding'`. We therefore map libpq's `sslmode` to asyncpg's
+    `ssl` and drop `channel_binding` (TLS via `ssl` is kept; channel
+    binding only matters on direct connections, and Neon's pooler can't
+    do it anyway).
+    """
     if not url:
         return "", True
     u = url.strip()
+    if u.startswith("sqlite"):
+        return u, True
     if u.startswith("postgres://"):
-        u = u.replace("postgres://", "postgresql+asyncpg://", 1)
-    elif u.startswith("postgresql://") and "+asyncpg" not in u:
-        u = u.replace("postgresql://", "postgresql+asyncpg://", 1)
-    if "sslmode=" in u and "asyncpg" in u:
-        # asyncpg takes ssl=, SQLAlchemy-style sslmode is not understood
-        u = u.replace("sslmode=require", "ssl=require").replace("sslmode=prefer", "ssl=prefer")
-    is_sqlite = u.startswith("sqlite")
-    return u, is_sqlite
+        u = "postgresql+asyncpg://" + u[len("postgres://") :]
+    elif u.startswith("postgresql://"):
+        u = "postgresql+asyncpg://" + u[len("postgresql://") :]
+    elif not u.startswith("postgresql+asyncpg://"):
+        # Unknown scheme: leave untouched so SQLAlchemy errors clearly.
+        return u, False
+    parts = urlsplit(u)
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    if "sslmode" in query:
+        # asyncpg takes ssl=, not libpq's sslmode= (same value vocabulary).
+        # An explicit ssl= in the URL wins over sslmode=.
+        sslmode = query.pop("sslmode")
+        query.setdefault("ssl", sslmode)
+    if "channel_binding" in query:
+        # Never log the URL itself — it carries the password.
+        log.warning(
+            "DATABASE_URL: dropping channel_binding=%s "
+            "(asyncpg has no SCRAM channel-binding support; TLS via ssl is kept)",
+            query["channel_binding"],
+        )
+        query.pop("channel_binding")
+    return urlunsplit(parts._replace(query=urlencode(query))), False
 
 
 def connect_args(dsn: str) -> dict[str, Any]:
