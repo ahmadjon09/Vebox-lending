@@ -6,6 +6,7 @@ aiosqlite==0.20.0
 aiogram==3.17.0
 httpx==0.28.1
 gradio==5.9.1
-spaces==0.50.4
+spaces==0.52.1
+requests>=2.31,<3  # spaces 0.52.x gradio-compat calls it; HF image ships it too
 python-multipart==0.0.20
 pydantic==2.10.4

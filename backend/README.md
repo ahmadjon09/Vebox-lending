@@ -102,7 +102,10 @@ admin panel has the same button. Idempotent — safe to run any number of times.
   registers a never-called `@spaces.GPU(duration=1)` placeholder and sends
   `spaces.zero.startup()` before uvicorn starts (Gradio is mounted on FastAPI,
   so `Blocks.launch()` — the normal report path — never runs). No GPU quota is
-  consumed because the function is never invoked. If you have PRO (or switch
+  consumed because the function is never invoked. `requirements.txt` pins
+  `spaces==0.52.1` — the exact version HF's Gradio build installs alongside
+  the Space's pinned `gradio[oauth]==5.9.1`; any other pin conflicts at build
+  time. If you have PRO (or switch
   the Space to `cpu-basic`), everything still works unchanged. If you add a
   real GPU endpoint later, guard it with `@spaces.GPU` and a CPU fallback.
 - **Data**: schema is created on boot (`CREATE TABLE IF NOT EXISTS`), defaults
