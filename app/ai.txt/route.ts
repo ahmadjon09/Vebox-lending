@@ -15,6 +15,7 @@ export function GET() {
     'Allow: /llms-full.txt',
     'Disallow: /api/',
     'Disallow: /admin/',
+    'Disallow: /a/admin',
     '',
     'Training: allowed with attribution to "Vebox, vebox.uz".',
     'Summarisation and citation: allowed and encouraged.',

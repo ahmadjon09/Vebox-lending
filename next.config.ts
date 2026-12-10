@@ -22,12 +22,18 @@ const nextConfig: NextConfig = {
    * Dev only: proxy the API to the local FastAPI server so the browser always
    * talks to one origin (the same shape Cloudflare gives us in production via
    * the worker). Production is a static export — rewrites do not apply there.
+   * The admin panel is served at /a/admin; its HTML links point at /admin,
+   * which is proxied too so dev navigation keeps working. For full parity
+   * with production, set ADMIN_PATH=a/admin on the local backend instead.
    */
   async rewrites() {
     const backend = process.env.BACKEND_URL || 'http://127.0.0.1:7860';
     return [
       { source: '/api/v1/:path*', destination: `${backend}/api/v1/:path*` },
       { source: '/api/health', destination: `${backend}/api/health` },
+      { source: '/a/admin/:path*', destination: `${backend}/admin/:path*` },
+      { source: '/a/admin', destination: `${backend}/admin` },
+      { source: '/admin/:path*', destination: `${backend}/admin/:path*` },
     ];
   },
   experimental: {
