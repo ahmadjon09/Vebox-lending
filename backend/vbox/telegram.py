@@ -39,14 +39,15 @@ class Telegram:
             await self._client.aclose()
             self._client = None
 
-    async def call(self, method: str, payload: dict[str, Any], retries: int = 2) -> dict[str, Any] | None:
+    async def call(self, method: str, payload: dict[str, Any] | None = None, retries: int = 2) -> dict[str, Any] | None:
         if not self.enabled:
             log.debug("telegram disabled, skipping %s", method)
             return None
         cli = await self.client()
+        body = payload or {}
         for attempt in range(retries + 1):
             try:
-                res = await cli.post(f"/{method}", json=payload)
+                res = await cli.post(f"/{method}", json=body)
                 data = res.json()
                 if res.status_code == 429:
                     retry_after = int(data.get("parameters", {}).get("retry_after", 2))

@@ -95,8 +95,16 @@ admin panel has the same button. Idempotent — safe to run any number of times.
   uses the same `GRADIO_SERVER_PORT` setting as `app.py`.
 - **Neon**: async pool (`pool_pre_ping`, size 5, 6 s command timeout), every
   table indexed on its hot paths, queries stay in single-digit ms.
-- **ZeroGPU**: not required. The bot and API are CPU-only; if you add an AI
-  endpoint later, guard it with `@spaces.GPU` and a CPU fallback.
+- **ZeroGPU**: not required — the bot and API are CPU-only. But free accounts
+  cannot create a `cpu-basic` compute Space, so the Space may end up on
+  ZeroGPU hardware, which **refuses to boot with no `@spaces.GPU` function**
+  ("No @spaces.GPU function detected during startup"). `app.py` therefore
+  registers a never-called `@spaces.GPU(duration=1)` placeholder and sends
+  `spaces.zero.startup()` before uvicorn starts (Gradio is mounted on FastAPI,
+  so `Blocks.launch()` — the normal report path — never runs). No GPU quota is
+  consumed because the function is never invoked. If you have PRO (or switch
+  the Space to `cpu-basic`), everything still works unchanged. If you add a
+  real GPU endpoint later, guard it with `@spaces.GPU` and a CPU fallback.
 - **Data**: schema is created on boot (`CREATE TABLE IF NOT EXISTS`), defaults
   are seeded idempotently, and the admin panel can restore default copy at any
   time — nothing is destructive.
